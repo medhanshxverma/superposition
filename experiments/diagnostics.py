@@ -8,7 +8,7 @@ from qiskit import QuantumCircuit
 from qiskit.quantum_info import DensityMatrix
 import qutip as qt
 import quantum as q
-from .models import filtering, instrument
+from .models import filtering, legacy_instrument as instrument
 from .study import synth
 from .advanced import qutrit
 

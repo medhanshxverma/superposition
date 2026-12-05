@@ -11,7 +11,7 @@ from .models import (
     latent,
     latent_forecast,
     hidden,
-    instrument,
+    legacy_instrument as instrument,
     logloss,
     filtering,
 )

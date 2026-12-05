@@ -9,7 +9,7 @@ from numba import njit
 from scipy.optimize import minimize
 from .models import (
     hidden,
-    instrument,
+    legacy_instrument as instrument,
     context_probs,
     context_forecast,
     filtering,

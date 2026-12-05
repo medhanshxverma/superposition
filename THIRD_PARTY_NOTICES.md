@@ -8,3 +8,5 @@ The JST R6 US equity extract, adapted observation records and v0.2 historical
 results bundle carry CC BY-NC-SA 4.0. The ECB retains its attribution and
 transformation terms for its fixing series. See datasets/v02/README.md for
 authors, transformations, sources and the applicable reuse conditions.
+
+The v0.3 BTC extract and its derived historical bundle use Coin Metrics Community data under CC BY-NC 4.0. The Treasury series contains official US Treasury par curve estimates. See datasets/v03/README.md for sources, transformations and license links.

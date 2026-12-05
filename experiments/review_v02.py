@@ -15,7 +15,7 @@ from qiskit.quantum_info import DensityMatrix, Kraus, Operator
 import qiskit
 import qutip as qt
 import quantum as q
-from .models import instrument, filtering, latent_forecast
+from .models import legacy_instrument as instrument, filtering, latent_forecast
 from .validation_v02 import datasets, sequential_nll
 from scripts.science_crosscheck import check
 

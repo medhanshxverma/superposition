@@ -6,7 +6,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, ndtr
 from numba import njit
-from .models import instrument, hidden, latent, latent_forecast, logloss
+from .models import legacy_instrument as instrument, hidden, latent, latent_forecast, logloss
 
 
 @njit

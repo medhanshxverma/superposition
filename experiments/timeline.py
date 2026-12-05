@@ -3,7 +3,7 @@
 import csv, json
 from pathlib import Path
 import numpy as np
-from .models import filtering, hidden, instrument
+from .models import filtering, hidden, legacy_instrument as instrument
 import quantum as q
 
 

@@ -1,0 +1,52 @@
+{
+  "Treasury10": {
+    "field": "BC_10YEAR",
+    "sources": [
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2019",
+        "sha256": "526ee267e36f080d5519445b711a09683dcd01df2f71775424280d126cff0561"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2020",
+        "sha256": "59444366e710574c87cce249192d24dcb688915df77533757d0786e6f3cc9736"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2021",
+        "sha256": "879fb2f5bb2f0cee08971ba17fd2e98f304342c64622ce2ecad267a40ad430ef"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2022",
+        "sha256": "481fd6befcc78ab9b33733b66145d2dc0f8f9998297f821177abb10e0ea3a6ea"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2023",
+        "sha256": "51247a31172f9b0e9b33d81d270f148b97b58b6e935a4ecf31991ed9e017eed8"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2024",
+        "sha256": "f83cea1dd355da1d341bb8d939479e4e3cfe7720b043b4b8d2e80b230819dc3a"
+      },
+      {
+        "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=2025",
+        "sha256": "cc5379ee3ddf6f0abc6af82804a67a1d0a85f9b9b5c2fcc9d6755615c2e56972"
+      }
+    ],
+    "first": "2019-01-02",
+    "last": "2025-12-31",
+    "rows": 1750,
+    "sha256": "2284e38378a8e6d4ee089f8faa4d6358f2bcce3f313a228b441d7ff0eeb4bb97"
+  },
+  "BTC": {
+    "field": "PriceUSD",
+    "sources": [
+      {
+        "url": "https://raw.githubusercontent.com/coinmetrics/data/f1a36afb962731c387bb03982758ab0103063da5/csv/btc.csv",
+        "sha256": "06495ff8e643432e6948b7b4686ce44fc106217287dabdc1b38351d9ddec46c3"
+      }
+    ],
+    "first": "2019-01-01",
+    "last": "2025-12-31",
+    "rows": 2557,
+    "sha256": "82c9ee8df6ab80170b5b7eeadbb8d60eae62066309905b13c7b81a666c1e6a75"
+  }
+}

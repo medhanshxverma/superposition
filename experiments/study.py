@@ -2,6 +2,7 @@ import csv, json, hashlib
 from pathlib import Path
 import numpy as np
 from .models import *
+from .models import legacy_instrument as instrument
 from sklearn.metrics import confusion_matrix
 
 N = 1200

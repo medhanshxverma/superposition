@@ -8,7 +8,7 @@ import numpy as np
 from numba import njit
 from scipy.linalg import expm
 from scipy.optimize import minimize
-from .models import instrument, filtering, logloss
+from .models import legacy_instrument as instrument, filtering, logloss
 from .validation_v02 import datasets, generate, sequential_nll, BOUNDS, starts
 
 
