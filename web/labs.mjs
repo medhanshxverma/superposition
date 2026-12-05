@@ -218,6 +218,15 @@ function mount(id, defs, render) {
   function draw() {
     latest = render(values);
     display.innerHTML = latest;
+    if (values.distance) {
+      const horizons = values.series === "US-equity" ? [1,2,5] : [1,5,20];
+      const unit = values.series === "US-equity" ? "year" : "fixing";
+      Array.from($("control-distance").options).forEach((opt,i) => {
+        opt.textContent = horizons[i] + " " + unit + (horizons[i] === 1 ? "" : "s");
+      });
+    }
+    const originDetails = display.querySelector("#origin-record");
+    if (originDetails) bindOriginInspector(originDetails);
     if (["forecast", "uncertainty"].includes(id) && values.dataset) {
       const link = document.createElement("a");
       link.href = "#" + id;
@@ -647,6 +656,38 @@ const parseCSV = (s) =>
     .trim()
     .split(/\r?\n/)
     .map((r) => r.split(","));
+function bindOriginInspector(details) {
+  details.ontoggle = async () => {
+    if (!details.open) return;
+    const body = details.querySelector("div");
+    details.ontoggle = null;
+    body.textContent = "Loading matched predictions…";
+    try {
+      const records = parseCSV(await data("data/v02/predictions-" + details.dataset.key + ".csv"));
+      if (!details.isConnected) return;
+      const rows = records.slice(1).filter(r => +r[2] === +details.dataset.h);
+      const slider = document.createElement("input");
+      slider.type = "range";
+      slider.min = 0;
+      slider.max = rows.length-1;
+      slider.value = 0;
+      slider.setAttribute("aria-label","Forecast origin");
+      const output = document.createElement("div");
+      function show() {
+        const r = rows[+slider.value];
+        output.innerHTML = "<p>Origin " + r[0] + " · target " + r[1] + " · observed " + (+r[3] === 0 ? "Bull" : "Bear") + "</p>" +
+          table(["Model","P(Bull)"],records[0].slice(4).map((name,i) => [safe(name), fmt(+r[i+4],6)]));
+      }
+      slider.oninput = show;
+      body.replaceChildren(slider,output);
+      show();
+    } catch (error) {
+      body.textContent = "Matched predictions could not be loaded. Reopen to retry.";
+      bindOriginInspector(details);
+    }
+  };
+}
+
 async function research(id, current) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
   if (["forecast","uncertainty"].includes(id) && params.get("edition") !== "archive" && !params.has("dataset")) {

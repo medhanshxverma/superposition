@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Transition Matrix · Superposition</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head><body><header><a class="brand" href="index.html"><img alt="" src="mark.svg">superposition.</a><a href="working-paper.pdf">Download PDF</a></header><main class="paper"><p class="eyebrow">Independent working paper · December 2026</p><h1>Beyond the Transition Matrix</h1><p class="deck">Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models</p><p>Medhansh Verma · Original TJ Quantum Lab research. AI-assisted audit, implementation and extensions.</p><h2>Abstract</h2><p>A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. A seeded partial-instrument generator yields a different ranking. The matrix construction establishes representability; the historical evaluation supplies limited evidence about predictive skill.</p><details><summary>Contents</summary><ul><li><a href="#motivation-and-recovered-evidence">Motivation and recovered evidence</a></li><li><a href="#from-the-hamiltonian-to-observable-probabilities">From the Hamiltonian to observable probabilities</a></li><li><a href="#observation-changes-the-process">Observation changes the process</a></li><li><a href="#a-constrained-instrument-for-sequential-prediction">A constrained instrument for sequential prediction</a></li><li><a href="#numerics-identification-and-cost">Numerics, identification and cost</a></li><li><a href="#forecast-design-and-historical-findings">Forecast design and historical findings</a></li><li><a href="#synthetic-recovery-and-controlled-interventions">Synthetic recovery and controlled interventions</a></li><li><a href="#supplementary-checks-after-the-primary-evaluation">Supplementary checks after the primary evaluation</a></li><li><a href="#limitations-and-conclusion">Limitations and conclusion</a></li><li><a href="#reproducibility-and-attribution">Reproducibility and attribution</a></li></ul></details><p><a href="index.html#split">Run the Split Experiment</a> · <a href="index.html#forecast">Inspect forecast evidence</a></p><section id="motivation-and-recovered-evidence" class="level1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Transition Matrix · Superposition</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head><body><header><a class="brand" href="index.html"><img alt="" src="mark.svg">superposition.</a><a href="working-paper.pdf">Download v0.2 PDF</a></header><main class="paper"><p class="eyebrow">Independent working paper · v0.2 · December 2026</p><h1>Beyond the Transition Matrix</h1><p class="deck">Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models</p><p>Medhansh Verma · Original TJ Quantum Lab research. AI-assisted audit, implementation and extensions.</p><h2>Abstract</h2><p>A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. The frozen extension adds GBP and JPY fixings and an annual US broad-equity series. All three adjusted primary intervals include zero. The instrument has lower loss on six of six longer simulations at one partial-measurement setting. Independent Linux execution reproduces the analytical witness, yet changes the fitted winner in six of 108 synthetic comparisons. The historical results establish no forecasting advantage.</p><details><summary>Contents</summary><ul><li><a href="#motivation-and-recovered-evidence">Motivation and recovered evidence</a></li><li><a href="#from-the-hamiltonian-to-observable-probabilities">From the Hamiltonian to observable probabilities</a></li><li><a href="#observation-changes-the-process">Observation changes the process</a></li><li><a href="#a-constrained-instrument-for-sequential-prediction">A constrained instrument for sequential prediction</a></li><li><a href="#numerics-identification-and-cost">Numerics, identification and cost</a></li><li><a href="#archived-v0.1-forecast-design-and-historical-findings">Archived v0.1 forecast design and historical findings</a></li><li><a href="#synthetic-recovery-and-controlled-interventions">Synthetic recovery and controlled interventions</a></li><li><a href="#supplementary-checks-after-the-primary-evaluation">Supplementary checks after the primary evaluation</a></li><li><a href="#which-claims-travel-beyond-this-experiment">Which claims travel beyond this experiment?</a></li><li><a href="#frozen-historical-extension">Frozen historical extension</a></li><li><a href="#matched-losses-and-uncertainty">Matched losses and uncertainty</a></li><li><a href="#when-can-the-fitted-models-be-distinguished">When can the fitted models be distinguished?</a></li><li><a href="#optimizer-behavior-and-platform-sensitivity">Optimizer behavior and platform sensitivity</a></li><li><a href="#independent-numerical-checks-and-unresolved-warnings">Independent numerical checks and unresolved warnings</a></li><li><a href="#limitations-and-conclusion">Limitations and conclusion</a></li><li><a href="#reproducibility-and-attribution">Reproducibility and attribution</a></li></ul></details><p><a href="index.html#split">Run the Split Experiment</a> · <a href="working-paper-v0.1.0.pdf">Archived v0.1 paper</a> · <a href="index.html#forecast">Inspect forecast evidence</a></p><section id="motivation-and-recovered-evidence" class="level1">
 <h1>Motivation and recovered evidence</h1>
 <p>The <a href="https://qlab.sites.tjhsst.edu/projects/detail/135/">original Q Lab listing</a> identifies the project as <em>Quantum Two-Level Oscillation Model of Bull–Bear Market Regimes</em>. Its observable was the sign of an adjusted daily log return, available after the day’s closing price. An economic regime can persist across negative and positive days. Hamilton’s model of discrete changes in economic growth illustrates a different meaning of latent regime <span class="citation" data-cites="hamilton">(Hamilton 1989)</span>. Here “Bull” is the original basis label for a nonnegative daily return. Model time is measured in observation steps with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℏ</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\hbar=1</annotation></semantics></math>.</p>
 <p>The Colab notebook requests adjusted SPY closes beginning January 1, 2005 with no fixed end date. It records 5,341 returns, 2,956 Bull and 2,385 Bear. The short pipeline separately records 5,315 directions (2,946 Bull and 2,369 Bear), and its outgoing counts differ. We use the Colab counts for the analytical reconstruction. The standalone archive contains 13 rolling fits. The three external PNGs have identical hashes and all-white pixels. The embedded notebook plots survive. Source and public derivative hashes are in the archive ledger. The exact price vintage is unavailable. All subsequent calculations from the counts use a sufficient statistic; they cannot reconstruct the original sequence.</p>
@@ -55,8 +55,8 @@ p_{t,h}(j)=\mathrm{Tr}\big[\mathcal I_j T^{h-1}(\rho_t)\big].
 <p>Continuous propagation uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">ℒ</mi><mi>ρ</mi><mo>=</mo><mi>−</mi><mi>i</mi><mo stretchy="false" form="prefix">[</mo><mi>H</mi><mo>,</mo><mi>ρ</mi><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mo>∑</mo><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>L</mi><mi>j</mi></msub><mi>ρ</mi><msubsup><mi>L</mi><mi>j</mi><mo>†</mo></msubsup><mo>−</mo><mo stretchy="false" form="prefix">{</mo><msubsup><mi>L</mi><mi>j</mi><mo>†</mo></msubsup><msub><mi>L</mi><mi>j</mi></msub><mo>,</mo><mi>ρ</mi><mo stretchy="false" form="postfix">}</mo><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathcal L\rho=-i[H,\rho]+\sum_j(L_j\rho L_j^\dagger-\{L_j^\dagger L_j,\rho\}/2)</annotation></semantics></math> <span class="citation" data-cites="lindblad">(Lindblad 1976)</span>. We compare column-vectorized exponentiation with QuTiP’s master equation integrator using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>, lowering and raising collapse operators. The fixture maximum was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.07</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>11</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.07\times10^{-11}</annotation></semantics></math> or less. A separate ODE test checks the propagator. With only dephasing, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>λ</mi><mi>t</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\gamma=1-e^{-\lambda t}</annotation></semantics></math> matches the discrete factor. With noncommuting drive and noise, a product of channel steps generally differs from exponentiating their summed generator.</p>
 <p>On arm64 macOS, Python 3.10.5 and SciPy 1.15.3, one execution of the original 170,100-point grid took 3.515 s (loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.0762</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>5</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.0762\times10^{-5}</annotation></semantics></math>). Removing the dephasing loop and using analytical probabilities took 0.0389 s over 9,450 points with the same loss to rounding. The inverse used one construction, 0.0000152 s and zero binary64 residual. Bounded optimization took 0.00272 s with loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.08</mn><mo>×</mo><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.08\times10^{-16}</annotation></semantics></math>. Timings include Python overhead, and the short single-call timing is especially sensitive to clock noise.</p>
 </section>
-<section id="forecast-design-and-historical-findings" class="level1">
-<h1>Forecast design and historical findings</h1>
+<section id="archived-v0.1-forecast-design-and-historical-findings" class="level1">
+<h1>Archived v0.1 forecast design and historical findings</h1>
 <p>The pre-evaluation protocol is versioned in Git. The European Central Bank supplies USD per EUR on publication days. We retain 2,305 fixings from January 4, 2016 to December 31, 2024, producing 2,304 signed changes. Training ends May 31, 2021, validation ends March 10, 2023. The first final origin is March 13, 2023. At horizon one the first evaluated target is March 14. Both origin and target lie in the final interval at all horizons. A validation observation can inform a subsequent filtered state. The trained coefficients remain frozen. Returns are computed across consecutive available fixings, with no holiday interpolation.</p>
 <p>Models include frequency (one probability), majority and persistence decisions, an order-one chain (two), an order-two chain (four), and logistic regression on two lagged binary symbols (three including intercept, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>2</mn></msub><annotation encoding="application/x-tex">L_2</annotation></semantics></math> penalty, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=1</annotation></semantics></math>). Count estimators use symmetric half-count smoothing. The HMM has two transition and two emission probabilities. The instrument has five nominal parameters <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo>,</mo><mi>γ</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>η</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Omega,\Delta,\gamma,p,\eta)</annotation></semantics></math>, with possible equivalences. Both start from a fixed symmetric state, use two numerical starts, and select the candidate by validation log loss. Multi-horizon logistic and higher-order forecasts propagate the distribution over the last two symbols. Deterministic baselines retain infinite loss on impossible outcomes. All models see identical realized targets.</p>
 <table>
@@ -213,16 +213,314 @@ p_{t,h}(j)=\mathrm{Tr}\big[\mathcal I_j T^{h-1}(\rho_t)\big].
 <p>For a stronger econometric comparison, we estimated a two-state Gaussian switching autoregression with state-specific means, autoregressive coefficients and innovation scales. The latent Markov chain has two transition parameters. At each origin we integrate each state’s conditional Gaussian density above zero and weight by the one-step predictive regime probabilities. This analysis uses magnitudes of past fixing changes, an information advantage over binary-only histories. Its matched one-step log loss was 0.692071. An adaptive Markov estimator using a 126-observation window chosen on validation scored 0.701665. These secondary results were designed after the primary evaluation. They reinforce the sensitivity of small score differences to the model class and information set.</p>
 <p>In OrderFlow, the synthetic news event occurred at simulator time 432 ms. Before it, 68.18% of 66 price changes were nonnegative. From the event onward the fraction was 70.73% of 82. The similar unconditional fractions illustrate why an externally scheduled intervention does not by itself establish a change in the label-generating regime. We retain the original event identifier, time and surrounding filtered histories in the timeline.</p>
 </section>
+<section id="which-claims-travel-beyond-this-experiment" class="level1">
+<h1>Which claims travel beyond this experiment?</h1>
+<p>A measurement outcome carries two pieces of information: its probability and the change of state associated with recording it. Davies and Lewis formalized this distinction with instruments <span class="citation" data-cites="davies">(Davies and Lewis 1970)</span>. In the finite-dimensional construction here, the trace of a positive branch gives its probability. Summing branches implements an experiment whose outcome has been discarded. Completely positive realizations of classical stochastic processes and learned hidden quantum Markov models already use this principle <span class="citation" data-cites="monras srinivasan">(Monràs and Winter 2016; Srinivasan et al. 2018)</span>. The word probabilities, trace-preservation check and marginalization in this paper are applications of that theory.</p>
+<p>The narrower question motivated by the archived notebook has an elementary answer. For the chosen drive, dephasing and directional relaxation, two measured transition probabilities factor through two scalar combinations. The inverse above reconstructs those combinations from the saved counts. An equally fitting pair with different two-step populations is an explicit witness for this particular model, state preparation and dataset. Neither the general measurement principle nor the possibility of competing realizations originates in this project. The closed-form reconstruction, verified numerical witness and matched forecast records specify exactly what a reader can reproduce here. We have not established priority for a theoretical result.</p>
+<section id="what-even-an-infinitely-long-sign-record-could-identify" class="level2">
+<h2>What even an infinitely long sign record could identify</h2>
+<p>Identifiability concerns the probability law of observables. A flat finite-sample objective may suggest a symmetry, but the stronger claim requires equality of laws <span class="citation" data-cites="rothenberg">(Rothenberg 1971)</span>. For the one-step counts, equality follows from the displayed formula for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>. For partial readout, equality can extend to every word under a specified preparation. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Z=\mathrm{diag}(1,-1)</annotation></semantics></math>. Conjugating the model by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math> reverses the sign of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>, leaves the damping and diagonal instrument unchanged as maps, and preserves traces. Complex conjugating a history reverses the sign of the real Hamiltonian in the propagator. Composing both transformations reverses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> alone. A diagonal initial state is invariant under both operations. Induction over observed symbols now proves equality of all word probabilities for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo>,</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Omega,\Delta)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi mathvariant="normal">Ω</mi><mo>,</mo><mi>−</mi><mi mathvariant="normal">Δ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Omega,-\Delta)</annotation></semantics></math> at fixed noise and strength. A known coherent initial state with a calibrated phase can break the premise. In a classical HMM, consistent relabeling of both hidden states is another exact symmetry.</p>
+<p>These arguments separate three questions for a reviewer. A law can identify a probability while leaving its parameter vector ambiguous. Two models can produce close scores on one realized path while their laws differ elsewhere. Conversely, a difference in a model-implied counterfactual trajectory does not imply that either trajectory was observed. The archival counts, synthetic oracle and held-out market signs supply evidence for different questions.</p>
+</section>
+</section>
+<section id="frozen-historical-extension" class="level1">
+<h1>Frozen historical extension</h1>
+<p>The design was committed as <a href="https://github.com/medhanshxverma/superposition/commit/e10db84">e10db84</a> before acquiring or scoring the three new series. The protocol fixes transformations, date boundaries, bounded optimizer starts, criteria for selecting fits, forecast horizons, block lengths and primary contrasts. This is retrospective research on dates that have already occurred. The timestamp controls this project’s analysis choices. It cannot restore the data vintage or information that a forecaster actually had on those dates.</p>
+<p><strong>Observations and provenance.</strong> The ECB supplies GBP and JPY units per euro. Each series contributes 5,380 published fixings from January 2, 2004 through December 31, 2024. Successive log differences yield 5,379 directions. Holidays remain gaps in calendar time. The training block ends in 2016, validation ends in 2020, and the final block comprises 1,026 labels. Both currencies have EUR as denominator, so cross-currency agreement would have limited independence.</p>
+<p>The equity alternative is the United States nominal total-return series in release 6 of the Jordà–Schularick–Taylor Macrohistory Database <span class="citation" data-cites="jst returns">(Jordà et al. 2017, 2019)</span>. There are 144 annual observations from 1872 through 2015 inclusive, with 88 training, 26 validation and 30 final annual signs. We use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(1+r)</annotation></semantics></math> before aggregation. December 31 denotes a year label. Differences in dividends, asset composition, time scale and data vintage preclude treating this series as daily ETF performance. The original SPY prices remain missing. We could document reuse for the JST extract under CC BY-NC-SA 4.0 and for ECB fixings with acknowledgement. The release includes source and extract digests. The protocol’s descriptive field name <code>equity_tr</code> corresponds to <code>eq_tr</code> in the released Stata file.</p>
+<p><strong>A forecast origin.</strong> Suppose the first day of a final daily block is Monday. At that fixing, its sign and all earlier signs are available. An <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">h=1</annotation></semantics></math> forecast uses that information to score the next fixing. An <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h=5</annotation></semantics></math> forecast scores the fifth subsequent fixing. We retain an origin only if its target also belongs to the final block. Longer horizons therefore have fewer origins. Within a series, sign definition and horizon, every competitor uses exactly the same origins, realized signs and available binary history. Filtering continues through observed signs without retraining parameters. Frequency is smoothed from training counts. The fair-coin baseline sets <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p_t=1/2</annotation></semantics></math> on every origin, giving log loss <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">\log 2</annotation></semantics></math> and Brier score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math>, including on all 460 archived USD/EUR one-step targets.</p>
+<p>The secondary label sums the most recent five log changes, with zero assigned to Bull. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>&lt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h&lt;5</annotation></semantics></math>, at least one constituent of the target sum is known at the origin. An apparent gain on this target can reflect persistence introduced by construction. At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">h=5</annotation></semantics></math> the origin’s five-return window and the target’s do not overlap, although adjacent evaluation losses still share data. All horizons use observation steps, so five annual observations have a substantially different interpretation from five fixings.</p>
+</section>
+<section id="matched-losses-and-uncertainty" class="level1">
+<h1>Matched losses and uncertainty</h1>
+<table>
+<caption>One-step log loss per primary sign target. FX columns each score 1,025 targets. The US column scores 29 annual targets. Infinite losses retain the cost of a deterministic miss.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Model</th>
+<th style="text-align: right;">GBP</th>
+<th style="text-align: right;">JPY</th>
+<th style="text-align: right;">US equity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Constant 50%</td>
+<td style="text-align: right;">0.693147</td>
+<td style="text-align: right;">0.693147</td>
+<td style="text-align: right;">0.693147</td>
+</tr>
+<tr>
+<td style="text-align: left;">Frequency</td>
+<td style="text-align: right;">0.693703</td>
+<td style="text-align: right;">0.690175</td>
+<td style="text-align: right;">0.494900</td>
+</tr>
+<tr>
+<td style="text-align: left;">Majority</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Persistence</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>∞</mi><annotation encoding="application/x-tex">\infty</annotation></semantics></math></td>
+</tr>
+<tr>
+<td style="text-align: left;">Markov 1</td>
+<td style="text-align: right;">0.693908</td>
+<td style="text-align: right;">0.690525</td>
+<td style="text-align: right;">0.499449</td>
+</tr>
+<tr>
+<td style="text-align: left;">Markov 2</td>
+<td style="text-align: right;">0.695475</td>
+<td style="text-align: right;">0.691260</td>
+<td style="text-align: right;">0.521045</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ridge logistic</td>
+<td style="text-align: right;">0.695540</td>
+<td style="text-align: right;">0.690702</td>
+<td style="text-align: right;">0.515885</td>
+</tr>
+<tr>
+<td style="text-align: left;">HMM</td>
+<td style="text-align: right;">0.694337</td>
+<td style="text-align: right;">0.690175</td>
+<td style="text-align: right;">0.498102</td>
+</tr>
+<tr>
+<td style="text-align: left;">Instrument</td>
+<td style="text-align: right;">0.693673</td>
+<td style="text-align: right;">0.690174</td>
+<td style="text-align: right;">0.522193</td>
+</tr>
+</tbody>
+</table>
+<p>The fair coin had the lowest log loss among the nine models for GBP. In JPY, the HMM and instrument produced almost identical losses, both close to the historical frequency. The selected HMM’s up-emission probabilities, 0.52728 and 0.52859, are already close across hidden states. On US annual equity the training frequency scored better than either latent model. A positively skewed sample of return directions can reward a constant estimated frequency even if day-to-day or year-to-year fluctuations carry little useful information. A gain over 50 percent alone would say little about dynamics.</p>
+<table>
+<caption>Instrument minus HMM mean log loss in nats per target. The first interval uses the primary block length. The last uses percentile endpoints adjusted for three primary comparisons.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Series</th>
+<th style="text-align: right;">Block</th>
+<th style="text-align: right;">Mean <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math></th>
+<th style="text-align: right;">95% interval</th>
+<th style="text-align: right;">Adjusted interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">GBP</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">-0.000664</td>
+<td style="text-align: right;">[-0.002303, 0.001324]</td>
+<td style="text-align: right;">[-0.002726, 0.001700]</td>
+</tr>
+<tr>
+<td style="text-align: left;">JPY</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">-0.000001</td>
+<td style="text-align: right;">[-0.000003, 0.000001]</td>
+<td style="text-align: right;">[-0.000004, 0.000002]</td>
+</tr>
+<tr>
+<td style="text-align: left;">US-equity</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.024091</td>
+<td style="text-align: right;">[0.003586, 0.049069]</td>
+<td style="text-align: right;">[-0.004412, 0.056767]</td>
+</tr>
+</tbody>
+</table>
+<p>We paired each instrument loss with the HMM loss on the same realization, then sampled contiguous runs of differences with replacement. Blocks can start at any valid position. Replicates concatenate blocks until the original number of scores is reached, then truncate. The intervals summarize variation in held-out losses conditional on these fitted models. They omit uncertainty from choosing training periods and optimizer basins. Ordinary block resampling also assumes the observed blocks are representative of the process under comparison <span class="citation" data-cites="kunsch">(Künsch 1989)</span>.</p>
+<p>The equity point estimate favors the HMM. The length-four ordinary interval excludes zero. Length two gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.00259</mn><mo>,</mo><mn>0.04823</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.00259,0.04823]</annotation></semantics></math> and length eight gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0.00828</mn><mo>,</mo><mn>0.04195</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0.00828,0.04195]</annotation></semantics></math>. With only 29 annual targets, length eight requires just four sampled blocks per draw. The adjusted length-four interval crosses zero. For five-return GBP labels at horizon five, the secondary difference was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.01519</mn></mrow><annotation encoding="application/x-tex">-0.01519</annotation></semantics></math> with a length-20 interval of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mi>−</mi><mn>0.02328</mn><mo>,</mo><mi>−</mi><mn>0.00834</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-0.02328,-0.00834]</annotation></semantics></math>. On primary GBP signs at the same horizon it was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.00048</mn></mrow><annotation encoding="application/x-tex">+0.00048</annotation></semantics></math>. The contrast illustrates sensitivity to the observable. Selecting that secondary result from the full grid would overstate the evidence. Per-origin predictions, Brier scores and every block length are available for all 18 task/horizon combinations.</p>
+</section>
+<section id="when-can-the-fitted-models-be-distinguished" class="level1">
+<h1>When can the fitted models be distinguished?</h1>
+<p>The controlled experiment uses six seeds for each of nine generator settings at lengths 400 and 1,200. Chronological 60/20/20 splits provide 79 or 239 matched one-step targets per realization. For a generated sequence we know the oracle’s conditional up probability before each draw. Its realized log loss itself fluctuates. We therefore also report mean absolute error against that conditional probability. This evaluates prediction recovery without defining a distance between non-unique hidden parameters.</p>
+<figure data-latex-placement="ht">
+<img alt="Six seed-level log-loss differences per generator, compared at 400 and 1200 observations" src="figures/seed-differences.png" />
+<figcaption>Each mark is one fixed seed. Left of zero indicates a lower instrument loss. The IID and zero-strength rows coincide because the law and random streams coincide. The shorter path is a prefix of the longer simulation for a given generator and seed.</figcaption>
+</figure>
+<p>At <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">\eta=0.70</annotation></semantics></math>, the instrument obtained lower loss on five of six shorter paths and all six longer ones. At length 1,200, its mean absolute probability error against the oracle was 0.0285, compared with 0.1169 for the HMM. The six paired log-loss differences ranged from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.04211</mn></mrow><annotation encoding="application/x-tex">-0.04211</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.00665</mn></mrow><annotation encoding="application/x-tex">-0.00665</annotation></semantics></math>. Weak measurement at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.35</mn></mrow><annotation encoding="application/x-tex">\eta=0.35</annotation></semantics></math> produced a smaller separation and only three wins in six longer paths. With full measurement the observed process has a classical first-order representation. The two fitted families then split the longer sample wins three to three. The generators include exact endpoints, while the fitted strength is bounded between 0.001 and 0.999. Boundary approximation and finite-sample error both affect recovery.</p>
+<p>The alternating generator changes its up probability every 100 symbols according to a deterministic schedule. Neither fitted model receives the block clock. For the shorter sample, some training and test intervals fall mostly inside different blocks. On the longer sample the HMM won five of six. These settings change more than sample size alone, and the reused random streams induce dependence between cells. Counting 108 configurations as 108 independent replications, or pooling seed wins to estimate power, would give a misleading precision.</p>
+</section>
+<section id="optimizer-behavior-and-platform-sensitivity" class="level1">
+<h1>Optimizer behavior and platform sensitivity</h1>
+<table>
+<caption>Six paired simulations per cell on macOS. Wins count strictly lower instrument log loss. Mean differences are in nats per target. Oracle columns compare mean absolute probability error at length 1,200.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Generator</th>
+<th style="text-align: right;">Wins 400</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> 400</th>
+<th style="text-align: right;">Wins 1200</th>
+<th style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math> 1200</th>
+<th style="text-align: right;">HMM MAE</th>
+<th style="text-align: right;">Inst. MAE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">IID</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.0097</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+0.0021</td>
+<td style="text-align: right;">0.0232</td>
+<td style="text-align: right;">0.0342</td>
+</tr>
+<tr>
+<td style="text-align: left;">Markov</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">-0.0026</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-0.0020</td>
+<td style="text-align: right;">0.0262</td>
+<td style="text-align: right;">0.0205</td>
+</tr>
+<tr>
+<td style="text-align: left;">persistent-HMM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+0.0014</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.0002</td>
+<td style="text-align: right;">0.0262</td>
+<td style="text-align: right;">0.0262</td>
+</tr>
+<tr>
+<td style="text-align: left;">fast-HMM</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+0.0073</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+0.0009</td>
+<td style="text-align: right;">0.0239</td>
+<td style="text-align: right;">0.0307</td>
+</tr>
+<tr>
+<td style="text-align: left;">eta-0</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.0097</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+0.0021</td>
+<td style="text-align: right;">0.0232</td>
+<td style="text-align: right;">0.0342</td>
+</tr>
+<tr>
+<td style="text-align: left;">eta-0.35</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">+0.0020</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">-0.0011</td>
+<td style="text-align: right;">0.0457</td>
+<td style="text-align: right;">0.0350</td>
+</tr>
+<tr>
+<td style="text-align: left;">eta-0.70</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">-0.0344</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">-0.0265</td>
+<td style="text-align: right;">0.1169</td>
+<td style="text-align: right;">0.0285</td>
+</tr>
+<tr>
+<td style="text-align: left;">eta-1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+0.0138</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+0.0026</td>
+<td style="text-align: right;">0.0303</td>
+<td style="text-align: right;">0.0340</td>
+</tr>
+<tr>
+<td style="text-align: left;">alternating</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">-0.0108</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+0.0156</td>
+<td style="text-align: right;">0.0750</td>
+<td style="text-align: right;">0.1055</td>
+</tr>
+</tbody>
+</table>
+<p>Both families were fit from four frozen parameter vectors. Two are archived initializations. Two are deterministic draws from the interior of the bounds using seed 20202. We minimize mean training negative log likelihood and compare finite converged candidates by one-step validation log loss. The first evaluated validation target follows the first validation origin, mirroring the final evaluation. Training likelihood alone does not decide which representative proceeds to the holdout.</p>
+<p>All 48 historical attempts and 864 synthetic attempts on each platform reported optimizer convergence. No fit required fallback. Across starts within one historical task, the largest validation spread was 0.19505 nats for the instrument and 0.00430 for the HMM on macOS. The corresponding synthetic maxima were 0.12154 and 0.04944. A termination flag certifies a local stopping criterion. Distinct successful fits can make materially different predictions. We retain parameters, termination messages and objective values for every candidate.</p>
+<p>An independently provisioned x86-64 Linux runner repeated the entire grid. The sign of the primary historical comparison was unchanged for all three series. The largest absolute historical forecast probability difference was 0.03963 on GBP single-return labels. Six of 108 synthetic comparisons changed winner. Of 108 selected fits per family, 28 HMM and 26 instrument start indices differed across systems. Some represent effectively equivalent likelihoods, while others alter the forecast. The largest paired-loss change was 0.08840 nats on the alternating generator at length 400 and seed 2105. The macOS gap was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>0.02144</mn></mrow><annotation encoding="application/x-tex">+0.02144</annotation></semantics></math> and the Linux gap was <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>0.06696</mn></mrow><annotation encoding="application/x-tex">-0.06696</annotation></semantics></math>. The six longer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.70</mn></mrow><annotation encoding="application/x-tex">\eta=0.70</annotation></semantics></math> wins persisted on Linux. Both platforms’ raw predictions and optimizer records accompany the paper.</p>
+</section>
+<section id="independent-numerical-checks-and-unresolved-warnings" class="level1">
+<h1>Independent numerical checks and unresolved warnings</h1>
+<p>A separate complex-matrix implementation uses a matrix exponential, relaxes density entries explicitly, and scales each matrix element by the selected diagonal instrument factors. It keeps the trace of each branch rather than renormalizing away its weight. From each of the 16 four-symbol prefixes it builds every continuation needed at horizons 1, 2 and 4, across five measurement and noise settings. Dividing the summed mass of branches ending in Bull by the prefix mass yields a reference conditional forecast. This tests the order of observation and evolution as well as normalization. Endpoint strength, complete dephasing and partial measurement are all included.</p>
+<div class="center">
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Maximum absolute discrepancy</th>
+<th style="text-align: right;">macOS arm64</th>
+<th style="text-align: right;">Linux x86-64</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Four-symbol prefix probability</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.12</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.12\,10^{-16}</annotation></semantics></math> or less</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8.33</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>17</mn></mrow></msup></mrow><annotation encoding="application/x-tex">8.33\,10^{-17}</annotation></semantics></math> or less</td>
+</tr>
+<tr>
+<td style="text-align: left;">Forecast versus explicit branches</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4.45</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">4.45\,10^{-16}</annotation></semantics></math> or less</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.34</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.34\,10^{-16}</annotation></semantics></math> or less</td>
+</tr>
+<tr>
+<td style="text-align: left;">Four projective steps versus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>Q</mi><mn>4</mn></msup><annotation encoding="application/x-tex">Q^4</annotation></semantics></math></td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.34</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.34\,10^{-16}</annotation></semantics></math> or less</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3.34</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>16</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3.34\,10^{-16}</annotation></semantics></math> or less</td>
+</tr>
+<tr>
+<td style="text-align: left;">QuTiP continuous propagator</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.34</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.34\,10^{-12}</annotation></semantics></math> or less</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2.34</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>12</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2.34\,10^{-12}</annotation></semantics></math> or less</td>
+</tr>
+<tr>
+<td style="text-align: left;">Qiskit discrete density matrix</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5.63</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>18</mn></mrow></msup></mrow><annotation encoding="application/x-tex">5.63\,10^{-18}</annotation></semantics></math> or less</td>
+<td style="text-align: right;"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1.75</mn><mspace width="0.167em"></mspace><msup><mn>10</mn><mrow><mi>−</mi><mn>17</mn></mrow></msup></mrow><annotation encoding="application/x-tex">1.75\,10^{-17}</annotation></semantics></math> or less</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The one-step reconstruction had zero binary64 residual on both systems. All 240 horizon cases agreed to the displayed precision. The density-matrix check and classical marginalization use different representations from the fast optimizer. They share mathematical assumptions and constitute computational cross-checks by this project. An outside research group has yet to independently review the scientific model.</p>
+<p><strong>Warning isolation.</strong> With NumPy 2.2.6, a bounded binary feature matrix with two columns was multiplied by a two-element vector of small finite coefficients. We compared every output to a row-wise scalar sum. Over 50 calls at each of 2,048 and 3,320 rows, Apple Accelerate emitted 50 warnings each for overflow, divide by zero and invalid value at each size. Every returned component agreed exactly with the scalar reference. Two and seven rows produced no warning. Explicit Einstein summation was warning-free at all four sizes. Linux OpenBLAS emitted none on the same inputs. The experiment isolates a reproducible operation and backend association. It does not identify the underlying library defect.</p>
+<p>A second control aggregated the two binary logistic predictors into their four possible contexts and solved the same ridge objective separately. On a diagnostic 60-percent training split, its largest probability differences from the original solver were 0.000161 for GBP, 0.000431 for JPY and 0.00000958 for annual equity on both systems. Historical tables keep the prespecified original solver. A separate SciPy finite-difference subtraction warning also occurred in the macOS synthetic run. Its printed warning does not identify an individual trial. Every selected fit returned finite scores. Neither the small fixed-input discrepancies nor the absence of a Linux warning establishes optimizer invariance.</p>
+</section>
 <section id="limitations-and-conclusion" class="level1">
 <h1>Limitations and conclusion</h1>
 <p>The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.</p>
-<p>Historical evidence here concerns one currency pair and fixing convention. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Two starts cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.</p>
+<p>Historical evidence now covers three EUR currency quotations and one annual US equity series. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Four starts in the extension still cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.</p>
 <p>The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.</p>
 </section>
 <section id="reproducibility-and-attribution" class="level1 unnumbered">
 <h1 class="unnumbered">Reproducibility and attribution</h1>
 <p>From the repository root install the pinned Python research requirements, then run <code>python -m experiments.audit</code>, <code>python -m experiments.study</code>, <code>python -m experiments.advanced</code>, <code>python -m experiments.diagnostics</code>, and <code>python -m pytest</code>. Run <code>node tests/browser-parity.mjs</code> for the JavaScript fixtures. The figure and table scripts consume the recorded machine-readable evidence. The manuscript was compiled from this source. The interactive paper and Split Experiment are linked from the public research site.</p>
 <p>Medhansh Verma developed the original research question and Q Lab project. The audit, numerical implementation, extended experiments, figures and manuscript were developed with AI assistance. The historical fixing series is sourced from the European Central Bank, transformed into signed changes for this study. The working paper makes no claim of peer review or institutional endorsement.</p>
+<section id="reproducing-the-frozen-extension" class="level2 unnumbered">
+<h2 class="unnumbered">Reproducing the frozen extension</h2>
+<p>Use the committed CSV extracts, which have fixed date windows and hashes. Run the following from the repository root using the release requirements. A separate output directory keeps an independent run available for comparison.</p>
+<pre><code>python -m experiments.validation_v02 historical --out replication
+python -m experiments.validation_v02 recovery --out replication
+python -m experiments.review_v02 replication/platform.json
+python -m pytest -q
+node tests/browser-parity.mjs</code></pre>
+<p>The historical JSON includes all nine model scores and bootstrap limits. Each forecast CSV keys the true symbol and nine probabilities by origin, target and horizon. The recovery file retains seeds, optimizer attempts, oracle errors and scores. The Linux subdirectory in <code>evidence/v02</code> contains a second full evaluation. Reviewers can reproduce the larger study from the frozen extracts without contacting either provider.</p>
+</section>
+<section id="questions-for-mentor-review" class="level2 unnumbered">
+<h2 class="unnumbered">Questions for mentor review</h2>
+<p>Would evaluation on a separately licensed point-in-time equity panel change the external validity of the annual comparison? Which preparations and measurements would distinguish the remaining partial-instrument equivalences? Could profile likelihood or a more robust optimizer reduce platform sensitivity without adapting a model to this holdout? A future protocol can address each question on fresh outcomes.</p>
+</section>
 <section id="release-evidence" class="level2 unnumbered">
 <h2 class="unnumbered">Release evidence</h2>
 <div class="center">
@@ -261,17 +559,32 @@ p_{t,h}(j)=\mathrm{Tr}\big[\mathcal I_j T^{h-1}(\rho_t)\big].
 <div id="ref-choi" class="csl-entry" role="listitem">
 Choi, Man-Duen. 1975. <span>“Completely Positive Linear Maps on Complex Matrices.”</span> <em>Linear Algebra and Its Applications</em> 10: 285–90. <a href="https://doi.org/10.1016/0024-3795(75)90075-0">https://doi.org/10.1016/0024-3795(75)90075-0</a>.
 </div>
+<div id="ref-davies" class="csl-entry" role="listitem">
+Davies, E. B., and J. T. Lewis. 1970. <span>“An Operational Approach to Quantum Probability.”</span> <em>Communications in Mathematical Physics</em> 17: 239–60. <a href="https://doi.org/10.1007/BF01647093">https://doi.org/10.1007/BF01647093</a>.
+</div>
 <div id="ref-gneiting" class="csl-entry" role="listitem">
 Gneiting, Tilmann, and Adrian E. Raftery. 2007. <span>“Strictly Proper Scoring Rules, Prediction, and Estimation.”</span> <em>Journal of the American Statistical Association</em> 102: 359–78. <a href="https://doi.org/10.1198/016214506000001437">https://doi.org/10.1198/016214506000001437</a>.
 </div>
 <div id="ref-hamilton" class="csl-entry" role="listitem">
 Hamilton, James D. 1989. <span>“A New Approach to the Economic Analysis of Nonstationary Time Series and the Business Cycle.”</span> <em>Econometrica</em> 57 (2): 357–84. <a href="https://doi.org/10.2307/1912559">https://doi.org/10.2307/1912559</a>.
 </div>
+<div id="ref-returns" class="csl-entry" role="listitem">
+Jordà, Òscar, Katharina Knoll, Dmitry Kuvshinov, Moritz Schularick, and Alan M. Taylor. 2019. <span>“The Rate of Return on Everything, 1870–2015.”</span> <em>Quarterly Journal of Economics</em> 134: 1225–98. <a href="https://doi.org/10.1093/qje/qjz012">https://doi.org/10.1093/qje/qjz012</a>.
+</div>
+<div id="ref-jst" class="csl-entry" role="listitem">
+Jordà, Òscar, Moritz Schularick, and Alan M. Taylor. 2017. <span>“Macrofinancial History and the New Business Cycle Facts.”</span> <em>NBER Macroeconomics Annual</em> 31: 213–63. <a href="https://doi.org/10.1086/690241">https://doi.org/10.1086/690241</a>.
+</div>
 <div id="ref-kunsch" class="csl-entry" role="listitem">
 Künsch, Hans R. 1989. <span>“The Jackknife and the Bootstrap for General Stationary Observations.”</span> <em>Annals of Statistics</em> 17: 1217–41. <a href="https://doi.org/10.1214/aos/1176347265">https://doi.org/10.1214/aos/1176347265</a>.
 </div>
 <div id="ref-lindblad" class="csl-entry" role="listitem">
 Lindblad, G. 1976. <span>“On the Generators of Quantum Dynamical Semigroups.”</span> <em>Communications in Mathematical Physics</em> 48: 119–30. <a href="https://doi.org/10.1007/BF01608499">https://doi.org/10.1007/BF01608499</a>.
+</div>
+<div id="ref-monras" class="csl-entry" role="listitem">
+Monràs, Alex, and Andreas Winter. 2016. <span>“Quantum Learning of Classical Stochastic Processes: The Completely Positive Realization Problem.”</span> <em>Journal of Mathematical Physics</em> 57: 015219. <a href="https://doi.org/10.1063/1.4936935">https://doi.org/10.1063/1.4936935</a>.
+</div>
+<div id="ref-rothenberg" class="csl-entry" role="listitem">
+Rothenberg, Thomas J. 1971. <span>“Identification in Parametric Models.”</span> <em>Econometrica</em> 39: 577–91. <a href="https://doi.org/10.2307/1913267">https://doi.org/10.2307/1913267</a>.
 </div>
 <div id="ref-srinivasan" class="csl-entry" role="listitem">
 Srinivasan, Siddarth, Geoff Gordon, and Byron Boots. 2018. <span>“Learning Hidden Quantum Markov Models.”</span> <em>Proceedings of the Twenty-First International Conference on Artificial Intelligence and Statistics</em>, Proceedings of machine learning research, vol. 84: 1979–87. <a href="https://proceedings.mlr.press/v84/srinivasan18a.html">https://proceedings.mlr.press/v84/srinivasan18a.html</a>.

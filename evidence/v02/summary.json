@@ -1,0 +1,473 @@
+{
+  "replication_run": 47568345603,
+  "fits": {
+    "macos": {
+      "historical": {
+        "HMM": {
+          "attempts": 24,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 6,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 18
+          },
+          "winning_starts_zero_based": {
+            "1": 2,
+            "0": 1,
+            "2": 3
+          },
+          "largest_validation_spread": 0.004300543903570708
+        },
+        "Instrument": {
+          "attempts": 24,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 9,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 15
+          },
+          "winning_starts_zero_based": {
+            "0": 2,
+            "2": 2,
+            "3": 1,
+            "1": 1
+          },
+          "largest_validation_spread": 0.19504785252203888
+        }
+      },
+      "synthetic": {
+        "HMM": {
+          "attempts": 432,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 134,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 298
+          },
+          "winning_starts_zero_based": {
+            "1": 23,
+            "3": 30,
+            "2": 29,
+            "0": 26
+          },
+          "largest_validation_spread": 0.049439402509747876
+        },
+        "Instrument": {
+          "attempts": 432,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 291,
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 141
+          },
+          "winning_starts_zero_based": {
+            "1": 27,
+            "0": 34,
+            "2": 23,
+            "3": 24
+          },
+          "largest_validation_spread": 0.12154450586960008
+        }
+      }
+    },
+    "linux": {
+      "historical": {
+        "HMM": {
+          "attempts": 24,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 5,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 19
+          },
+          "winning_starts_zero_based": {
+            "1": 2,
+            "0": 1,
+            "2": 3
+          },
+          "largest_validation_spread": 0.004239227934804912
+        },
+        "Instrument": {
+          "attempts": 24,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 11,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 13
+          },
+          "winning_starts_zero_based": {
+            "3": 2,
+            "2": 2,
+            "0": 1,
+            "1": 1
+          },
+          "largest_validation_spread": 0.1668266251390338
+        }
+      },
+      "synthetic": {
+        "HMM": {
+          "attempts": 432,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 306,
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 126
+          },
+          "winning_starts_zero_based": {
+            "1": 28,
+            "3": 34,
+            "2": 24,
+            "0": 22
+          },
+          "largest_validation_spread": 0.04945846453996605
+        },
+        "Instrument": {
+          "attempts": 432,
+          "nonconverged": 0,
+          "fallback": 0,
+          "messages": {
+            "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH": 141,
+            "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL": 291
+          },
+          "winning_starts_zero_based": {
+            "1": 25,
+            "0": 40,
+            "2": 25,
+            "3": 18
+          },
+          "largest_validation_spread": 0.12154463486899003
+        }
+      }
+    }
+  },
+  "historical": {
+    "GBP-1": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 2.220446049250313e-16,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 1.1102230246251565e-16,
+        "Markov 2": 1.1102230246251565e-16,
+        "Ridge logistic": 2.220446049250313e-16,
+        "HMM": 8.400144668185838e-06,
+        "Instrument": 0.0396266562832876
+      },
+      "one_step_delta": [
+        -0.0006641018047659423,
+        -0.000695541181699496
+      ]
+    },
+    "GBP-5": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 0,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 5.551115123125783e-17,
+        "Markov 2": 1.1102230246251565e-16,
+        "Ridge logistic": 5.551115123125783e-16,
+        "HMM": 9.268479109203476e-07,
+        "Instrument": 2.0603063206670047e-05
+      },
+      "one_step_delta": [
+        -0.0008808658250282429,
+        -0.0008803378954783662
+      ]
+    },
+    "JPY-1": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 0,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 1.1102230246251565e-16,
+        "Markov 2": 2.220446049250313e-16,
+        "Ridge logistic": 2.220446049250313e-16,
+        "HMM": 3.084411870357684e-08,
+        "Instrument": 0.0004419544232766581
+      },
+      "one_step_delta": [
+        -8.032273169258309e-07,
+        -2.1727571065931187e-05
+      ]
+    },
+    "JPY-5": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 3.3306690738754696e-16,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 0,
+        "Markov 2": 1.1102230246251565e-16,
+        "Ridge logistic": 6.661338147750939e-16,
+        "HMM": 9.19487830874921e-07,
+        "Instrument": 5.887055729547619e-05
+      },
+      "one_step_delta": [
+        -0.0004847884735476597,
+        -0.00048473946254163513
+      ]
+    },
+    "US-equity-1": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 0,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 1.1102230246251565e-16,
+        "Markov 2": 1.1102230246251565e-16,
+        "Ridge logistic": 1.1102230246251565e-16,
+        "HMM": 1.0076606544728861e-06,
+        "Instrument": 8.919326308642894e-07
+      },
+      "one_step_delta": [
+        0.02409086525447882,
+        0.024090517352822298
+      ]
+    },
+    "US-equity-5": {
+      "max_probability_by_model": {
+        "Constant 50%": 0,
+        "Frequency": 0,
+        "Majority": 0,
+        "Persistence": 0,
+        "Markov 1": 1.1102230246251565e-16,
+        "Markov 2": 1.1102230246251565e-16,
+        "Ridge logistic": 1.1102230246251565e-16,
+        "HMM": 1.5348214499333324e-07,
+        "Instrument": 3.0205831169638486e-09
+      },
+      "one_step_delta": [
+        -0.013085334200458251,
+        -0.013085325994280786
+      ]
+    }
+  },
+  "synthetic_replication": {
+    "max_absolute_delta_difference": 0.08839691577158293,
+    "changed_winner_count": 6,
+    "different_start_selections": {
+      "HMM": 28,
+      "Instrument": 26
+    }
+  },
+  "synthetic_summary": [
+    {
+      "generator": "IID",
+      "n": 400,
+      "wins": 5,
+      "mean": -0.009726308786738025,
+      "min": -0.0422828075751468,
+      "max": 0.011324125941918228,
+      "oracle_mae": {
+        "HMM": 0.037580838466342366,
+        "Instrument": 0.03934043547383984
+      }
+    },
+    {
+      "generator": "IID",
+      "n": 1200,
+      "wins": 3,
+      "mean": 0.002064486350978038,
+      "min": -0.0051329246680583696,
+      "max": 0.013911236644852276,
+      "oracle_mae": {
+        "HMM": 0.023191440170609725,
+        "Instrument": 0.03421336239195
+      }
+    },
+    {
+      "generator": "Markov",
+      "n": 400,
+      "wins": 4,
+      "mean": -0.0026110187694387186,
+      "min": -0.01751638819497614,
+      "max": 0.02266615516092496,
+      "oracle_mae": {
+        "HMM": 0.03483768975129431,
+        "Instrument": 0.05057806848394858
+      }
+    },
+    {
+      "generator": "Markov",
+      "n": 1200,
+      "wins": 1,
+      "mean": -0.0019686932796411463,
+      "min": -0.018601794419487616,
+      "max": 0.0034208864965755703,
+      "oracle_mae": {
+        "HMM": 0.026238907045873425,
+        "Instrument": 0.0204969951842682
+      }
+    },
+    {
+      "generator": "persistent-HMM",
+      "n": 400,
+      "wins": 2,
+      "mean": 0.0014299490208462273,
+      "min": -0.031181869768685977,
+      "max": 0.027194237036668678,
+      "oracle_mae": {
+        "HMM": 0.05415630872848518,
+        "Instrument": 0.05598951519469098
+      }
+    },
+    {
+      "generator": "persistent-HMM",
+      "n": 1200,
+      "wins": 3,
+      "mean": -0.000187944768747302,
+      "min": -0.007526511994306095,
+      "max": 0.005674509878651257,
+      "oracle_mae": {
+        "HMM": 0.026208015225922848,
+        "Instrument": 0.02621552819886402
+      }
+    },
+    {
+      "generator": "fast-HMM",
+      "n": 400,
+      "wins": 2,
+      "mean": 0.007270069306469747,
+      "min": -0.022033397920959374,
+      "max": 0.04114920652207943,
+      "oracle_mae": {
+        "HMM": 0.03460115349776092,
+        "Instrument": 0.03970279021197919
+      }
+    },
+    {
+      "generator": "fast-HMM",
+      "n": 1200,
+      "wins": 3,
+      "mean": 0.0009070066024866411,
+      "min": -0.0027659806954847266,
+      "max": 0.005833934236369687,
+      "oracle_mae": {
+        "HMM": 0.02389233836598645,
+        "Instrument": 0.030671996349941697
+      }
+    },
+    {
+      "generator": "eta-0",
+      "n": 400,
+      "wins": 5,
+      "mean": -0.009726308786738025,
+      "min": -0.0422828075751468,
+      "max": 0.011324125941918228,
+      "oracle_mae": {
+        "HMM": 0.037580838466342366,
+        "Instrument": 0.03934043547383984
+      }
+    },
+    {
+      "generator": "eta-0",
+      "n": 1200,
+      "wins": 3,
+      "mean": 0.002064486350978038,
+      "min": -0.0051329246680583696,
+      "max": 0.013911236644852276,
+      "oracle_mae": {
+        "HMM": 0.023191440170609725,
+        "Instrument": 0.03421336239195
+      }
+    },
+    {
+      "generator": "eta-0.35",
+      "n": 400,
+      "wins": 4,
+      "mean": 0.0019553288165642946,
+      "min": -0.019627203050754605,
+      "max": 0.05069124808285819,
+      "oracle_mae": {
+        "HMM": 0.052261597011651374,
+        "Instrument": 0.05574572679678223
+      }
+    },
+    {
+      "generator": "eta-0.35",
+      "n": 1200,
+      "wins": 3,
+      "mean": -0.0010707960233808378,
+      "min": -0.00973463437976585,
+      "max": 0.011038996868554363,
+      "oracle_mae": {
+        "HMM": 0.045711339697933014,
+        "Instrument": 0.03500393393198245
+      }
+    },
+    {
+      "generator": "eta-0.70",
+      "n": 400,
+      "wins": 5,
+      "mean": -0.03444156937844245,
+      "min": -0.0653757862345502,
+      "max": 0.0007755518369638725,
+      "oracle_mae": {
+        "HMM": 0.11638613603534492,
+        "Instrument": 0.06080645851221581
+      }
+    },
+    {
+      "generator": "eta-0.70",
+      "n": 1200,
+      "wins": 6,
+      "mean": -0.026516546663555646,
+      "min": -0.042111266731632235,
+      "max": -0.0066540823384629855,
+      "oracle_mae": {
+        "HMM": 0.11686134961723603,
+        "Instrument": 0.02848244634852775
+      }
+    },
+    {
+      "generator": "eta-1",
+      "n": 400,
+      "wins": 2,
+      "mean": 0.013841261875738512,
+      "min": -0.007346634267256902,
+      "max": 0.04552412759315749,
+      "oracle_mae": {
+        "HMM": 0.03644343658215409,
+        "Instrument": 0.04963389650898821
+      }
+    },
+    {
+      "generator": "eta-1",
+      "n": 1200,
+      "wins": 3,
+      "mean": 0.002610474907824308,
+      "min": -0.0014421721754246386,
+      "max": 0.01088919038885372,
+      "oracle_mae": {
+        "HMM": 0.030318070844671884,
+        "Instrument": 0.033982373703949444
+      }
+    },
+    {
+      "generator": "alternating",
+      "n": 400,
+      "wins": 4,
+      "mean": -0.010760485632489492,
+      "min": -0.056115585343591956,
+      "max": 0.02143882170139788,
+      "oracle_mae": {
+        "HMM": 0.07214901344598355,
+        "Instrument": 0.06926109958880479
+      }
+    },
+    {
+      "generator": "alternating",
+      "n": 1200,
+      "wins": 1,
+      "mean": 0.015559287642457712,
+      "min": -0.0026932263012331426,
+      "max": 0.07264705458674936,
+      "oracle_mae": {
+        "HMM": 0.07496587866299559,
+        "Instrument": 0.1054862321471125
+      }
+    }
+  ]
+}

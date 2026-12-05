@@ -30,6 +30,11 @@ converted = converted.replace(
     '<img alt="Paired instrument minus HMM log-loss differences and moving-block intervals across nine series" src="figures/uncertainty.png"',
 )
 
+converted = converted.replace(
+    '<img src="figures/seed-differences.png"',
+    '<img alt="Six seed-level log-loss differences per generator, compared at 400 and 1200 observations" src="figures/seed-differences.png"',
+)
+
 links = re.findall(
     r'<section id="([^"]+)"[^>]*>\s*<h1[^>]*>(.*?)</h1>', converted, re.S
 )

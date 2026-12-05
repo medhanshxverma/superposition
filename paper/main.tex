@@ -5,13 +5,13 @@
 \definecolor{plum}{HTML}{553771}
 \hypersetup{colorlinks=true,allcolors=plum,pdftitle={Beyond the Transition Matrix}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\title{\small\textsc{Superposition \quad / \quad Independent working paper}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
+\title{\small\textsc{Superposition \quad / \quad Independent working paper v0.2}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
 \author{Medhansh Verma\\\small Original TJ Quantum Lab project and research direction\\\small Subsequent mathematical audit, implementation and extensions were AI-assisted}
 \date{December 5, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. A seeded partial-instrument generator yields a different ranking. The matrix construction establishes representability; the historical evaluation supplies limited evidence about predictive skill.
+A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. The frozen extension adds GBP and JPY fixings and an annual US broad-equity series. All three adjusted primary intervals include zero. The instrument has lower loss on six of six longer simulations at one partial-measurement setting. Independent Linux execution reproduces the analytical witness, yet changes the fitted winner in six of 108 synthetic comparisons. The historical results establish no forecasting advantage.
 \end{abstract}
 
 \section{Motivation and recovered evidence}
@@ -88,7 +88,7 @@ Continuous propagation uses $\mathcal L\rho=-i[H,\rho]+\sum_j(L_j\rho L_j^\dagge
 On arm64 macOS, Python 3.10.5 and SciPy 1.15.3, one execution of the original 170,100-point grid took 3.515 s (loss $4.0762\times10^{-5}$). Removing the dephasing loop and using analytical probabilities took 0.0389 s over 9,450 points with the same loss to rounding. The inverse used one construction, 0.0000152 s and zero binary64 residual. Bounded optimization took 0.00272 s with loss $1.08\times10^{-16}$. Timings include Python overhead, and the short single-call timing is especially sensitive to clock noise.
 
 \newpage
-\section{Forecast design and historical findings}
+\section{Archived v0.1 forecast design and historical findings}
 The pre-evaluation protocol is versioned in Git. The European Central Bank supplies USD per EUR on publication days. We retain 2,305 fixings from January 4, 2016 to December 31, 2024, producing 2,304 signed changes. Training ends May 31, 2021, validation ends March 10, 2023. The first final origin is March 13, 2023. At horizon one the first evaluated target is March 14. Both origin and target lie in the final interval at all horizons. A validation observation can inform a subsequent filtered state. The trained coefficients remain frozen. Returns are computed across consecutive available fixings, with no holiday interpolation.
 
 Models include frequency (one probability), majority and persistence decisions, an order-one chain (two), an order-two chain (four), and logistic regression on two lagged binary symbols (three including intercept, $L_2$ penalty, $C=1$). Count estimators use symmetric half-count smoothing. The HMM has two transition and two emission probabilities. The instrument has five nominal parameters $(\Omega,\Delta,\gamma,p,\eta)$, with possible equivalences. Both start from a fixed symmetric state, use two numerical starts, and select the candidate by validation log loss. Multi-horizon logistic and higher-order forecasts propagate the distribution over the last two symbols. Deterministic baselines retain infinite loss on impossible outcomes. All models see identical realized targets.
@@ -120,10 +120,13 @@ For a stronger econometric comparison, we estimated a two-state Gaussian switchi
 
 In OrderFlow, the synthetic news event occurred at simulator time 432 ms. Before it, 68.18\% of 66 price changes were nonnegative. From the event onward the fraction was 70.73\% of 82. The similar unconditional fractions illustrate why an externally scheduled intervention does not by itself establish a change in the label-generating regime. We retain the original event identifier, time and surrounding filtered histories in the timeline.
 
+\input{validation-v02}
+
+\clearpage
 \section{Limitations and conclusion}
 The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.
 
-Historical evidence here concerns one currency pair and fixing convention. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Two starts cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
+Historical evidence now covers three EUR currency quotations and one annual US equity series. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Four starts in the extension still cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
 
 The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.
 
@@ -132,6 +135,20 @@ The strongest result is an exact statement about what the observed counts can id
 \raggedright From the repository root install the pinned Python research requirements, then run \texttt{python -m experiments.audit}, \texttt{python -m experiments.study}, \texttt{python -m experiments.advanced}, \texttt{python -m experiments.diagnostics}, and \texttt{python -m pytest}. Run \texttt{node tests/browser-parity.mjs} for the JavaScript fixtures. The figure and table scripts consume the recorded machine-readable evidence. The manuscript was compiled from this source. The interactive paper and Split Experiment are linked from the public research site.
 
 Medhansh Verma developed the original research question and Q Lab project. The audit, numerical implementation, extended experiments, figures and manuscript were developed with AI assistance. The historical fixing series is sourced from the European Central Bank, transformed into signed changes for this study. The working paper makes no claim of peer review or institutional endorsement.
+\subsection*{Reproducing the frozen extension}
+Use the committed CSV extracts, which have fixed date windows and hashes. Run the following from the repository root using the release requirements. A separate output directory keeps an independent run available for comparison.
+\begin{verbatim}
+python -m experiments.validation_v02 historical --out replication
+python -m experiments.validation_v02 recovery --out replication
+python -m experiments.review_v02 replication/platform.json
+python -m pytest -q
+node tests/browser-parity.mjs
+\end{verbatim}
+The historical JSON includes all nine model scores and bootstrap limits. Each forecast CSV keys the true symbol and nine probabilities by origin, target and horizon. The recovery file retains seeds, optimizer attempts, oracle errors and scores. The Linux subdirectory in \texttt{evidence/v02} contains a second full evaluation. Reviewers can reproduce the larger study from the frozen extracts without contacting either provider.
+
+\subsection*{Questions for mentor review}
+Would evaluation on a separately licensed point-in-time equity panel change the external validity of the annual comparison? Which preparations and measurements would distinguish the remaining partial-instrument equivalences? Could profile likelihood or a more robust optimizer reduce platform sensitivity without adapting a model to this holdout? A future protocol can address each question on fresh outcomes.
+
 \subsection*{Release evidence}
 \begin{center}
 \begin{tabular}{ll}

@@ -24,6 +24,7 @@ export function validationView(id, all, v) {
   if (v.lag === "5") html += '<p>The five-return target overlaps information available at the forecast origin when the horizon is below five.</p>';
   if (id === "forecast") {
     html += table(["Model","Log loss (nats)","Brier"],scores.map(r => [r.model,fixed(r.logloss),fixed(r.brier)]));
+    html += '<details id="origin-record" data-key="' + key + '" data-h="' + h + '"><summary>Inspect an individual forecast</summary><div></div></details>';
     html += '<p>The fair coin assigns each sign 50%. A deterministic miss has infinite log loss.</p>';
   } else {
     html += '<div class="plot">' + intervals(u) + '</div>' + table(["Block","Mean Δ","95% limits","Multiplicity sensitivity*"],u.intervals.map(r => [r.block,fixed(u.delta),[r.lo,r.hi].map(fixed).join(" to "),[r.family_lo,r.family_hi].map(fixed).join(" to ")]));

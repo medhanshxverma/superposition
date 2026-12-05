@@ -32,6 +32,11 @@ for (const [name, engine] of Object.entries({chromium, firefox, webkit})) {
       await page.locator("#control-distance").selectOption("Middle");
       const expected = scores["US-equity-1"].scores.find(r=>r.model==="Instrument" && r.h===2);
       assert.ok((await page.locator("#display").innerText()).includes(expected.logloss.toFixed(6)));
+      await page.getByText("Inspect an individual forecast").click();
+      await page.getByLabel("Forecast origin").waitFor();
+      await page.getByLabel("Forecast origin").focus();
+      await page.getByLabel("Forecast origin").press("End");
+      assert.match(await page.locator("#origin-record").innerText(),/target 2015-12-31/);
       await go("uncertainty?series=JPY&lag=5&distance=Farthest","Multiplicity sensitivity");
       assert.ok((await page.locator("#display").innerText()).includes(scores["JPY-5"].uncertainty[2].delta.toFixed(6)));
       await page.getByText("Inspect optimizer starts").click();
