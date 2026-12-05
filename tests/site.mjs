@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 const root=process.env.SITE_URL||'http://127.0.0.1:8080/superposition/';
 const dir='browser-evidence';await fs.mkdir(dir,{recursive:true});
-const browser=await chromium.launch({headless:true});const page=await browser.newPage();
+const browser=await chromium.launch({headless:true});const context=await browser.newContext();const page=await context.newPage();
 const errors=[];page.on('pageerror',e=>errors.push(e.message));
 const layouts=[],routes=[],axe=[],timing=[];const ids=['physics','split','observe','phase','noise','map','optimizer','ensemble','tomography','circuits','regime','timeline','forecast','uncertainty','three','time','engine','archive','notebook'];
 try{

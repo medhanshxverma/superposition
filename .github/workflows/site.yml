@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 -m http.server 8080 -d preview > /tmp/superposition-http.log 2>&1 &
           node tests/site.mjs
+          node tests/performance.mjs
       - uses: actions/upload-artifact@v7
         if: always()
         with:
