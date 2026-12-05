@@ -40,3 +40,21 @@ The static site can be built with standard-library Python alone using the commit
 - **paper** contains the complete LaTeX manuscript, bibliography, data-driven tables and figures.
 
 See DATA_MANIFEST.md and THIRD_PARTY_NOTICES.md for source terms and transformations. Project rights are described in LICENSE. Review the training exercises in STUDY_GUIDE.md before interpreting the figures as evidence about market prediction.
+
+## Supplementary results
+
+The short-pipeline notebook separately records 5,315 observations. The Colab counts supply the analytical reconstruction. Secondary seed replications on a partial generator favored the instrument on eight of eight seeds. On a classical HMM generator it scored better on two of eight. A post-protocol switching autoregression using past return magnitudes obtained an ECB one-step log loss of 0.692071. These experiments are exploratory. Run the following after the primary fit.
+
+~~~sh
+python -m experiments.robustness
+python -m experiments.timeline
+python -m experiments.performance
+~~~
+
+## Interface
+
+![The Obsidian desktop laboratory](evidence/browser/home-1440-obsidian.png)
+
+Open the instrument menu or press Ctrl/Cmd+K. Each laboratory has numeric controls and a numerical result. Save an experiment to compare configurations in the local notebook. The Split Experiment exposes the common one-step probabilities and different unobserved trajectories. The Observation Lab updates a posterior after each symbol. The Degeneracy Map evaluates the actual fitting loss. Financial instruments display recorded forecast scores, timeline filters, state definitions and paired uncertainty.
+
+The supplementary three-level trajectories and classification summaries can be regenerated with `python -m experiments.qutrit_states` and `python scripts/metric_tables.py`. The independent ridge-solver check uses `PYTHONPATH=. python scripts/science_crosscheck.py`.

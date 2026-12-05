@@ -17,7 +17,7 @@ A fitted transition matrix can conceal incompatible predictions about the underl
 \section{Motivation and recovered evidence}
 The \href{https://qlab.sites.tjhsst.edu/projects/detail/135/}{original Q Lab listing} identifies the project as \emph{Quantum Two-Level Oscillation Model of Bull--Bear Market Regimes}. Its observable was the sign of an adjusted daily log return, available after the day's closing price. An economic regime can persist across negative and positive days. Hamilton's model of discrete changes in economic growth illustrates a different meaning of latent regime \cite{hamilton}. Here ``Bull'' is the original basis label for a nonnegative daily return. Model time is measured in observation steps with $\hbar=1$.
 
-The Colab notebook requests adjusted SPY closes beginning January 1, 2005 with no fixed end date. It records 5,341 returns, 2,956 Bull and 2,385 Bear. The standalone archive contains 13 rolling fits. The three external PNGs have identical hashes and all-white pixels. The embedded notebook plots survive. Source and public derivative hashes are in the archive ledger. The exact price vintage is unavailable. All subsequent calculations from the counts use a sufficient statistic; they cannot reconstruct the original sequence.
+The Colab notebook requests adjusted SPY closes beginning January 1, 2005 with no fixed end date. It records 5,341 returns, 2,956 Bull and 2,385 Bear. The short pipeline separately records 5,315 directions (2,946 Bull and 2,369 Bear), and its outgoing counts differ. We use the Colab counts for the analytical reconstruction. The standalone archive contains 13 rolling fits. The three external PNGs have identical hashes and all-white pixels. The embedded notebook plots survive. Source and public derivative hashes are in the archive ledger. The exact price vintage is unavailable. All subsequent calculations from the counts use a sufficient statistic; they cannot reconstruct the original sequence.
 
 \newpage
 \section{From the Hamiltonian to observable probabilities}
@@ -113,6 +113,13 @@ The partially measured generator gives the fitted instrument lower held-out log 
 \end{figure}
 
 \newpage
+\section{Supplementary checks after the primary evaluation}
+A second simulation study repeated two mechanisms at eight additional seeds (801 through 808). For the partially observed generator the instrument obtained a lower one-step log loss on all eight draws. Its mean difference from the HMM was $-0.02256$ nats per target. For the HMM generator the instrument won two of eight and its mean difference was $+0.00090$. These comparisons illustrate recovery of predictive structure across realizations in two fixed parameter settings. They do not imply recovery of a unique latent state or superiority across broader generator families.
+
+For a stronger econometric comparison, we estimated a two-state Gaussian switching autoregression with state-specific means, autoregressive coefficients and innovation scales. The latent Markov chain has two transition parameters. At each origin we integrate each state's conditional Gaussian density above zero and weight by the one-step predictive regime probabilities. This analysis uses magnitudes of past fixing changes, an information advantage over binary-only histories. Its matched one-step log loss was 0.692071. An adaptive Markov estimator using a 126-observation window chosen on validation scored 0.701665. These secondary results were designed after the primary evaluation. They reinforce the sensitivity of small score differences to the model class and information set.
+
+In OrderFlow, the synthetic news event occurred at simulator time 432 ms. Before it, 68.18\% of 66 price changes were nonnegative. From the event onward the fraction was 70.73\% of 82. The similar unconditional fractions illustrate why an externally scheduled intervention does not by itself establish a change in the label-generating regime. We retain the original event identifier, time and surrounding filtered histories in the timeline.
+
 \section{Limitations and conclusion}
 The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.
 
@@ -120,10 +127,25 @@ Historical evidence here concerns one currency pair and fixing convention. The o
 
 The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.
 
+\newpage
 \section*{Reproducibility and attribution}
 \raggedright From the repository root install the pinned Python research requirements, then run \texttt{python -m experiments.audit}, \texttt{python -m experiments.study}, \texttt{python -m experiments.advanced}, \texttt{python -m experiments.diagnostics}, and \texttt{python -m pytest}. Run \texttt{node tests/browser-parity.mjs} for the JavaScript fixtures. The figure and table scripts consume the recorded machine-readable evidence. The manuscript was compiled from this source. The interactive paper and Split Experiment are linked from the public research site.
 
 Medhansh Verma developed the original research question and Q Lab project. The audit, numerical implementation, extended experiments, figures and manuscript were developed with AI assistance. The historical fixing series is sourced from the European Central Bank, transformed into signed changes for this study. The working paper makes no claim of peer review or institutional endorsement.
+\subsection*{Release evidence}
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Quantity & Evidence in the repository \\
+\midrule
+Original counts and two sample vintages & \texttt{archive/README.md} \\
+Numerical parity, grid and optimizer trace & \texttt{evidence/audit.json} \\
+Each forecast origin, target and probability & \texttt{evidence/predictions-ECB.csv} \\
+Paired draws and initialization sensitivity & \texttt{evidence/study.json} \\
+Post-protocol models and seed replications & \texttt{evidence/robustness.json} \\
+\bottomrule
+\end{tabular}
+\end{center}
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

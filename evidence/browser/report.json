@@ -1,0 +1,131 @@
+{
+  "browser": "159.0.8154.6",
+  "layouts": [
+    {
+      "width": 320,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "light": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "light": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "light": true,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "light": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "light": true,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "light": false,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "light": true,
+      "overflow": false
+    }
+  ],
+  "routes": [
+    "physics",
+    "split",
+    "observe",
+    "phase",
+    "noise",
+    "map",
+    "optimizer",
+    "ensemble",
+    "tomography",
+    "circuits",
+    "regime",
+    "timeline",
+    "forecast",
+    "uncertainty",
+    "three",
+    "time",
+    "engine",
+    "archive",
+    "notebook"
+  ],
+  "axe": [
+    {
+      "id": "overview",
+      "violations": []
+    },
+    {
+      "id": "physics",
+      "violations": []
+    },
+    {
+      "id": "split",
+      "violations": []
+    },
+    {
+      "id": "observe",
+      "violations": []
+    },
+    {
+      "id": "map",
+      "violations": []
+    },
+    {
+      "id": "forecast",
+      "violations": []
+    },
+    {
+      "id": "archive",
+      "violations": []
+    }
+  ],
+  "timing": [
+    {
+      "domContentLoaded": 32.09999999997672,
+      "slider_update_ms": 1.1999999999825377
+    },
+    {
+      "domContentLoaded": 12,
+      "slider_update_ms": 1.3999999999941792
+    },
+    {
+      "domContentLoaded": 10.300000000017462,
+      "slider_update_ms": 1.2000000000116415
+    }
+  ],
+  "errors": []
+}

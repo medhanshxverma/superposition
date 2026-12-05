@@ -46,3 +46,12 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+      - uses: actions/checkout@v7
+      - name: Verify published entry points and content
+        run: |
+          base=https://medhanshxverma.github.io/superposition
+          curl -fsSL --retry 5 "$base/" -o /tmp/published-home.html
+          cmp /tmp/published-home.html web/index.html
+          curl -fsSL --retry 5 "$base/working-paper.pdf" -o /tmp/published-paper.pdf
+          cmp /tmp/published-paper.pdf paper/main.pdf
+          for item in paper.html mini.html engine.mjs data/study.json archive/ledger.json; do curl -fsSL "$base/$item" -o /dev/null; done

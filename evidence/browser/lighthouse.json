@@ -1,0 +1,26 @@
+[
+  {
+    "version": "13.7.0",
+    "score": 0.97,
+    "lcp_ms": 1502.4345,
+    "cls": 0.1095407061201862,
+    "throttling": "simulate",
+    "formFactor": "mobile"
+  },
+  {
+    "version": "13.7.0",
+    "score": 0.95,
+    "lcp_ms": 1502.5563,
+    "cls": 0.13175577140842,
+    "throttling": "simulate",
+    "formFactor": "mobile"
+  },
+  {
+    "version": "13.7.0",
+    "score": 0.92,
+    "lcp_ms": 1503.54255,
+    "cls": 0.17183698951952722,
+    "throttling": "simulate",
+    "formFactor": "mobile"
+  }
+]

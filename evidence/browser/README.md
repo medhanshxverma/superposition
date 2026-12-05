@@ -1,0 +1,1 @@
+Real Linux Chromium viewport captures and performance evidence. The original verified build is documented in GitHub Actions run 47565767477. Mobile screenshots emulate a narrow viewport. The accessibility sweep is a bounded automated test, not a complete WCAG audit. Each run stores details in its browser-evidence artifact.

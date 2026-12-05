@@ -1,0 +1,397 @@
+{
+  "secondary": true,
+  "switching": {
+    "logloss": 0.6920712130318251,
+    "fits": [
+      {
+        "params": [
+          0.01462972535446366,
+          0.15966099142810442,
+          0.005051655866380184,
+          0.16158367882335908,
+          0.009199451596436908,
+          -0.09142542202820676,
+          0.8697278919160254,
+          1.8723481622489324
+        ],
+        "validation_logloss": 0.6950501844915669,
+        "converged": true,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH"
+      },
+      {
+        "params": [
+          0.15953898478626777,
+          0.014620625785044436,
+          0.16135410342373926,
+          0.00504906341374731,
+          -0.09113393549236018,
+          0.009193287964047572,
+          1.8723154352411253,
+          0.8697431975347103
+        ],
+        "validation_logloss": 0.6950435378578262,
+        "converged": true,
+        "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL"
+      }
+    ],
+    "scale": 0.004597385562119917
+  },
+  "rollingMarkov": {
+    "logloss": 0.7016652434008893,
+    "window": 126
+  },
+  "replicates": [
+    {
+      "mechanism": "hidden",
+      "seed": 801,
+      "model": "HMM",
+      "logloss": 0.5954869063131606,
+      "oracle_mae": 0.018593802250893986,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 801,
+      "model": "Instrument",
+      "logloss": 0.5897320102395653,
+      "oracle_mae": 0.007415236333491076,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 802,
+      "model": "HMM",
+      "logloss": 0.6420459200986324,
+      "oracle_mae": 0.02601228709113239,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 802,
+      "model": "Instrument",
+      "logloss": 0.6431896060290212,
+      "oracle_mae": 0.02819279854720612,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 803,
+      "model": "HMM",
+      "logloss": 0.6462384856229126,
+      "oracle_mae": 0.062195423993097305,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 803,
+      "model": "Instrument",
+      "logloss": 0.6487391752992818,
+      "oracle_mae": 0.0532660104994835,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 804,
+      "model": "HMM",
+      "logloss": 0.5495906567662607,
+      "oracle_mae": 0.02042219460178764,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 804,
+      "model": "Instrument",
+      "logloss": 0.5529452807931444,
+      "oracle_mae": 0.017537040911090405,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 805,
+      "model": "HMM",
+      "logloss": 0.5877665349478619,
+      "oracle_mae": 0.027582977837486613,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 805,
+      "model": "Instrument",
+      "logloss": 0.5947294405560973,
+      "oracle_mae": 0.042385213552697414,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 806,
+      "model": "HMM",
+      "logloss": 0.6214504701663792,
+      "oracle_mae": 0.030954294037048486,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 806,
+      "model": "Instrument",
+      "logloss": 0.6186439674584817,
+      "oracle_mae": 0.02817648676307161,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 807,
+      "model": "HMM",
+      "logloss": 0.5752563723405786,
+      "oracle_mae": 0.024675821983166923,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 807,
+      "model": "Instrument",
+      "logloss": 0.5767324776847513,
+      "oracle_mae": 0.020687925253474192,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 808,
+      "model": "HMM",
+      "logloss": 0.6310932600747343,
+      "oracle_mae": 0.027707424946579698,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "hidden",
+      "seed": 808,
+      "model": "Instrument",
+      "logloss": 0.631400313538258,
+      "oracle_mae": 0.03607997846020194,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 801,
+      "model": "HMM",
+      "logloss": 0.6878948675840437,
+      "oracle_mae": 0.11379494403419566,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 801,
+      "model": "Instrument",
+      "logloss": 0.6667284658008263,
+      "oracle_mae": 0.024650491499237072,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 802,
+      "model": "HMM",
+      "logloss": 0.6908233334160104,
+      "oracle_mae": 0.11285954891358814,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 802,
+      "model": "Instrument",
+      "logloss": 0.6661870869097217,
+      "oracle_mae": 0.03379902701246152,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 803,
+      "model": "HMM",
+      "logloss": 0.6930904783294689,
+      "oracle_mae": 0.11096885591200875,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 803,
+      "model": "Instrument",
+      "logloss": 0.6924063470047094,
+      "oracle_mae": 0.03654607159876295,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 804,
+      "model": "HMM",
+      "logloss": 0.6928621328699226,
+      "oracle_mae": 0.1118254325261264,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 804,
+      "model": "Instrument",
+      "logloss": 0.6779414944216727,
+      "oracle_mae": 0.08145797835116099,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 805,
+      "model": "HMM",
+      "logloss": 0.684643862136516,
+      "oracle_mae": 0.11412799096129796,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 805,
+      "model": "Instrument",
+      "logloss": 0.6402982068925415,
+      "oracle_mae": 0.03203177510943425,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 806,
+      "model": "HMM",
+      "logloss": 0.6924463386399908,
+      "oracle_mae": 0.11407888421593698,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 806,
+      "model": "Instrument",
+      "logloss": 0.6725798792890477,
+      "oracle_mae": 0.014069869826629477,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 807,
+      "model": "HMM",
+      "logloss": 0.6880087751649269,
+      "oracle_mae": 0.1146796688594066,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 807,
+      "model": "Instrument",
+      "logloss": 0.6506133269632012,
+      "oracle_mae": 0.04171409665966972,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 808,
+      "model": "HMM",
+      "logloss": 0.6980262985647443,
+      "oracle_mae": 0.1121880490744793,
+      "converged": [
+        true,
+        true
+      ]
+    },
+    {
+      "mechanism": "partial",
+      "seed": 808,
+      "model": "Instrument",
+      "logloss": 0.680554832453402,
+      "oracle_mae": 0.02385446581289224,
+      "converged": [
+        true,
+        true
+      ]
+    }
+  ]
+}
