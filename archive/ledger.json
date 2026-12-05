@@ -1,0 +1,87 @@
+{
+  "inputs": {
+    "quantum_bull_bear.zip": "e8c037fd5bee50c624423b6cbc1970aaf264a5ac3a284949dcf7199edb8a47ba",
+    "quantum_bull_bear_colab.ipynb": "80374bf8b5efd9dc4175ce32e5a138e425ca9351424510319d96c30b09e0b81e"
+  },
+  "files": {
+    "short_term_pipeline.ipynb": {
+      "original_sha256": "72c49165cc1d81cdcc1199022cc163c4a19213ba8921c51042b04e81d879734c",
+      "public_sha256": "e5e1ccc2953947a2cceb4288d8e9a57d326800543292ad872d04e0d3630fe542"
+    },
+    "rolling_transition_probs.png": {
+      "original_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd",
+      "size": [
+        1280,
+        960
+      ],
+      "extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "public_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd"
+    },
+    "estimated_p_over_time.png": {
+      "original_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd",
+      "size": [
+        1280,
+        960
+      ],
+      "extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "public_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd"
+    },
+    "rolling_parameter_fits.csv": {
+      "original_sha256": "5d57733a5be50bc1a3e4a68371fb80928b6356b5c89a54035510e519582517c8",
+      "public_sha256": "5d57733a5be50bc1a3e4a68371fb80928b6356b5c89a54035510e519582517c8"
+    },
+    "estimated_delta_over_time.png": {
+      "original_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd",
+      "size": [
+        1280,
+        960
+      ],
+      "extrema": [
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ],
+        [
+          255,
+          255
+        ]
+      ],
+      "public_sha256": "6b31af54bd8c290a516812e8bd3671d4f3e862008fe6fc3e5cd1d9f613ff60fd"
+    },
+    "quantum_bull_bear_colab.ipynb": {
+      "original_sha256": "80374bf8b5efd9dc4175ce32e5a138e425ca9351424510319d96c30b09e0b81e",
+      "public_sha256": "3d3f1ff4a25c6a001ad82e002589eecc3c7a352ad12f2496a2737273dbdf22d1"
+    }
+  },
+  "zip_entries": 24626
+}

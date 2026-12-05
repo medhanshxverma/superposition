@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "seed": 731,
+  "config": {
+    "seed": 731,
+    "scenario": "Unexpected News",
+    "policy": "TWAP",
+    "parentQuantity": 56,
+    "latency": 2,
+    "decisionLatency": 1,
+    "liquidity": 16,
+    "feeBps": 1,
+    "router": "price",
+    "shock": 1800,
+    "interruption": false,
+    "horizon": 850,
+    "graph": null,
+    "extraNoise": 0,
+    "band": 10000
+  },
+  "session": "orbit-731",
+  "branch": "main",
+  "phase": "Closed",
+  "done": true,
+  "schedulerSteps": 2784,
+  "simulationTimeMs": 853,
+  "eventCount": 3812,
+  "logicalSHA256": "c276da11da938465ddf59d5f72948a654217c559a91133128e235362413ea198",
+  "metrics": {
+    "trades": 149,
+    "volume": 553,
+    "fees": 229818,
+    "rejections": 10,
+    "mark": 1001300,
+    "orders": 320,
+    "queued": 0,
+    "parent": {
+      "quantity": 56,
+      "filled": 56,
+      "notional": 56040300,
+      "fees": 12032,
+      "arrivalPrice": 1000000,
+      "deadline": 810,
+      "firstFillTime": 72,
+      "completionTime": 800,
+      "baselineVolume": 54,
+      "baselineNotional": 53994600,
+      "endVolume": 483,
+      "endNotional": 483274300,
+      "endMark": 1001650,
+      "venueAllocation": {
+        "OFX": 17,
+        "LUX": 14,
+        "ARC": 25
+      },
+      "residual": 0,
+      "completion": 1,
+      "averagePrice": 1000719.6428571428,
+      "opportunityCost": 0,
+      "shortfall": 52332,
+      "vwap": 1000651.9813519814
+    }
+  },
+  "ledger": {
+    "cash": 10000000000,
+    "shares": 1400,
+    "feeAccount": 229818,
+    "participants": 10
+  }
+}
