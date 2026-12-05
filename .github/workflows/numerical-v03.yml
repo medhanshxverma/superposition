@@ -27,6 +27,7 @@ jobs:
           python -m experiments.review_v02 linux-evidence/linux.json
           python -m experiments.review_v03 linux-evidence
           python -m experiments.controls_v03 linux-evidence
+          python -m experiments.hmm_budget_v03 linux-evidence
           python -m experiments.validation_v03 historical linux-evidence
           python -m experiments.validation_v03 recovery linux-evidence
           python -m pytest -q | tee linux-evidence/pytest.txt
