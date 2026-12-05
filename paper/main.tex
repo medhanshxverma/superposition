@@ -1,0 +1,129 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\definecolor{plum}{HTML}{553771}
+\hypersetup{colorlinks=true,allcolors=plum,pdftitle={Beyond the Transition Matrix}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\title{\small\textsc{Superposition \quad / \quad Independent working paper}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
+\author{Medhansh Verma\\\small Original TJ Quantum Lab project and research direction\\\small Subsequent mathematical audit, implementation and extensions were AI-assisted}
+\date{December 5, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. A seeded partial-instrument generator yields a different ranking. The matrix construction establishes representability; the historical evaluation supplies limited evidence about predictive skill.
+\end{abstract}
+
+\section{Motivation and recovered evidence}
+The \href{https://qlab.sites.tjhsst.edu/projects/detail/135/}{original Q Lab listing} identifies the project as \emph{Quantum Two-Level Oscillation Model of Bull--Bear Market Regimes}. Its observable was the sign of an adjusted daily log return, available after the day's closing price. An economic regime can persist across negative and positive days. Hamilton's model of discrete changes in economic growth illustrates a different meaning of latent regime \cite{hamilton}. Here ``Bull'' is the original basis label for a nonnegative daily return. Model time is measured in observation steps with $\hbar=1$.
+
+The Colab notebook requests adjusted SPY closes beginning January 1, 2005 with no fixed end date. It records 5,341 returns, 2,956 Bull and 2,385 Bear. The standalone archive contains 13 rolling fits. The three external PNGs have identical hashes and all-white pixels. The embedded notebook plots survive. Source and public derivative hashes are in the archive ledger. The exact price vintage is unavailable. All subsequent calculations from the counts use a sufficient statistic; they cannot reconstruct the original sequence.
+
+\newpage
+\section{From the Hamiltonian to observable probabilities}
+In the ordered basis $(|B\rangle,|D\rangle)$ write $H=\Omega X+\Delta Z/2$. Since $XZ+ZX=0$, $H^2=k^2 I$ for $k^2=\Omega^2+\Delta^2/4$. Grouping even and odd powers of the exponential gives
+\begin{equation}
+U=\cos(kt)I-i\,t\,\mathrm{sinc}(kt)H,\qquad
+s=|U_{10}|^2=\Omega^2 t^2\,\mathrm{sinc}^2(kt),
+\end{equation}
+where $\mathrm{sinc}(x)=\sin(x)/x$ and $\mathrm{sinc}(0)=1$. At $k=0$ the evolution is the identity. For either initial basis state the unitary flips the observed state with probability $s$.
+
+The next operation multiplies both off-diagonal density entries by $1-\gamma$. This is the channel with operators $\sqrt{1-\gamma/2}\,I,\sqrt{\gamma/2}\,Z$. A phase-damping convention with off-diagonal factor $\sqrt{1-\lambda}$ instead requires $\lambda=1-(1-\gamma)^2$. Finally the original damping has operators $K_0=\mathrm{diag}(1,\sqrt{1-p})$ and $K_1=\sqrt p\,|B\rangle\langle D|$. They satisfy $\sum K_i^\dagger K_i=I$. The outgoing Bear population is $(1-p)$ times its incoming value. Reading rows as current states gives
+\begin{equation}
+Q=\begin{pmatrix}1-(1-p)s&(1-p)s\\p+(1-p)s&(1-p)(1-s)\end{pmatrix}.
+\end{equation}
+No diagonal operation in the final two channels converts coherence into population. This explains the absence of $\gamma$ even though coherence can affect a subsequent unitary step.
+
+\subsection{Existence, boundaries and symmetries}
+Let $a=P_{BD}$ and $b=P_{DB}$. For $0\le a\le b\le1$, choose $p=b-a$ and, when $p<1$, $s=a/(1-p)$. Because $b\le1$, $a\le1-p$ and hence $0\le s\le1$. For $a=0,b=1$ full damping erases all information about $s$. If $b<a$, exchange the basis roles in the damping, choose $p=a-b$ and $s=b/(1-p)$ with the analogous corner case. A restricted grid may exclude an admissible representative. At $p=0$ the direction of damping carries no information.
+
+At $\Delta=0$, $\Omega=(m\pi\pm\arcsin\sqrt{s})/t$ realizes the desired flip. Sign changes of either $\Omega$ or $\Delta$ preserve $s$. More generally choose $k>0$ with $\sin^2(kt)\ge s$ and $\sin(kt)\ne0$. Set $|\Omega|=k\sqrt{s}/|\sin(kt)|$ and $|\Delta|=2\sqrt{k^2-\Omega^2}$. Nodes with $\sin(kt)=0$ give $s=0$ as well. Rescaling $t$ and inversely rescaling the Hamiltonian leaves the propagator fixed.
+
+\begin{equation}
+C=\begin{pmatrix}1610&1346\\1346&1038\end{pmatrix}
+\quad\Rightarrow\quad (p,s,\Omega_{\Delta=0,t=1})=(0.109252255,\;0.511194177,\;0.796593276).
+\end{equation}
+The transition objective generically has rank two, from the factorization through $(p,s)$ and the nonsingular inverse in the interior. A flat profile in $\gamma$ persists at every sample size. Information along the corresponding tangent directions is zero. At stationary points of $s$ the local rank can fall further. Marginal standard errors for four unconstrained parameters would be misleading.
+
+\newpage
+\section{Observation changes the process}
+For a fixed memoryless channel $\mathcal E$, rank-one projectors $\Pi_j$ in a fixed basis and complete observation after every step, the conditional posterior after outcome $j$ is exactly $\Pi_j$. Consequently
+\begin{equation}
+\Pr(Y_{t+1}=j\mid Y_{1:t})=\mathrm{Tr}[\Pi_j\mathcal E(\Pi_{Y_t})]=Q_{Y_tj}.
+\end{equation}
+Summing the product of these transition probabilities over the intermediate labels yields $Q^n$. This requires a fixed channel independent of hidden external memory and an identical rank-one readout. Varying channels give a product of matrices; coarse or incomplete readout can retain history.
+
+Let $D$ discard all off-diagonal entries, $A$ embed a population vector as a diagonal matrix and $R$ read the diagonal. In column-vector notation the exact agreement condition for horizon $n$ and all prepared basis states is $R\mathcal E^n A=(R\mathcal E A)^n$. Invariance of diagonal states or $R\mathcal E=R\mathcal E D$ suffices for every horizon. Exact agreement at one horizon alone does not imply this condition at all horizons. The two-step discrepancy is $R\mathcal E(I-D)\mathcal E A$. It isolates population returned from the previously generated coherence.
+
+\begin{figure}[h]\centering
+\includegraphics[width=.87\linewidth]{figures/split.png}
+\caption{The Split Experiment. All three channels use the count-derived representative and agree at step one. Complete dephasing matches the repeatedly measured Markov chain at every plotted step. Other curves show unmeasured channel evolution.}
+\end{figure}
+At step two the Bull populations are 13.3605\%, 28.0651\% and 55.3736\% for $\gamma=0,0.35,1$. The first two values even lie inside the original dephasing search range. The third is a diagnostic limit outside that range. The unobserved trajectories are model implications. A time series of signs does not record the physical state of a qubit.
+
+\subsection{Three details that change the original interpretation}
+A positive threshold $\tau$ labels $r>\tau$ Bull and $r<-\tau$ Bear. The residual interval $[-\tau,\tau]$ is filled by sign, including zero as Bull. Each branch therefore agrees with the sign rule everywhere. Both pandas label slices include December 31, 2018 when present. A shared state is possible even though the adjacent pairs on either side are different. Finally the multi-step grid fits $\sum_{n=1}^{10}\|Q^n-P^n\|_F^2$. Its targets are powers of an estimated chain, not separately observed horizon frequencies. The original one-step test errors were 0.00036784 for Markov, 0.00043181 for the one-step quantum fit and 0.00032347 for the fit to powers. These aggregate errors cannot answer a sequential likelihood question.
+
+\newpage
+\section{A constrained instrument for sequential prediction}
+Hidden quantum Markov models use outcome-indexed completely positive maps \cite{srinivasan}. We constrain their form to the original channel and a diagonal binary instrument rather than learning arbitrary Kraus operators. Let $M_0=\mathrm{diag}(\sqrt{(1+\eta)/2},\sqrt{(1-\eta)/2})$, and obtain $M_1$ by exchanging the entries. The two diagonal squared entries sum to one at each position. At time $t$ the input $\rho_{t-1}$ is the posterior after the previous observation. Evolve first, then measure:
+\begin{equation}
+\mathcal I_j(\rho)=M_j\mathcal E(\rho)M_j^\dagger,\quad
+p_t(j)=\mathrm{Tr}\,\mathcal I_j(\rho_{t-1}),\quad
+\rho_t=\mathcal I_{y_t}(\rho_{t-1})/p_t(y_t).
+\end{equation}
+The log likelihood sums $\log p_t(y_t)$. A zero probability makes the observed history impossible. The algorithm normalizes each nonzero update. At $\eta=0$ the outcomes are fair coin flips and the normalized update passes through the evolved state. At $\eta=1$ the posterior is a basis projector. Complete dephasing with intermediate strength gives a classical latent population filter with noisy emissions; observing a symbol need not reveal the latent state. Zero damping permits unitary mixing and dephasing without directional relaxation.
+
+For $T=\mathcal I_0+\mathcal I_1$, the $h$-ahead forecast given feedback through $t$ is
+\begin{equation}
+p_{t,h}(j)=\mathrm{Tr}\big[\mathcal I_j T^{h-1}(\rho_t)\big].
+\end{equation}
+The intermediate outcomes are marginalized under the instrument. Omitting their back-action would compute a different experiment. We compare this formula with explicit small-history filtering and density-matrix fixtures. The statistical optimizer uses linear maps on unnormalized trace and Bloch components; the normalized trace equals one after each observation.
+
+\section{Numerics, identification and cost}
+The discrete reference implements explicit Kraus sums. The browser rotates the Bloch vector by Rodrigues' formula and applies transverse contraction and longitudinal relaxation. Qiskit independently assembles a rotated $Z$ evolution on a circuit and applies explicit noise. Maximum density-entry discrepancy on 12 fixtures was $4.46\times10^{-16}$ or less. The JavaScript engine's maximum Bloch-coordinate discrepancy was $3.34\times10^{-16}$ or less. The Choi test constructs $\sum_k|\mathrm{vec}(K_k)\rangle\langle\mathrm{vec}(K_k)|$ and checks positivity \cite{choi}.
+
+Continuous propagation uses $\mathcal L\rho=-i[H,\rho]+\sum_j(L_j\rho L_j^\dagger-\{L_j^\dagger L_j,\rho\}/2)$ \cite{lindblad}. We compare column-vectorized exponentiation with QuTiP's master equation integrator using $Z$, lowering and raising collapse operators. The fixture maximum was $1.07\times10^{-11}$ or less. A separate ODE test checks the propagator. With only dephasing, $\gamma=1-e^{-\lambda t}$ matches the discrete factor. With noncommuting drive and noise, a product of channel steps generally differs from exponentiating their summed generator.
+
+On arm64 macOS, Python 3.10.5 and SciPy 1.15.3, one execution of the original 170,100-point grid took 3.515 s (loss $4.0762\times10^{-5}$). Removing the dephasing loop and using analytical probabilities took 0.0389 s over 9,450 points with the same loss to rounding. The inverse used one construction, 0.0000152 s and zero binary64 residual. Bounded optimization took 0.00272 s with loss $1.08\times10^{-16}$. Timings include Python overhead, and the short single-call timing is especially sensitive to clock noise.
+
+\newpage
+\section{Forecast design and historical findings}
+The pre-evaluation protocol is versioned in Git. The European Central Bank supplies USD per EUR on publication days. We retain 2,305 fixings from January 4, 2016 to December 31, 2024, producing 2,304 signed changes. Training ends May 31, 2021, validation ends March 10, 2023. The first final origin is March 13, 2023. At horizon one the first evaluated target is March 14. Both origin and target lie in the final interval at all horizons. A validation observation can inform a subsequent filtered state. The trained coefficients remain frozen. Returns are computed across consecutive available fixings, with no holiday interpolation.
+
+Models include frequency (one probability), majority and persistence decisions, an order-one chain (two), an order-two chain (four), and logistic regression on two lagged binary symbols (three including intercept, $L_2$ penalty, $C=1$). Count estimators use symmetric half-count smoothing. The HMM has two transition and two emission probabilities. The instrument has five nominal parameters $(\Omega,\Delta,\gamma,p,\eta)$, with possible equivalences. Both start from a fixed symmetric state, use two numerical starts, and select the candidate by validation log loss. Multi-horizon logistic and higher-order forecasts propagate the distribution over the last two symbols. Deterministic baselines retain infinite loss on impossible outcomes. All models see identical realized targets.
+
+\begin{table}[h]\centering\input{historical}
+\caption{Primary exploratory ECB test, 460 one-step targets. Lower scores are better. Logarithms are natural. These scores assess direction after a fixing becomes available.}
+\end{table}
+Proper scores reward calibrated probabilities in expectation \cite{gneiting}. The historical series supplies no convincing improvement from the instrument. Its log loss exceeds the HMM's by 0.0003675. The 95\% empirical percentile interval from 500 paired moving-block draws of length 20 is $[-0.00591,0.00774]$. This resamples contiguous vectors of matched loss differences. Block lengths 20 and 40 cover the tested forecast horizons; overlap, changing dynamics and small effective sample sizes limit inference \cite{kunsch}. These exploratory intervals do not adjust for searches over model families, periods or horizons. The four primary horizon tables, confusion counts, reliability bins and individual forecasts accompany the release.
+
+The exploratory three-state study instead labels changes inside a $\pm0.002$ log band neutral. On the same 460 one-step origins the three-state Markov, projectively measured qutrit and three-state HMM log losses were 1.08045, 1.11974 and 1.07901. The qutrit couples adjacent levels and allows relaxation of both extremes into neutral. Full readout after every step produces a constrained three-state chain. One restricted Hamiltonian family need not realize all six free transition probabilities. The binary and ternary scores address different targets.
+
+\newpage
+\section{Synthetic recovery and controlled interventions}
+Each generator produces 1,200 symbols from its recorded seed. The first 720 train, the next 240 select starts and the last 240 supply 239 one-step origins. Mechanisms include IID signs, order-one and order-two chains, a two-hidden-state process, full and partial readout, periodic probabilities and discrete probability breaks. We record the generating conditional probability before each draw, allowing errors against an oracle without requiring a unique latent Hamiltonian. A single realization per mechanism cannot establish typical performance over seeds.
+\begin{table}[h]\centering\input{recovery}
+\caption{One-step held-out mean log losses. The last two rows are a historical series and a simulator run. All other rows are known generators.}
+\end{table}
+The partially measured generator gives the fitted instrument lower held-out log loss than the fitted HMM on this seed. In the order-two generator, retained classical history helps; on IID outcomes unnecessary flexibility can hurt. The simulator uses OrderFlow's pinned C++/WASM runner, its Unexpected News scenario, seed 731 and simulator timestamps. We count only distinct trade events and compare consecutive execution-price ticks. The 149 prices yield only 29 one-step test origins. A scheduled news event is known, but a trade direction is not an independently labeled structural regime. A correction for hidden-state relabeling or successful identification of intervention timing cannot be inferred from these scores.
+\begin{figure}[h]\centering
+\includegraphics[width=.81\linewidth]{figures/uncertainty.png}
+\caption{Mean paired one-step log-loss differences, with exploratory length-20 moving-block intervals. Positive values favor the HMM.}
+\end{figure}
+
+\newpage
+\section{Limitations and conclusion}
+The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.
+
+Historical evidence here concerns one currency pair and fixing convention. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Two starts cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
+
+The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.
+
+\section*{Reproducibility and attribution}
+From the repository root install the pinned Python research requirements, then run \texttt{python -m experiments.audit}, \texttt{python -m experiments.study}, \texttt{python -m experiments.advanced}, \texttt{python -m experiments.diagnostics}, and \texttt{python -m pytest}. Run \texttt{node tests/browser-parity.mjs} for the JavaScript fixtures. The figure and table scripts consume the recorded machine-readable evidence. The manuscript was compiled from this source. The interactive paper and Split Experiment are linked from the public research site.
+
+Medhansh Verma developed the original research question and Q Lab project. The audit, numerical implementation, extended experiments, figures and manuscript were developed with AI assistance. The historical fixing series is sourced from the European Central Bank, transformed into signed changes for this study. The working paper makes no claim of peer review or institutional endorsement.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

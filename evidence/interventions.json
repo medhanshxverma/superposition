@@ -1,0 +1,27 @@
+[
+  {
+    "schemaVersion": 1,
+    "sessionId": "orbit-731",
+    "branchId": "main",
+    "eventId": "e1848",
+    "parentEventIds": [],
+    "correlationId": "e1848",
+    "simTime": 432,
+    "schedulerSequence": 1269,
+    "participantId": null,
+    "venueId": null,
+    "instrumentId": "ORB",
+    "commandId": null,
+    "orderId": null,
+    "tradeId": null,
+    "messageType": "synthetic-news",
+    "eventType": "synthetic-news",
+    "quantity": null,
+    "price": 1001200,
+    "source": "reference-process",
+    "destination": "publisher",
+    "status": "recorded",
+    "accountingRefs": [],
+    "change": 1700
+  }
+]

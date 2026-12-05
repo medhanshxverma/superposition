@@ -1,0 +1,224 @@
+{
+  "folds": [
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 921,
+      "test_origin": 1152,
+      "test_stop": 1481,
+      "model": "HMM",
+      "logloss": 0.6935433239995817
+    },
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 921,
+      "test_origin": 1152,
+      "test_stop": 1481,
+      "model": "Instrument",
+      "logloss": 0.7007350066632654
+    },
+    {
+      "window": "rolling",
+      "fit_start": 0,
+      "fit_stop": 921,
+      "test_origin": 1152,
+      "test_stop": 1481,
+      "model": "HMM",
+      "logloss": 0.6935433239995817
+    },
+    {
+      "window": "rolling",
+      "fit_start": 0,
+      "fit_stop": 921,
+      "test_origin": 1152,
+      "test_stop": 1481,
+      "model": "Instrument",
+      "logloss": 0.7007350066632654
+    },
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 1197,
+      "test_origin": 1497,
+      "test_stop": 1826,
+      "model": "HMM",
+      "logloss": 0.692974660727865
+    },
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 1197,
+      "test_origin": 1497,
+      "test_stop": 1826,
+      "model": "Instrument",
+      "logloss": 0.6931471176192815
+    },
+    {
+      "window": "rolling",
+      "fit_start": 345,
+      "fit_stop": 1266,
+      "test_origin": 1497,
+      "test_stop": 1826,
+      "model": "HMM",
+      "logloss": 0.6949387835881072
+    },
+    {
+      "window": "rolling",
+      "fit_start": 345,
+      "fit_stop": 1266,
+      "test_origin": 1497,
+      "test_stop": 1826,
+      "model": "Instrument",
+      "logloss": 0.6935124296914005
+    },
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 1474,
+      "test_origin": 1843,
+      "test_stop": 2172,
+      "model": "HMM",
+      "logloss": 0.6948168108144568
+    },
+    {
+      "window": "expanding",
+      "fit_start": 0,
+      "fit_stop": 1474,
+      "test_origin": 1843,
+      "test_stop": 2172,
+      "model": "Instrument",
+      "logloss": 0.6942549104179472
+    },
+    {
+      "window": "rolling",
+      "fit_start": 691,
+      "fit_stop": 1612,
+      "test_origin": 1843,
+      "test_stop": 2172,
+      "model": "HMM",
+      "logloss": 0.6967870803267996
+    },
+    {
+      "window": "rolling",
+      "fit_start": 691,
+      "fit_stop": 1612,
+      "test_origin": 1843,
+      "test_stop": 2172,
+      "model": "Instrument",
+      "logloss": 0.6959525658570487
+    }
+  ],
+  "qutrit": {
+    "threshold": 0.002,
+    "states": [
+      "up",
+      "neutral",
+      "down"
+    ],
+    "test_n": 460,
+    "scores": {
+      "Markov 3": 1.0804504522742886,
+      "Projective qutrit": 1.1197390524178776,
+      "HMM 3": 1.079010682329378
+    },
+    "matrices": {
+      "Markov 3": [
+        [
+          0.30760233918128654,
+          0.38011695906432746,
+          0.312280701754386
+        ],
+        [
+          0.334604385128694,
+          0.3593898951382269,
+          0.3060057197330791
+        ],
+        [
+          0.28027681660899656,
+          0.4002306805074971,
+          0.31949250288350634
+        ]
+      ],
+      "Projective qutrit": [
+        [
+          0.20206753625796606,
+          0.6175076820461397,
+          0.18042478169589454
+        ],
+        [
+          0.3928476499279337,
+          0.22561586590188507,
+          0.3815364841701808
+        ],
+        [
+          0.18042478169589438,
+          0.6061965162883866,
+          0.2133787020157189
+        ]
+      ]
+    },
+    "fits": [
+      {
+        "model": "qutrit",
+        "params": [
+          1.094326193188892,
+          1.0784417804451811,
+          0.09391380684387177,
+          0.2246600321182057
+        ],
+        "validation": 1.2296092865949475,
+        "success": true
+      },
+      {
+        "model": "qutrit",
+        "params": [
+          1.1055787784170186,
+          1.0889790978066636,
+          -0.4363626396347327,
+          0.2246603551062635
+        ],
+        "validation": 1.2296099417313386,
+        "success": true
+      },
+      {
+        "model": "HMM 3",
+        "params": [
+          3.521866690660919,
+          4.963675337405492,
+          -2.0405856455896623,
+          0.2533750616698666,
+          2.352090215400976,
+          4.395556856406082,
+          -3.9363299392672726,
+          -4.054569618353745,
+          0.287773526916614,
+          0.9237724758261499,
+          0.2399600104906902,
+          -0.9053490680640077
+        ],
+        "validation": 1.1022041256004476,
+        "success": true
+      },
+      {
+        "model": "HMM 3",
+        "params": [
+          5.0,
+          4.203021583822281,
+          -5.0,
+          -0.5818117138377353,
+          -0.11315912843558637,
+          0.3772959308970715,
+          -0.1502073618706352,
+          -2.8405848795282105,
+          -2.2404132481443906,
+          4.997485816005295,
+          0.11820221427298255,
+          -4.045694807303227
+        ],
+        "validation": 1.100058534835893,
+        "success": true
+      }
+    ]
+  }
+}

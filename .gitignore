@@ -9,3 +9,7 @@ __pycache__/
 *.blg
 *.bbl
 node_modules/
+dist/
+*.fls
+*.fdb_latexmk
+*.synctex.gz
