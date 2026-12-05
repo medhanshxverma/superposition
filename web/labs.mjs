@@ -765,6 +765,8 @@ async function research(id, current) {
     return;
   }
   const timeline = await data("data/timeline.json");
+  const rollingEvidence =
+    id === "time" ? await data("data/historical-windows.json") : [];
   const roll = parseCSV(await data("data/rolling_parameter_fits.csv")).slice(1);
   if (!current()) return;
   const modes = options("definition", "State definition", [
@@ -841,7 +843,8 @@ async function research(id, current) {
           b = counts[dn][up] / counts[dn].reduce((a, b) => a + b);
         if (Number.isFinite(a + b)) {
           const p = Math.abs(a - b),
-            s = p === 1 ? 0 : Math.min(a, b) / (1 - p);
+            survival = Math.min(a, b) + (1 - Math.max(a, b)),
+            s = survival ? Math.min(a, b) / survival : 0;
           detail =
             "<p>Window inverse: p = " +
             fmt(p) +
@@ -905,7 +908,26 @@ async function research(id, current) {
         ) +
         "<p>The fitted models predict daily or per-trade direction. The display definition changes the descriptive labels. Hidden state 0 is an arbitrary HMM component. Frozen-filter values begin at test origins.</p>" +
         (id === "time"
-          ? "<h3>Original SPY rolling fits</h3>" +
+          ? "<h3>Corrected ECB windows</h3>" +
+            table(
+              [
+                "Window end",
+                "Next interval",
+                "Test count",
+                "Signed damping · 95% block interval",
+                "Next-block Brier",
+              ],
+              rollingEvidence
+                .filter((w) => v.dataset !== "ECB" || w.test_end <= dates[i])
+                .map((w) => [
+                  w.end,
+                  w.test_start + " to " + w.test_end,
+                  w.n_test,
+                  w.signed_p_interval.map((x) => fmt(x)).join(" to "),
+                  fmt(w.heldout_brier),
+                ]),
+            ) +
+            "<h3>Original SPY rolling fits</h3>" +
             table(["Endpoint", "Ω", "Δ", "p", "Saved loss"], roll) +
             "<p>Recorded grid representatives. Detuning varies along an observationally equivalent family.</p>"
           : "") +

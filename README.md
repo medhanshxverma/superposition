@@ -58,3 +58,5 @@ python -m experiments.performance
 Open the instrument menu or press Ctrl/Cmd+K. Each laboratory has numeric controls and a numerical result. Save an experiment to compare configurations in the local notebook. The Split Experiment exposes the common one-step probabilities and different unobserved trajectories. The Observation Lab updates a posterior after each symbol. The Degeneracy Map evaluates the actual fitting loss. Financial instruments display recorded forecast scores, timeline filters, state definitions and paired uncertainty.
 
 The supplementary three-level trajectories and classification summaries can be regenerated with `python -m experiments.qutrit_states` and `python scripts/metric_tables.py`. The independent ridge-solver check uses `PYTHONPATH=. python scripts/science_crosscheck.py`.
+
+The 756-observation ECB rolling study can be regenerated with `python -m scripts.historical_windows`. Its forward-test periods and signed-damping block intervals are available in the Market Time Machine.

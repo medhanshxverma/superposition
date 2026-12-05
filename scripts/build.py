@@ -18,6 +18,7 @@ for f in [
             "js-parity.json",
             "diagnostics.json",
             "timeline.json",
+            "historical-windows.json",
             "qutrit-states.json",
             "robustness.json",
             "performance.json",

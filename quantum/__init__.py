@@ -122,7 +122,9 @@ def construct(a, b, dt=1):
     if not np.isfinite(dt) or dt <= 0:
         raise ValueError("Expected positive dt")
     p = abs(b - a)
-    s = min(a, b) / (1 - p) if p < 1 else 0.0
+    # Compute 1-p without cancellation when one transition probability is near one.
+    survival = min(a, b) + (1 - max(a, b))
+    s = min(a, b) / survival if survival else 0.0
     return dict(omega=np.arcsin(np.sqrt(s)) / dt, delta=0.0, p=p, reverse=b < a, s=s)
 
 

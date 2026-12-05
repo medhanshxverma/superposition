@@ -115,16 +115,16 @@
   ],
   "timing": [
     {
-      "domContentLoaded": 32.09999999997672,
-      "slider_update_ms": 1.1999999999825377
+      "domContentLoaded": 27.5,
+      "slider_update_ms": 1.3000000000029104
     },
     {
-      "domContentLoaded": 12,
-      "slider_update_ms": 1.3999999999941792
+      "domContentLoaded": 11.099999999998545,
+      "slider_update_ms": 1.2999999999956344
     },
     {
-      "domContentLoaded": 10.300000000017462,
-      "slider_update_ms": 1.2000000000116415
+      "domContentLoaded": 17,
+      "slider_update_ms": 1.4000000000014552
     }
   ],
   "errors": []
