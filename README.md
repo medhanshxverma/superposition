@@ -6,6 +6,12 @@ From 5,340 saved SPY transitions, two observable quantities determine the fitted
 
 [Interactive laboratory](https://medhanshxverma.github.io/superposition/) · [Working paper PDF](paper/main.pdf) · [Source ledger](archive/ledger.json) · [Protocol](RESEARCH_PROTOCOL.md) · [Acceptance matrix](ACCEPTANCE.md)
 
+## v0.2 scientific validation
+
+The revised 16-page working paper compares nine models on two ECB fixing series and an annual US equity alternative. All three adjusted primary intervals include zero on macOS. On Linux the GBP interval favors the instrument over the HMM, while the fair coin beats both. At one partial-measurement setting the instrument won all six longer synthetic runs. Repeating the full grid on Linux changed six of 108 synthetic winners. The independent calculations reproduce the original split witness.
+
+[Read the revised paper](paper/main.pdf) · [Eight-page v0.1 paper](paper/v0.1.0.pdf) · [Frozen design](PROTOCOL-V02.md) · [Raw data, rights and attribution](datasets/v02/README.md) · [Full v0.2 evidence and reproduction](evidence/v02/README.md)
+
 ## Reproduction
 
 Use Python 3.10 and Node 26. Run commands from the repository root.

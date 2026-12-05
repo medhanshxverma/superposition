@@ -1,5 +1,15 @@
 # Technical interview guide
 
+## Questions from the v0.2 evaluation
+
+| Question | Evidence to demonstrate |
+| --- | --- |
+| Why use annual US returns? | The original SPY vintage was missing. JST R6 provided explicit academic sharing terms. Describe what is lost when the horizon changes from a trading day to a year. |
+| Can you reproduce a matched comparison? | Use one CSV row to compute a log loss, verify the common target and show how the 50% baseline gives 0.693147 nats. |
+| What happened on actual markets? | The GBP fair coin beat every fitted model. JPY latent scores were nearly tied. Equity favored the HMM over the instrument by 0.02409 nats, with only 29 targets. All three adjusted intervals included zero on macOS. Linux favored the instrument over the HMM on GBP, where the coin still won. |
+| What did Linux change? | The exact split witness agreed. Six of 108 synthetic winners changed, including the alternating generator at length 400 and seed 2105. Explain the distinction between an operator identity and a fitted optimum. |
+| Which result is specific to this work? | Use the archived transition counts to reconstruct the split. Credit the instrument and hidden quantum Markov model literature for the general framework. Describe the original school work and later AI assistance in your own words. |
+
 | Discussion | An answer you can demonstrate |
 | --- | --- |
 | What was yours? | Show the Q Lab listing, original notebooks and recorded integer counts. Describe your original question, then identify the AI-assisted implementation and later extensions. Explain which exercises you personally completed. |

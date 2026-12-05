@@ -663,7 +663,7 @@ function bindOriginInspector(details) {
     details.ontoggle = null;
     body.textContent = "Loading matched predictions…";
     try {
-      const records = parseCSV(await data("data/v02/predictions-" + details.dataset.key + ".csv"));
+      const records = parseCSV(await data(details.dataset.folder + "predictions-" + details.dataset.key + ".csv"));
       if (!details.isConnected) return;
       const rows = records.slice(1).filter(r => +r[2] === +details.dataset.h);
       const slider = document.createElement("input");
@@ -691,13 +691,14 @@ function bindOriginInspector(details) {
 async function research(id, current) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
   if (["forecast","uncertainty"].includes(id) && params.get("edition") !== "archive" && !params.has("dataset")) {
-    const frozen = await data("data/v02/historical.json");
+    const [mac, linux] = await Promise.all([data("data/v02/historical.json"), data("data/v02/linux/historical.json")]);
     if (!current()) return;
     return mount(id, [
       options("series","Historical series",["GBP","JPY","US-equity"]),
+      options("platform","Fitted on",["macOS","Linux"]),
       options("lag","Trailing sign window",["1","5"]),
       options("distance","Forecast horizon within series",["Nearest","Middle","Farthest"])
-    ], v => validationView(id,frozen,v));
+    ], v => validationView(id,v.platform === "Linux" ? linux : mac,v));
   }
   const study = await data("data/study.json");
   if (!current()) return;

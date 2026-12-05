@@ -52,6 +52,6 @@ jobs:
           base=https://medhanshxverma.github.io/superposition
           curl -fsSL --retry 5 "$base/" -o /tmp/published-home.html
           cmp /tmp/published-home.html web/index.html
-          curl -fsSL --retry 5 "$base/working-paper.pdf" -o /tmp/published-paper.pdf
+          curl -fsSL --retry 5 "$base/working-paper.pdf?revision=$GITHUB_SHA" -o /tmp/published-paper.pdf
           cmp /tmp/published-paper.pdf paper/main.pdf
-          for item in paper.html mini.html engine.mjs data/study.json archive/ledger.json; do curl -fsSL "$base/$item" -o /dev/null; done
+          for item in paper.html mini.html engine.mjs data/study.json archive/ledger.json data/v02/historical.json data/v02/sources/manifest.json working-paper-v0.1.0.pdf; do curl -fsSL "$base/$item" -o /dev/null; done

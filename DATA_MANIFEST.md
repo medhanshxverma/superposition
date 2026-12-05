@@ -1,5 +1,9 @@
 # Data sources and transformations
 
+## v0.2 additions
+
+The GBP/EUR and JPY/EUR observations quote units of each currency per EUR on ECB fixing dates. The US alternative is an annual nominal broad-equity total-return series from JST R6. Source vintage, date boundaries, attributions, transformations, redistribution terms and SHA-256 digests accompany the extracts. [Dataset notes](datasets/v02/README.md) · [Manifest](datasets/v02/manifest.json).
+
 | Input | Scope | Permissions and processing |
 | --- | --- | --- |
 | Original SPY notebooks | Adjusted daily USD closes requested from 2005-01-01 with no end date. Colab saved 5,341 changes. The exact vintage, final raw observation date and complete calendar cannot be reconstructed. | User supplied the notebooks and authorized public research recovery. Release includes sanitized code, original aggregate evidence and plots. Individual vendor price outputs were excluded. See archive/ledger.json. |

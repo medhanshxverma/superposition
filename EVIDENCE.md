@@ -1,5 +1,9 @@
 # Evidence ledger
 
+## Frozen extension
+
+Start with the [v0.2 evidence index](evidence/v02/README.md). It maps each historical score to matched observations, each synthetic result to a seed and fitted starts, and each platform discrepancy to retained raw outputs. The archived USD/EUR evidence remains available below.
+
 | Question | Evidence | Repeat |
 | --- | --- | --- |
 | Did the original notebook contain the reported counts and errors? | archive/ledger.json, archive/README.md, sanitized notebooks | python scripts/check_archive.py |

@@ -39,6 +39,11 @@ for (const [name, engine] of Object.entries({chromium, firefox, webkit})) {
       assert.match(await page.locator("#origin-record").innerText(),/target 2015-12-31/);
       await go("uncertainty?series=JPY&lag=5&distance=Farthest","Multiplicity sensitivity");
       assert.ok((await page.locator("#display").innerText()).includes(scores["JPY-5"].uncertainty[2].delta.toFixed(6)));
+      await page.locator("#control-platform").selectOption("Linux");
+      await page.locator("#control-series").selectOption("GBP");
+      await page.locator("#control-lag").selectOption("1");
+      await page.locator("#control-distance").selectOption("Nearest");
+      assert.match(await page.locator("#display").innerText(), /-0.001321 to -0.000029/);
       await page.getByText("Inspect optimizer starts").click();
       await page.getByRole("link",{name:"Open the v0.1 study"}).click();
       await page.locator("#control-dataset").waitFor();

@@ -1,5 +1,16 @@
 # Rebuilding the research independently
 
+## Exercises for the mentor review
+
+1. Begin with the split witness. Set intermediate readout to every step. Explain why the posterior after an observed symbol removes the previous transverse history and the population paths agree.
+2. On the Degeneracy Map, choose nonzero detuning. Compare the selected point to its zero-detuning companion. Derive the common flip probability and say which information a one-step count discards.
+3. In the Observation Lab, set strength to zero and change the history. Then choose partial strength and horizon four. Compare readings when intermediate outcomes are summed and when only the last step is measured.
+4. Open Forecast Observatory, select annual equity, first horizon and sign window one. Recompute the coin's scores and check whether frequency beats either latent family on the 29 targets.
+5. Open the equity primary task in Uncertainty Microscope. Explain how block lengths two and four give different ordinary inferences, then read the adjusted interval. Explain which three comparisons it covers.
+6. In the seed figure, follow the six long paths at strength 0.70 and the six projective paths. Describe recovery against the oracle, then compare the alternating seed 2105 across operating systems. Explain the limitations of counting wins.
+
+[Paper](paper/main.pdf) · [Machine-readable results](evidence/v02/README.md)
+
 Complete these exercises in a fresh directory. The references point to the released implementation for comparison after your own attempt. The assignments are open for Medhansh to complete. Worked results and interview prompts are in docs/SOLUTIONS.md and docs/INTERVIEW.md.
 
 | Unit | Principle and derivation | Debugging exercise | Independent implementation |
