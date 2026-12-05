@@ -219,10 +219,11 @@ function mount(id, defs, render) {
     latest = render(values);
     display.innerHTML = latest;
     if (values.distance) {
-      const horizons = values.series === "US-equity" ? [1,2,5] : [1,5,20];
+      const horizons = values.series === "US-equity" ? [1, 2, 5] : [1, 5, 20];
       const unit = values.series === "US-equity" ? "year" : "fixing";
-      Array.from($("control-distance").options).forEach((opt,i) => {
-        opt.textContent = horizons[i] + " " + unit + (horizons[i] === 1 ? "" : "s");
+      Array.from($("control-distance").options).forEach((opt, i) => {
+        opt.textContent =
+          horizons[i] + " " + unit + (horizons[i] === 1 ? "" : "s");
       });
     }
     const originDetails = display.querySelector("#origin-record");
@@ -265,7 +266,8 @@ function mount(id, defs, render) {
           title: $("labtitle").textContent,
           summary: display.innerText.slice(0, 5000),
           dataset:
-            values.series || values.dataset ||
+            values.series ||
+            values.dataset ||
             (["split", "map", "optimizer", "time"].includes(id)
               ? "Saved SPY aggregate"
               : "Model experiment"),
@@ -354,8 +356,16 @@ function split(v) {
         ["Bear", fmt(pop(prob2)), fmt(1 - pop(prob2))],
       ],
     ) +
-    '<details><summary>Inspect each evolution step</summary>' +
-    table(["Step","A · P(Bull)","B · P(Bull)","A minus B"], all[0].map((r,i) => [i,fmt(pop(r),6),fmt(pop(all[1][i]),6),fmt(pop(r)-pop(all[1][i]),6)])) +
+    "<details><summary>Inspect each evolution step</summary>" +
+    table(
+      ["Step", "A · P(Bull)", "B · P(Bull)", "A minus B"],
+      all[0].map((r, i) => [
+        i,
+        fmt(pop(r), 6),
+        fmt(pop(all[1][i]), 6),
+        fmt(pop(r) - pop(all[1][i]), 6),
+      ]),
+    ) +
     "</details><p>Both systems share the displayed one-step matrix. The default coupling and detuning reconstruct the archived counts. Reading after every step removes transverse coherence before the next rotation.</p>"
   );
 }
@@ -380,14 +390,15 @@ function observation(v) {
     ll += Math.log(m.p);
     rows.push([i + 1, c, vec(prior), vec(evolved), fmt(m.p), vec(r), fmt(ll)]);
   }
-  let averaged = r, unread = r;
+  let averaged = r,
+    unread = r;
   for (let i = 1; i < v.horizon; i++) {
-    const [x,y,z] = step(averaged,config(v));
-    const scale = Math.sqrt(1-v.eta*v.eta);
-    averaged = [scale*x,scale*y,z];
-    unread = step(unread,config(v));
+    const [x, y, z] = step(averaged, config(v));
+    const scale = Math.sqrt(1 - v.eta * v.eta);
+    averaged = [scale * x, scale * y, z];
+    unread = step(unread, config(v));
   }
-  const next = state => measure(step(state,config(v)),v.eta,0).p;
+  const next = (state) => measure(step(state, config(v)), v.eta, 0).p;
   return (
     '<div class="twocol">' +
     group(sphere([r])) +
@@ -401,10 +412,14 @@ function observation(v) {
     ", " +
     fmt(Math.sqrt((1 - v.eta) / 2)) +
     "). Bear exchanges the diagonal entries.</p>" +
-    table(["Horizon " + v.horizon + " · P(observed Bull)", "Probability"], [
-      ["Intermediate measurements, outcomes summed",fmt(next(averaged),6)],
-      ["Only the final measurement",fmt(next(unread),6)]
-    ]) + "<p>Summing unobserved intermediate outcomes multiplies the transverse coordinates by √(1−η²) after each intermediate channel step.</p>" +
+    table(
+      ["Horizon " + v.horizon + " · P(observed Bull)", "Probability"],
+      [
+        ["Intermediate measurements, outcomes summed", fmt(next(averaged), 6)],
+        ["Only the final measurement", fmt(next(unread), 6)],
+      ],
+    ) +
+    "<p>Summing unobserved intermediate outcomes multiplies the transverse coordinates by √(1−η²) after each intermediate channel step.</p>" +
     table(
       [
         "Step",
@@ -476,9 +491,9 @@ function mapView(v) {
       }
       return z;
     });
-  const k = Math.hypot(v.o,v.d/2);
-  const flip = k ? (v.o*Math.sin(k)/k)**2 : 0;
-  const companion = Math.asin(Math.sqrt(Math.min(1,flip)));
+  const k = Math.hypot(v.o, v.d / 2);
+  const flip = k ? ((v.o * Math.sin(k)) / k) ** 2 : 0;
+  const companion = Math.asin(Math.sqrt(Math.min(1, flip)));
   const profileText = Number.isFinite(profile[0]) ? fmt(profile[0], 5) : "−∞";
   return (
     group(
@@ -491,10 +506,19 @@ function mapView(v) {
         (18 + ((2 - v.d) / 4) * 186.2) +
         '" r="5" fill="none" stroke="black" stroke-width="2"/><text x="8" y="27">Δ +2</text><text x="12" y="205">−2</text><text x="50" y="230">0</text><text x="185" y="230">Coupling Ω</text><text x="390" y="230">2</text></svg>',
     ) +
-    table(["One-step representative","Ω","Δ","Squared loss"], [
-      ["Selected",fmt(v.o,6),fmt(v.d,6),loss(v.o,v.d).toExponential(5)],
-      ["Resonant companion",fmt(companion,6),"0",loss(companion,0).toExponential(5)]
-    ]) + "<p>The companion preserves the unitary flip probability at this step duration. Its coupling is arcsin(√s) at zero detuning.</p>" +
+    table(
+      ["One-step representative", "Ω", "Δ", "Squared loss"],
+      [
+        ["Selected", fmt(v.o, 6), fmt(v.d, 6), loss(v.o, v.d).toExponential(5)],
+        [
+          "Resonant companion",
+          fmt(companion, 6),
+          "0",
+          loss(companion, 0).toExponential(5),
+        ],
+      ],
+    ) +
+    "<p>The companion preserves the unitary flip probability at this step duration. Its coupling is arcsin(√s) at zero detuning.</p>" +
     '<p>Squared loss at selected coordinates <b class="stat">' +
     loss(v.o, v.d).toExponential(6) +
     "</b>. Light gold marks low loss. Black points trace analytically equivalent exact fits. Vary γ to test the flat dimension. Select a point directly or use the coordinate sliders.</p><p>At fixed Ω, Δ and p, the recorded-count log likelihood is " +
@@ -663,26 +687,46 @@ function bindOriginInspector(details) {
     details.ontoggle = null;
     body.textContent = "Loading matched predictions…";
     try {
-      const records = parseCSV(await data(details.dataset.folder + "predictions-" + details.dataset.key + ".csv"));
+      const records = parseCSV(
+        await data(
+          details.dataset.folder +
+            "predictions-" +
+            details.dataset.key +
+            ".csv",
+        ),
+      );
       if (!details.isConnected) return;
-      const rows = records.slice(1).filter(r => +r[2] === +details.dataset.h);
+      const rows = records.slice(1).filter((r) => +r[2] === +details.dataset.h);
       const slider = document.createElement("input");
       slider.type = "range";
       slider.min = 0;
-      slider.max = rows.length-1;
+      slider.max = rows.length - 1;
       slider.value = 0;
-      slider.setAttribute("aria-label","Forecast origin");
+      slider.setAttribute("aria-label", "Forecast origin");
       const output = document.createElement("div");
       function show() {
         const r = rows[+slider.value];
-        output.innerHTML = "<p>Origin " + r[0] + " · target " + r[1] + " · observed " + (+r[3] === 0 ? "Bull" : "Bear") + "</p>" +
-          table(["Model","P(Bull)"],records[0].slice(4).map((name,i) => [safe(name), fmt(+r[i+4],6)]));
+        output.innerHTML =
+          "<p>Origin " +
+          r[0] +
+          " · target " +
+          r[1] +
+          " · observed " +
+          (+r[3] === 0 ? "Bull" : "Bear") +
+          "</p>" +
+          table(
+            ["Model", "P(Bull)"],
+            records[0]
+              .slice(4)
+              .map((name, i) => [safe(name), fmt(+r[i + 4], 6)]),
+          );
       }
       slider.oninput = show;
-      body.replaceChildren(slider,output);
+      body.replaceChildren(slider, output);
       show();
     } catch (error) {
-      body.textContent = "Matched predictions could not be loaded. Reopen to retry.";
+      body.textContent =
+        "Matched predictions could not be loaded. Reopen to retry.";
       bindOriginInspector(details);
     }
   };
@@ -690,15 +734,30 @@ function bindOriginInspector(details) {
 
 async function research(id, current) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
-  if (["forecast","uncertainty"].includes(id) && params.get("edition") !== "archive" && !params.has("dataset")) {
-    const [mac, linux] = await Promise.all([data("data/v02/historical.json"), data("data/v02/linux/historical.json")]);
+  if (
+    ["forecast", "uncertainty"].includes(id) &&
+    params.get("edition") !== "archive" &&
+    !params.has("dataset")
+  ) {
+    const [mac, linux] = await Promise.all([
+      data("data/v02/historical.json"),
+      data("data/v02/linux/historical.json"),
+    ]);
     if (!current()) return;
-    return mount(id, [
-      options("series","Historical series",["GBP","JPY","US-equity"]),
-      options("platform","Fitted on",["macOS","Linux"]),
-      options("lag","Trailing sign window",["1","5"]),
-      options("distance","Forecast horizon within series",["Nearest","Middle","Farthest"])
-    ], v => validationView(id,v.platform === "Linux" ? linux : mac,v));
+    return mount(
+      id,
+      [
+        options("series", "Historical series", ["GBP", "JPY", "US-equity"]),
+        options("platform", "Fitted on", ["macOS", "Linux"]),
+        options("lag", "Trailing sign window", ["1", "5"]),
+        options("distance", "Forecast horizon within series", [
+          "Nearest",
+          "Middle",
+          "Farthest",
+        ]),
+      ],
+      (v) => validationView(id, v.platform === "Linux" ? linux : mac, v),
+    );
   }
   const study = await data("data/study.json");
   if (!current()) return;
@@ -1078,7 +1137,7 @@ export async function openLab(id, current) {
       id,
       [
         eta,
-        slider("horizon","Forecast horizon",1,20,1,4),
+        slider("horizon", "Forecast horizon", 1, 20, 1, 4),
         o,
         d,
         g,

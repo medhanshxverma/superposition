@@ -72,3 +72,22 @@ def test_frozen_extract_hashes():
             sha256((root / f"{name}.csv").read_bytes()).hexdigest()
             == entry["extract_sha256"]
         )
+
+
+def test_zero_coupling_density_objective():
+    from experiments.boundary_review import direct
+    from experiments.validation_v02 import generate
+
+    y, _ = generate("Markov", 400, 2102)
+    nll, p = direct(
+        y[:240],
+        [
+            0.0,
+            0.12823433710539933,
+            0.25180636589115085,
+            0.16433045211029387,
+            0.8807023077639682,
+        ],
+    )
+    assert nll == pytest.approx(284.71099669130354, abs=1e-10)
+    assert np.all((p > 0) & (p < 1))

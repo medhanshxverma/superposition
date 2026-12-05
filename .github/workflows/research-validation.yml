@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [research/v0.2]
-    paths: ['experiments/validation_v02.py','experiments/review_v02.py','.github/workflows/research-validation.yml','tests/test_v02.py']
+    paths: ['experiments/validation_v02.py','experiments/review_v02.py','experiments/boundary_review.py','.github/workflows/research-validation.yml','tests/test_v02.py']
 permissions:
   contents: read
 jobs:
@@ -27,6 +27,7 @@ jobs:
           python -m experiments.review_v02 linux-evidence/linux.json
           python -m experiments.validation_v02 historical --out linux-evidence
           python -m experiments.validation_v02 recovery --out linux-evidence
+          python -m experiments.boundary_review linux-evidence linux-evidence/boundary-review.json
           python -m pytest -q | tee linux-evidence/pytest.txt
           node tests/browser-parity.mjs > linux-evidence/js.json
       - uses: actions/upload-artifact@v7
