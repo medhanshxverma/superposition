@@ -1,0 +1,11 @@
+{
+  "command": "python -m pytest -q",
+  "result": "58 passed, 23 warnings in 2.57s",
+  "warning_messages": [
+    "invalid value encountered in matmul",
+    "divide by zero encountered in matmul",
+    "overflow encountered in matmul"
+  ],
+  "machine": "arm64",
+  "cpu": "Apple M5"
+}

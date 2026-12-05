@@ -1,5 +1,9 @@
 # Evidence ledger
 
+## v0.3 numerical release
+
+The two-platform evidence includes accepted optimizer iterates, fixed-input and high-precision checks, 216 independently seeded cases and a fresh historical holdout. [Evidence index](evidence/v03/README.md) · [Paired summary](evidence/v03/summary.json).
+
 ## Frozen extension
 
 Start with the [v0.2 evidence index](evidence/v02/README.md). It maps each historical score to matched observations, each synthetic result to a seed and fitted starts, and each platform discrepancy to retained raw outputs. The archived USD/EUR evidence remains available below.

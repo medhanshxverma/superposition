@@ -58,6 +58,7 @@ def verify(os):
 def summarize():
     sides = ["macos", "linux"]
     hist = [verify(s) for s in sides]
+    verify("linux-repeat")
     a, b = [read(s, "review") for s in sides]
     ca, cb = [read(s, "controls") for s in sides]
     pairs = list(zip(a["gbp"]["fixed"], b["gbp"]["fixed"]))

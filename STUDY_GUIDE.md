@@ -1,5 +1,16 @@
 # Rebuilding the research independently
 
+## Developer study guide for v0.3
+
+1. Replay the failing 240-symbol word with legacy_instrument and sequential_nll. Explain why the coordinate z may exceed one even while every outcome has positive theoretical probability. Compare observations 43 and 193 in the Numerical Engine Room.
+2. Trace one step through outcome_maps in experiments/population.py. Row 0 and row 1 store actual weighted populations. Show that their sum is the branch mass and recover the scalar update at zero coupling.
+3. Differentiate the product of four unnormalized branch maps on paper. Compare the result with forward_backward and the complex-step derivatives of the two small maps. Use the archived finite-step failure to explain why inward finite differences need a step-size check.
+4. Compare Archived FD and FD identical start in Optimizer Observatory. Inspect both the gradient norm at the solution and the validation score. Explain how an identical objective at the start can coexist with different local search trajectories.
+5. Run the forward/backward HMM path-enumeration test. Count free transition and emission parameters. Inspect how many fits reached the cap and compare validation-only budget results before interpreting synthetic winner counts.
+6. Choose one 2025 forecast row on each instrument. Reconstruct log loss from the recorded symbol and probability. Run the report script to replay the complete paired bootstrap. Discuss why results on these two series alone cannot establish profitable forecasts.
+
+[Reproduction commands](evidence/v03/README.md) · [Review questions](docs/MENTOR-REVIEW-V03.md).
+
 ## Exercises for the mentor review
 
 1. Begin with the split witness. Set intermediate readout to every step. Explain why the posterior after an observed symbol removes the previous transverse history and the population paths agree.

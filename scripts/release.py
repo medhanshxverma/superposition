@@ -53,11 +53,38 @@ def main():
                         compresslevel=9,
                     )
     shutil.copyfile("paper/main.pdf", paper)
+    assets = [source, site, paper]
+    if (Path("evidence/v03") / "summary.json").exists():
+        evidence = out / f"superposition-{version}-evidence.zip"
+        subprocess.run(
+            [
+                "git",
+                "archive",
+                "--format=zip",
+                "-o",
+                str(evidence),
+                sha,
+                "evidence/v03",
+                "datasets/v03",
+                "PROTOCOL-V03.md",
+                "ACCEPTANCE.md",
+                "docs/MENTOR-REVIEW-V03.md",
+                "experiments/initializations_v03.json",
+                "tests/fixtures/gbp-rounded-maps.json",
+            ],
+            check=True,
+        )
+        assets.append(evidence)
+        brief = out / f"superposition-{version}-mentor-brief.md"
+        text = Path("docs/MENTOR-REVIEW-V03.md").read_text()
+        repository = f"https://github.com/medhanshxverma/superposition/blob/{version}/"
+        brief.write_text(text.replace("](../", "](" + repository))
+        assets.append(brief)
     manifest = out / "SHA256SUMS.txt"
     manifest.write_text(
         "".join(
             hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n"
-            for f in [source, site, paper]
+            for f in assets
         )
     )
     print(sha, manifest)

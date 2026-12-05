@@ -6,11 +6,15 @@ From 5,340 saved SPY transitions, two observable quantities determine the fitted
 
 [Interactive laboratory](https://medhanshxverma.github.io/superposition/) · [Working paper PDF](paper/main.pdf) · [Source ledger](archive/ledger.json) · [Protocol](RESEARCH_PROTOCOL.md) · [Acceptance matrix](ACCEPTANCE.md)
 
+## v0.3 numerical reproducibility
+
+The 21-page working paper tracks a feasible history from the first rounded nonphysical state to the negative weight at observation 193. Direct population coordinates recover NLL 284.7109966913. The project reproduces the archived GBP optimization paths, compares gradient and finite-difference methods, and retains the effects of platform, parameterization and budget. Two new 2025 holdouts give adjusted intervals spanning zero. [Working paper](paper/main.pdf) · [Mentor brief](docs/MENTOR-REVIEW-V03.md) · [Frozen design and dates](PROTOCOL-V03.md) · [Reproduce v0.3](evidence/v03/README.md) · [v0.2 paper](paper/v0.2.0.pdf) · [v0.1 paper](paper/v0.1.0.pdf).
+
 ## v0.2 scientific validation
 
 The revised 16-page working paper compares nine models on two ECB fixing series and an annual US equity alternative. All three adjusted primary intervals include zero on macOS. On Linux the GBP interval favors the instrument over the HMM, while the fair coin beats both. At one partial-measurement setting the instrument won all six longer synthetic runs. Repeating the full grid on Linux changed six of 108 synthetic winners. The independent calculations reproduce the original split witness.
 
-[Read the revised paper](paper/main.pdf) · [Eight-page v0.1 paper](paper/v0.1.0.pdf) · [Frozen design](PROTOCOL-V02.md) · [Raw data, rights and attribution](datasets/v02/README.md) · [Full v0.2 evidence and reproduction](evidence/v02/README.md)
+[Read the v0.2 paper](paper/v0.2.0.pdf) · [Eight-page v0.1 paper](paper/v0.1.0.pdf) · [Frozen design](PROTOCOL-V02.md) · [Raw data, rights and attribution](datasets/v02/README.md) · [Full v0.2 evidence and reproduction](evidence/v02/README.md)
 
 ## Reproduction
 

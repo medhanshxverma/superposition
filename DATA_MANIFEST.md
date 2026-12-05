@@ -1,5 +1,9 @@
 # Data sources and transformations
 
+## v0.3 fresh holdouts
+
+US Treasury daily ten-year nominal par yields and Coin Metrics Community BTC USD prices cover 2019–2025. The year 2025 was reserved for final one-step evaluation. [Frozen extracts, source terms and SHA-256 manifest](datasets/v03/README.md).
+
 ## v0.2 additions
 
 The GBP/EUR and JPY/EUR observations quote units of each currency per EUR on ECB fixing dates. The US alternative is an annual nominal broad-equity total-return series from JST R6. Source vintage, date boundaries, attributions, transformations, redistribution terms and SHA-256 digests accompany the extracts. [Dataset notes](datasets/v02/README.md) · [Manifest](datasets/v02/manifest.json).

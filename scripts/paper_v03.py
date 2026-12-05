@@ -119,12 +119,12 @@ for name, r in h.items():
     rr = hl[name]
     adj2 = rr["intervals"][1]["adjusted"]
     paras.append(
-        f"{name} had {r['test_origins']} matched targets. Validation selected {r['classical']}. On macOS the instrument-minus-comparator difference was {r['delta']:+.6f} nats per target, with adjusted interval [{adj[0]:+.6f}, {adj[1]:+.6f}]. Linux selected {rr['classical']} and gave {rr['delta']:+.6f} [{adj2[0]:+.6f}, {adj2[1]:+.6f}]."
+        f"{name} had {r['test_origins']} matched targets. Validation selected {r['classical']}. The macOS paired difference was {r['delta']:+.6f} nats per target, with adjusted interval [{adj[0]:+.6f}, {adj[1]:+.6f}]. Linux selected {rr['classical']} and gave {rr['delta']:+.6f} [{adj2[0]:+.6f}, {adj2[1]:+.6f}]."
     )
 prose(
     "history",
     " ".join(paras)
-    + " The fair coin beat the instrument on BTC; order-three Markov scored better than the instrument on Treasury. Neither test ranking was used to choose the primary comparator.",
+    + " The fair coin beat the instrument on BTC. Order-three Markov scored better than the instrument on Treasury. Neither test ranking was used to choose the primary comparator.",
 )
 rows = []
 for name in dict.fromkeys(r["generator"] for r in s["synthetic"]):
@@ -158,7 +158,7 @@ prose(
     "synthetic",
     f"Wins count lower test log loss against the validation-selected classical model within each eight-stream cell on macOS. The last columns give mean absolute errors against the oracle at length 1,800. At the strong setting the instrument won {strong['wins']} of eight. Its mean absolute parameter errors, in the order coupling, absolute detuning, dephasing, damping and strength, were "
     + ", ".join(f"{v:.3f}" for v in strong["parameter_mae"])
-    + f". In the longest IID cell the instrument won only once. Across all 216 streams, the platform changed {s['changed_winners']} instrument-versus-selected-classical winner labels and {s['changed_classical']} classical selections. Label digests verify that both platforms scored the same realized histories.",
+    + f". In the longest IID cell the instrument won only once. Across all 216 streams, the number of winner reversals was {s['changed_winners']} and the number of changed classical selections was {s['changed_classical']}. Label digests verify that both platforms scored the same realized histories.",
 )
 fail = s["convergence"]["macos"]["synthetic"]
 fl = s["convergence"]["linux"]["synthetic"]

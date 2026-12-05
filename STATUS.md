@@ -1,5 +1,9 @@
 # Release status
 
+## v0.3
+
+The boundary defect has a regression fixture and a corrected density-coordinate implementation. Both 2025 adjusted primary intervals span zero. High-state-count EM fits often reach their iteration cap. [Acceptance matrix](ACCEPTANCE.md) · [Review brief](docs/MENTOR-REVIEW-V03.md).
+
 ## v0.2 scientific validation
 
 The working paper and research views include three additional frozen series, nine forecast baselines and fitted models in total, and an independent Linux reproduction. Results are exploratory. The original SPY price vintage, an unrestricted daily ETF data source and an outside academic review remain open. [Validation matrix](ACCEPTANCE.md) · [Evidence](evidence/v02/README.md).

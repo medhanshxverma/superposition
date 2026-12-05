@@ -1,4 +1,20 @@
-# Acceptance matrix • Superposition v0.2
+# Acceptance matrix • Superposition v0.3
+
+| Check | Observed result and limit |
+| --- | --- |
+| Numerical defect | Red-to-green test reproduces the 240-symbol boundary input. Both native and uncompiled old loops reach infinity. Observations 43 and 193 distinguish the first unphysical state from its eventual negative weight. |
+| Numerical correction | Explicit two-population map, zero arbitrary probability floors. Randomized and physical-boundary comparisons use an independent complex density reference. Exact impossible histories retain infinite loss. |
+| Likelihood derivative | Scaled reverse recursion with complex-step map derivatives. Centered and inward density differences checked, including a large finite-step error independently resolved at 75 digits. |
+| Optimization | Four starts, fixed matrices, identical parameter vectors, two bounded solvers, shorter budgets and logit coordinates. Recorded gradients, termination, validation scores, evaluations and accepted iterates in each review.json. |
+| Classical comparison | Orders 1/3/5 with validation-selected smoothing, binary HMMs with 2/3/4 hidden states, fair coin and frequency. Extensive EM iteration-cap hits are preserved. Larger-budget study uses training and validation only. |
+| Synthetic evidence | 216 distinct streams, three sample lengths, nine generators, oracle probability and parameter errors. The matched-start runs differ in one winner label. |
+| Fresh historical evidence | Protocol frozen at a366a27 before acquisition. 248 Treasury and 364 BTC matched 2025 targets. Adjusted intervals span zero on both platforms. |
+| Interface and review | Observable GBP optimization paths, conditional likelihood profiles, numerical failure replay, and cross-platform fresh model comparisons. The review brief identifies limitations of the positivity argument, parameter recovery and computational budgets. |
+| Preservation | v0.1 and v0.2 evidence, release tags and paper PDFs retained. Legacy likelihood explicitly available for historical replay. |
+
+[Raw results and replay instructions](evidence/v03/README.md) · [Mentor review brief](docs/MENTOR-REVIEW-V03.md).
+
+## Acceptance matrix • Superposition v0.2
 
 | Requested check | Verified evidence and remaining limits |
 | --- | --- |

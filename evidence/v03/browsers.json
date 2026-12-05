@@ -1,0 +1,92 @@
+[
+  {
+    "name": "chromium",
+    "version": "159.0.8154.6",
+    "width": 390,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "version": "159.0.8154.6",
+    "width": 1280,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  },
+  {
+    "name": "firefox",
+    "version": "159.0",
+    "width": 390,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  },
+  {
+    "name": "firefox",
+    "version": "159.0",
+    "width": 1280,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "version": "27.2",
+    "width": 1280,
+    "routes": [
+      "split",
+      "map",
+      "observe",
+      "forecast",
+      "uncertainty",
+      "optimizer",
+      "engine"
+    ],
+    "errors": []
+  }
+]
