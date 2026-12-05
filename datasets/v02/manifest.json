@@ -1,0 +1,32 @@
+{
+  "GBP": {
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "raw_sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "extract_sha256": "cc2f29d32925222b23ba3666dd25366b5b8a9c9ef6a7aff494e8b7472d646049",
+    "first": "2004-01-02",
+    "last": "2024-12-31",
+    "observations": 5380,
+    "retrieved": "2026-12-05",
+    "license": "ECB copyright and acknowledged reuse"
+  },
+  "JPY": {
+    "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+    "raw_sha256": "171838853de5975c1b837195b908b75569617f3a34e4af266ec0b9201b3fae47",
+    "extract_sha256": "36a2af5cd9ee371c3c2bd9668f2b915558de958fc6fa9d793a9436aae6ebfd1d",
+    "first": "2004-01-02",
+    "last": "2024-12-31",
+    "observations": 5380,
+    "retrieved": "2026-12-05",
+    "license": "ECB copyright and acknowledged reuse"
+  },
+  "US-equity": {
+    "source": "https://www.macrohistory.net/app/download/9834512469/JSTdatasetR6.dta?t=1763503850",
+    "raw_sha256": "b0ebb74a8d1b5b1bc9033fc46a6dcc578736afff8ce1e1086b7840f2649e79b3",
+    "extract_sha256": "52a0ef9845c8f8bad4fd2851685bd3b2fcbae5152eaafd97d8ee15cf5905f787",
+    "first": "1872-12-31",
+    "last": "2015-12-31",
+    "observations": 144,
+    "retrieved": "2026-12-05",
+    "license": "CC BY-NC-SA 4.0"
+  }
+}
