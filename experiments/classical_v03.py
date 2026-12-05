@@ -1,5 +1,9 @@
 """Smoothed binary context models and scaled Baum–Welch with fixed initial mass."""
+import json
+from pathlib import Path
 import numpy as np
+
+START_VECTORS=json.loads(Path(__file__).with_name("initializations_v03.json").read_text())
 from numba import njit
 
 @njit(cache=True)
@@ -53,9 +57,7 @@ def fit_hmm(y,A,e):
 
 def hmm_candidates(y,tr,k):
     for i in range(4):
-        rng=np.random.default_rng(np.random.SeedSequence([30303,k,i]))
-        A=rng.dirichlet(np.full(k,1.5),size=k)
-        e=rng.uniform(.1,.9,k)
+        A,e=map(np.array,START_VECTORS["hmm"][str(k)][i])
         initial=[A.tolist(),e.tolist()]
         A,e,t,ok,nll,grad=fit_hmm(y[:tr],A,e)
         pred=pass_hmm(y,A,e,False)[0]

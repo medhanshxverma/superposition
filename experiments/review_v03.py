@@ -11,7 +11,7 @@ from .models import legacy_instrument,instrument,filtering,logloss
 from .population import objective
 from .boundary_review import direct
 from .validation_v02 import sequential_nll,datasets,generate,starts,BOUNDS as OLD_BOUNDS
-from .validation_v03 import BOUNDS,dump,fit_instrument,projected
+from .validation_v03 import BOUNDS,dump,fit_instrument,projected,START_VECTORS
 
 def defect():
     case=json.loads(Path("evidence/v02/boundary-review.json").read_text())["boundary"]
@@ -106,7 +106,7 @@ def gbp():
             h=1e-8 if v[i]+1e-8<=u else -1e-8
             d=np.eye(5)[i]*h;out.append((old(v+d)-old(v))/((v+d)[i]-v[i]))
         return np.array(out)
-    xs=starts("Instrument");fixed=[];runs=[]
+    xs=START_VECTORS["instrument"];fixed=[];runs=[]
     for platform_name,folder in [("macOS",""),("Linux","linux/")]:
         archived=json.loads(Path("evidence/v02/"+folder+"historical.json").read_text())["GBP-1"]
         for i,r in enumerate(archived["fits"]["Instrument"]["runs"]):
@@ -118,14 +118,22 @@ def gbp():
         probes.append(dict(label=label,parameters=v,legacy=old(v),legacy_python=sequential_nll.py_func(yt,*legacy_instrument(v))/tr,
             stable=val,density=direct(yt,v)[0]/tr,analytic=g.tolist(),legacy_fd=grad_old(v).tolist(),density_fd=finite_gradient(yt,v,bounds).tolist(),last_p=pp[-1],max_p_error=float(max(abs(pp-dp)))))
     for i,x in enumerate(xs):
+        native=starts("Instrument")[i]
         trace=[]
         def record(v):
             trace.append(dict(parameters=list(v),train=old(v),gradient_norm=float(np.max(abs(grad_old(v))))))
-        record(x)
-        opt=minimize(old,x,bounds=bounds,method="L-BFGS-B",callback=record,options={"maxiter":150})
+        record(native)
+        opt=minimize(old,native,bounds=bounds,method="L-BFGS-B",callback=record,options={"maxiter":150})
         pred=filtering(y,*legacy_instrument(opt.x))[1]
-        runs.append(dict(method="Archived FD",start_id=i,start=list(x),parameters=opt.x.tolist(),converged=bool(opt.success),message=str(opt.message),train=opt.fun,
+        runs.append(dict(method="Archived FD",start_id=i,start=list(native),parameters=opt.x.tolist(),converged=bool(opt.success),message=str(opt.message),train=opt.fun,
             evaluations=int(opt.nfev),iterations=int(opt.nit),gradient_norm=float(max(abs(opt.jac))),projected_norm=projected(opt.x,opt.jac,bounds),trace=trace,
+            validation=logloss(pred[tr+1:va],y[tr+1:va]).mean(),test=logloss(pred[va+1:],y[va+1:]).mean()))
+        trace=[]
+        record(x)
+        exact=minimize(old,x,bounds=bounds,method="L-BFGS-B",callback=record,options={"maxiter":150})
+        pred=filtering(y,*legacy_instrument(exact.x))[1]
+        runs.append(dict(method="FD identical start",start_id=i,start=list(x),parameters=exact.x.tolist(),converged=bool(exact.success),message=str(exact.message),train=exact.fun,
+            evaluations=int(exact.nfev),iterations=int(exact.nit),gradient_norm=float(max(abs(exact.jac))),projected_norm=projected(exact.x,exact.jac,bounds),trace=trace,
             validation=logloss(pred[tr+1:va],y[tr+1:va]).mean(),test=logloss(pred[va+1:],y[va+1:]).mean()))
         for label,method,cap in [("Stable L-BFGS-B","L-BFGS-B",150),("L-BFGS-B 15 iterations","L-BFGS-B",15),("Stable SLSQP","SLSQP",150)]:
             pred,r=fit_instrument(y,tr,np.abs(x),method,True,cap)

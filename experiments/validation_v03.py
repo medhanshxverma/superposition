@@ -1,9 +1,9 @@
 """Execute the frozen v0.3 protocol from committed historical extracts."""
-import argparse,csv,json
+import argparse,csv,json,hashlib
 from pathlib import Path
 import numpy as np
 from scipy.optimize import minimize
-from .classical_v03 import hmm_candidates,markov
+from .classical_v03 import hmm_candidates,markov,START_VECTORS
 from .models import instrument,filtering,logloss
 from .population import objective
 from .validation_v02 import starts
@@ -53,7 +53,7 @@ def analyze(y,tr,va,oracle=None):
         add(f"Markov {order}",[(markov(y,tr,order,a),dict(alpha=a)) for a in [.5,2,8]])
     for k in [2,3,4]:add(f"HMM {k}",hmm_candidates(y,tr,k))
     classical=min(candidates,key=lambda k:candidates[k][0][candidates[k][1]]["validation"])
-    add("Instrument",(fit_instrument(y,tr,np.abs(x)) for x in starts("Instrument")),True)
+    add("Instrument",(fit_instrument(y,tr,np.abs(x)) for x in START_VECTORS["instrument"]),True)
     scores={};probs={};fits={}
     for name,(records,idx,p,fallback) in candidates.items():
         loss=logloss(p,y[ts]);probs[name]=p
@@ -116,7 +116,7 @@ def recovery(out):
             for i in range(8):
                 y,oracle,stream=synth(g,n,i)
                 r,_=analyze(y,3*n//5,4*n//5,oracle)
-                records.append(dict(generator=g,n=n,stream=stream,true_parameters=TRUE.get(g),**r))
+                records.append(dict(generator=g,n=n,stream=stream,true_parameters=TRUE.get(g),symbols_sha256=hashlib.sha256(y.astype("uint8").tobytes()).hexdigest(),**r))
     dump(out/"recovery.json",records)
 
 if __name__=="__main__":
