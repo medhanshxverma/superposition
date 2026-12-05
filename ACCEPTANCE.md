@@ -4,11 +4,11 @@
 | --- | --- |
 | Original release | Git tag v0.1.0, archived working paper and source ledger. The reconstruction still uses the original counts. |
 | Historical design | Frozen commit e10db84 precedes acquisition and scoring. Two ECB series and one JST annual total-return series have dated, hashed extracts. Daily ETF redistribution rights and original SPY vintage remain unresolved. |
-| Matched evaluation | Nine models including a fair coin. Six target configurations and three horizons per configuration. Tests recompute every score and interval from matched rows on both platforms. |
+| Matched evaluation | Nine models including a fair coin. Six target configurations and three horizons per configuration. The 55-test suite passed on both platforms, including replay of every score and interval from stored matched rows. |
 | Uncertainty | Three block lengths per task, 1,000 draws per length and Bonferroni-adjusted percentile endpoints for the three primary contrasts. All adjusted primary intervals span zero on macOS. The Linux GBP interval falls below zero. |
 | Synthetic recovery | Nine mechanisms, six seeds and two sample lengths. Oracle errors, all four optimizer starts, success flags and an independent Linux rerun are retained. Six winner reversals across operating systems. |
 | Mathematical audit | 240 conditional forecasts from explicit complex-matrix branches. Projective powers, detuning reflection, mass conservation, QuTiP and Qiskit checks. |
-| Numerical warnings | Bounded matmul reproduced macOS warnings at two matrix sizes, agreeing exactly with the scalar reference. OpenBLAS did not reproduce those warnings. Root cause remains open. |
+| Numerical warnings | Bounded matmul reproduced macOS warnings at two matrix sizes, agreeing exactly with the scalar reference. OpenBLAS did not reproduce those warnings. BLAS root cause remains open. A separate finite-difference failure was traced to a feasible zero-coupling trial. All final instrument fits were checked in density coordinates on both platforms. |
 | Research interface | Split step table, exact resonant companion, observation horizon and matched historical/uncertainty selectors. Linux Chromium, Firefox and WebKit on phone and desktop viewport sizes. |
 | Manuscript and credit | 16-page mentor-review paper, HTML MathML edition and original eight-page PDF. Established theory, project-specific calculations and AI-assisted follow-up identified separately. |
 
