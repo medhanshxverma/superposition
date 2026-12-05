@@ -14,7 +14,7 @@ def test_reproduces_finite_boundary_likelihood():
 
 def test_scaled_adjoint_and_boundary_value():
     from experiments.population import objective
-    from experiments.review_v03 import finite_gradient
+    from experiments.review_v03 import finite_gradient, precision_gradient
     from experiments.validation_v03 import BOUNDS
     from experiments.boundary_review import direct
     rng=np.random.default_rng(512)
@@ -22,7 +22,8 @@ def test_scaled_adjoint_and_boundary_value():
         y=rng.integers(2,size=55)
         value,g=objective(y,v)
         assert value==pytest.approx(direct(y,v)[0]/len(y),abs=1e-12)
-        np.testing.assert_allclose(g,finite_gradient(y,v,BOUNDS),atol=1e-6)
+        reference=precision_gradient(y,v,BOUNDS) if min(v)==0 else finite_gradient(y,v,BOUNDS)
+        np.testing.assert_allclose(g,reference,atol=1e-8)
     assert np.isinf(sequential_nll(np.array([0,1]),*instrument([0.,0.,0.,0.,1.])))
     assert sequential_nll(np.array([0,0]),*instrument([0.,0.,0.,0.,1.]))==pytest.approx(np.log(2))
 

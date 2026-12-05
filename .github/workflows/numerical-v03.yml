@@ -32,6 +32,7 @@ jobs:
           python -m pytest -q | tee linux-evidence/pytest.txt
           node tests/browser-parity.mjs > linux-evidence/js.json
       - uses: actions/upload-artifact@v7
+        if: always()
         with:
           name: linux-v03
           path: linux-evidence
