@@ -1,0 +1,27 @@
+name: Cross-browser research instruments
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/v0.2, main]
+    paths: ['web/**','tests/validation-browser.mjs','.github/workflows/review-browsers.yml','scripts/build.py']
+permissions:
+  contents: read
+jobs:
+  browsers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: python3 scripts/build.py preview/superposition
+      - run: |
+          python3 -m http.server 8080 -d preview > /tmp/research-http.log 2>&1 &
+          node tests/validation-browser.mjs
+      - uses: actions/upload-artifact@v7
+        with:
+          name: cross-browser-review
+          path: browser-review.json

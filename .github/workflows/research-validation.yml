@@ -22,6 +22,7 @@ jobs:
           python -m pip install numpy==2.2.6 scipy==1.15.3 numba==0.68.1 scikit-learn==1.7.2 qutip==5.2.3 qiskit==1.4.5 pytest==9.2.0 matplotlib==3.10.9 pillow==12.3.0
       - name: Recompute on Linux
         run: |
+          set -o pipefail
           mkdir linux-evidence
           python -m experiments.review_v02 linux-evidence/linux.json
           python -m experiments.validation_v02 historical --out linux-evidence

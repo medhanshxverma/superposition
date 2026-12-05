@@ -1,0 +1,95 @@
+{
+  "os": "Darwin",
+  "arch": "arm64",
+  "python": "3.10.5",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "qutip": "5.2.3",
+  "qiskit": "1.4.5",
+  "blas": "accelerate",
+  "math": {
+    "cases": 240,
+    "errors": {
+      "word_probability": 1.1102230246251565e-16,
+      "fast_nll": 4.440892098500626e-16,
+      "forecast": 4.440892098500626e-16,
+      "detuning_reflection": 0,
+      "continuous_qutip": 2.331345553786044e-12,
+      "qiskit_discrete": 5.620504062164855e-18,
+      "projective_four_steps": 3.3306690738754696e-16
+    },
+    "mass_error": 4.440892098500626e-16,
+    "split": [
+      0.13360495517211043,
+      0.2806506814467,
+      0.553735601670938
+    ],
+    "one_step_residual": 0.0
+  },
+  "probes": {
+    "2-matmul": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "2-einsum": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "7-matmul": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "7-einsum": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "2048-matmul": {
+      "result": 0.0,
+      "warnings": {
+        "divide by zero encountered in matmul": 50,
+        "overflow encountered in matmul": 50,
+        "invalid value encountered in matmul": 50
+      }
+    },
+    "2048-einsum": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "3320-matmul": {
+      "result": 0.0,
+      "warnings": {
+        "divide by zero encountered in matmul": 50,
+        "overflow encountered in matmul": 50,
+        "invalid value encountered in matmul": 50
+      }
+    },
+    "3320-einsum": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "meter-gram": {
+      "result": 0.0,
+      "warnings": {}
+    },
+    "GBP-grouped-ridge": {
+      "result": 0.00016086501470313763,
+      "warnings": {
+        "divide by zero encountered in matmul": 7,
+        "overflow encountered in matmul": 7,
+        "invalid value encountered in matmul": 7
+      }
+    },
+    "JPY-grouped-ridge": {
+      "result": 0.00043095481842647665,
+      "warnings": {
+        "divide by zero encountered in matmul": 6,
+        "overflow encountered in matmul": 6,
+        "invalid value encountered in matmul": 6
+      }
+    },
+    "US-equity-grouped-ridge": {
+      "result": 9.575200144440466e-06,
+      "warnings": {}
+    }
+  }
+}

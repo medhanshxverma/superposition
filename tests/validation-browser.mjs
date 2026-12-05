@@ -1,0 +1,48 @@
+import assert from "node:assert/strict";
+import { readFile, writeFile } from "node:fs/promises";
+import { chromium, firefox, webkit } from "playwright";
+
+const scores = JSON.parse(await readFile("evidence/v02/historical.json"));
+const root = "http://127.0.0.1:8080/superposition/";
+const results = [];
+for (const [name, engine] of Object.entries({chromium, firefox, webkit})) {
+  const browser = await engine.launch();
+  try {
+    for (const width of [390, 1280]) {
+      const page = await browser.newPage({viewport:{width,height:900}});
+      const errors = [];
+      page.on("pageerror", e => errors.push(e.message));
+      async function go(hash, text) {
+        await page.goto(root+"#"+hash);
+        await page.locator("#display").getByText(text,{exact:false}).first().waitFor();
+      }
+      await go("split","13.36%");
+      await page.getByText("Inspect each evolution step").click();
+      await page.locator("#control-measure").selectOption("Every step");
+      assert.match(await page.locator("#display").innerText(),/55.37%/);
+      await go("map?o=0.7&d=0.6","Resonant companion");
+      const pair = page.locator("#display table tbody tr");
+      assert.ok(Math.abs(Number(await pair.nth(0).locator("td").last().innerText()) - Number(await pair.nth(1).locator("td").last().innerText()))<1e-10);
+      await go("observe?eta=0&horizon=5","Intermediate measurements");
+      assert.match(await page.locator("#display").innerText(),/0\.500000/);
+      await page.getByRole("button",{name:"Append Bear"}).click();
+      assert.equal(await page.locator("#control-history").inputValue(),"BDBD");
+      await go("forecast","Constant 50%");
+      await page.locator("#control-series").selectOption("US-equity");
+      await page.locator("#control-distance").selectOption("Middle");
+      const expected = scores["US-equity-1"].scores.find(r=>r.model==="Instrument" && r.h===2);
+      assert.ok((await page.locator("#display").innerText()).includes(expected.logloss.toFixed(6)));
+      await go("uncertainty?series=JPY&lag=5&distance=Farthest","Multiplicity sensitivity");
+      assert.ok((await page.locator("#display").innerText()).includes(scores["JPY-5"].uncertainty[2].delta.toFixed(6)));
+      await page.getByText("Inspect optimizer starts").click();
+      await page.getByRole("link",{name:"Open the v0.1 study"}).click();
+      await page.locator("#control-dataset").waitFor();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+      assert.deepEqual(errors,[]);
+      results.push({name,version:browser.version(),width,routes:["split","map","observe","forecast","uncertainty"],errors});
+      await page.close();
+    }
+  } finally { await browser.close(); }
+}
+await writeFile("browser-review.json",JSON.stringify(results,null,2)+"\n");
+console.log(results);

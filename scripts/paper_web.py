@@ -42,9 +42,9 @@ toc = (
     + "</ul>"
 )
 html = (
-    """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Transition Matrix · Superposition</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head><body><header><a class="brand" href="index.html"><img alt="" src="mark.svg">superposition.</a><a href="working-paper.pdf">Download PDF</a></header><main class="paper"><p class="eyebrow">Independent working paper · December 2026</p><h1>Beyond the Transition Matrix</h1><p class="deck">Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models</p><p>Medhansh Verma · Original TJ Quantum Lab research. AI-assisted audit, implementation and extensions.</p><details><summary>Contents</summary>"""
+    """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beyond the Transition Matrix · Superposition</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head><body><header><a class="brand" href="index.html"><img alt="" src="mark.svg">superposition.</a><a href="working-paper.pdf">Download v0.2 PDF</a></header><main class="paper"><p class="eyebrow">Independent working paper · v0.2 · December 2026</p><h1>Beyond the Transition Matrix</h1><p class="deck">Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models</p><p>Medhansh Verma · Original TJ Quantum Lab research. AI-assisted audit, implementation and extensions.</p><details><summary>Contents</summary>"""
     + toc
-    + """</details><p><a href="index.html#split">Run the Split Experiment</a> · <a href="index.html#forecast">Inspect forecast evidence</a></p>"""
+    + """</details><p><a href="index.html#split">Run the Split Experiment</a> · <a href="working-paper-v0.1.0.pdf">Archived v0.1 paper</a> · <a href="index.html#forecast">Inspect forecast evidence</a></p>"""
     + converted
     + """</main></body></html>"""
 )

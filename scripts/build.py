@@ -32,3 +32,8 @@ shutil.copytree("archive", out / "archive", dirs_exist_ok=True)
 shutil.copytree("paper/figures", out / "figures", dirs_exist_ok=True)
 shutil.copy("paper/main.pdf", out / "working-paper.pdf")
 (out / ".nojekyll").touch()
+
+shutil.copytree("evidence/v02", out / "data/v02", dirs_exist_ok=True)
+shutil.copytree("datasets/v02", out / "data/v02/sources", dirs_exist_ok=True)
+shutil.copy("paper/v0.1.0.pdf", out / "working-paper-v0.1.0.pdf")
+shutil.copy("PROTOCOL-V02.md", out / "data/v02/protocol.md")
