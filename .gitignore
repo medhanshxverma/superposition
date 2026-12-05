@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+node_modules/

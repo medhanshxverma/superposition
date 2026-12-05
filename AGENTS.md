@@ -1,0 +1,1 @@
+Retain the distinction between saved outputs and executed experiments. Preserve phase, basis order and observation indexing. Fit using past observations only. Run numerical and browser fixtures and review data rights before publishing changes.

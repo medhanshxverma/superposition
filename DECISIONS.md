@@ -1,0 +1,1 @@
+Python density matrices are the reference; the browser uses an independent real Bloch representation. The instrument evolves before observation. Use static GitHub Pages and local-only experiment storage.
