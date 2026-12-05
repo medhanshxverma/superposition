@@ -5,13 +5,13 @@
 \definecolor{plum}{HTML}{553771}
 \hypersetup{colorlinks=true,allcolors=plum,pdftitle={Beyond the Transition Matrix}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\title{\small\textsc{Superposition \quad / \quad Independent working paper v0.2}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
+\title{\small\textsc{Superposition \quad / \quad Independent working paper v0.3}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
 \author{Medhansh Verma\\\small Original TJ Quantum Lab project and research direction\\\small Subsequent mathematical audit, implementation and extensions were AI-assisted}
 \date{December 5, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A fitted transition matrix can conceal incompatible predictions about the underlying state. We recover a two-level model of SPY daily return direction and derive its complete one-step observational parameterization. A directional relaxation probability and a unitary flip probability suffice to reconstruct the recorded transition counts exactly. Dephasing is invisible to this objective. Starting from the same basis state, three equally fitted channels give two-step populations of 0.1336, 0.2807 and 0.5537. Intermediate projective measurement removes this ambiguity for observable sequence prediction. We implement a partial-measurement instrument and compare its sequential forecasts with classical models. On 460 one-step held-out USD-per-EUR fixing directions, its log loss exceeds the hidden Markov model's by 0.00037 nats per observation. A paired block interval spans zero. The frozen extension adds GBP and JPY fixings and an annual US broad-equity series. All three adjusted primary intervals include zero on macOS. On Linux the GBP interval favors the instrument over the HMM, while the fair coin beats both. The instrument has lower loss on six of six longer simulations at one partial-measurement setting. Independent Linux execution reproduces the analytical witness, yet changes the fitted winner in six of 108 synthetic comparisons. The historical results establish no forecasting advantage.
+One-step SPY direction counts from the original TJ Quantum Lab project admit an exact fit by channels with incompatible unmeasured two-step populations. Projective readout after every step recovers the observed classical chain. The subsequent numerical audit explains why an earlier sequential implementation assigned infinite loss to a feasible binary history. Rounding of a nearly pure state produced a negative implicit population that later observations amplified. Carrying both populations directly recovers a training negative log likelihood of 284.710997 and agrees with independent density propagation. We differentiate the normalized likelihood, replay the published GBP optimizer discrepancy on macOS and Linux, and compare fits against two-, three- and four-state hidden Markov models and smoothed higher-order chains. A frozen 2025 holdout has 248 US Treasury yield-direction targets and 364 bitcoin price-direction targets. On both series the adjusted interval for the primary loss difference includes zero. The evidence supports a numerical correction and places limits on the financial interpretation of fitted parameters.
 \end{abstract}
 
 \section{Motivation and recovered evidence}
@@ -122,11 +122,13 @@ In OrderFlow, the synthetic news event occurred at simulator time 432 ms. Before
 
 \input{validation-v02}
 
+\input{validation-v03}
+
 \clearpage
 \section{Limitations and conclusion}
 The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.
 
-Historical evidence now covers three EUR currency quotations and one annual US equity series. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The HMM and constrained instrument have similar nominal dimension but different boundaries and effective flexibility. Four starts in the extension still cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
+Historical evidence covers the archived currency and annual-equity studies plus the first evaluation of the 2025 Treasury and BTC directions. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The four-state classical comparison has 16 nominal free parameters, while the constrained instrument has five. Their boundaries, symmetries and effective flexibility differ. Four starts in the extension still cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
 
 The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.
 
@@ -145,6 +147,17 @@ python -m pytest -q
 node tests/browser-parity.mjs
 \end{verbatim}
 The historical JSON includes all nine model scores and bootstrap limits. Each forecast CSV keys the true symbol and nine probabilities by origin, target and horizon. The recovery file retains seeds, optimizer attempts, oracle errors and scores. The Linux subdirectory in \texttt{evidence/v02} contains a second full evaluation. Reviewers can reproduce the larger study from the frozen extracts without contacting either provider.
+
+\subsection*{Reproducing the numerical correction}
+From the release root run the following commands on Python 3.10 using the pinned dependencies. The release contains both sets of raw numerical evidence, the source extracts, all synthetic stream identifiers and the HMM and instrument initial vectors.
+\begin{verbatim}
+python -m experiments.review_v03 replication/v03
+python -m experiments.controls_v03 replication/v03
+python -m experiments.validation_v03 historical replication/v03
+python -m experiments.validation_v03 recovery replication/v03
+python -m pytest -q
+\end{verbatim}
+The old GBP fit remains reproducible through the named legacy implementation. The initial Linux run that regenerated starts at native precision is retained as a sensitivity check. The statistical tables use the common serialized starts for both platforms. The mentor review brief accompanies the source release.
 
 \subsection*{Questions for mentor review}
 Would evaluation on a separately licensed point-in-time equity panel change the external validity of the annual comparison? Which preparations and measurements would distinguish the remaining partial-instrument equivalences? Could profile likelihood or a more robust optimizer reduce platform sensitivity without adapting a model to this holdout? A future protocol can address each question on fresh outcomes.

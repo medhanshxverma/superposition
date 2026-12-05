@@ -1,3 +1,9 @@
+import {
+  pathsView,
+  diagnosticView,
+  profileView,
+  freshView,
+} from "./reproducibility.mjs";
 import { validationView } from "./refinement.mjs";
 import {
   representative as ref,
@@ -234,15 +240,26 @@ function mount(id, defs, render) {
       link.textContent = "Open the v0.2 frozen evaluation";
       display.prepend(link);
     }
-    if (["split", "observe", "map", "forecast", "uncertainty"].includes(id)) {
+    if (
+      [
+        "split",
+        "observe",
+        "map",
+        "forecast",
+        "uncertainty",
+        "optimizer",
+        "engine",
+      ].includes(id)
+    ) {
       const link = document.createElement("a");
       const params = new URLSearchParams(values);
       if (values.dataset) params.set("edition", "archive");
+      if (values.grid !== undefined) params.set("view", "profile");
       link.href = "#" + id + "?" + params;
       link.textContent = "Link to this configuration";
       display.append(link);
     }
-    if (id === "map") {
+    if (id === "map" && values.o !== undefined) {
       const svg = display.querySelector("svg");
       svg.onclick = (e) => {
         const pt = new DOMPoint(e.clientX, e.clientY).matrixTransform(
@@ -266,6 +283,10 @@ function mount(id, defs, render) {
           title: $("labtitle").textContent,
           summary: display.innerText.slice(0, 5000),
           dataset:
+            values.asset ||
+            (values.grid !== undefined || values.method
+              ? "GBP development sample"
+              : "") ||
             values.series ||
             values.dataset ||
             (["split", "map", "optimizer", "time"].includes(id)
@@ -279,8 +300,12 @@ function mount(id, defs, render) {
           seed: values.seed ?? null,
           question: $("description").textContent,
           reproduction:
-            location.pathname + "#" + id + "?" + new URLSearchParams(values),
-          version: "0.2.0",
+            location.pathname +
+            "#" +
+            id +
+            "?" +
+            new URLSearchParams({ ...Object.fromEntries(params), ...values }),
+          version: "0.3.0",
           figure: display.querySelector("svg")?.outerHTML || null,
         });
         localStorage.setItem(savedKey, JSON.stringify(list.slice(-40)));
@@ -735,6 +760,27 @@ function bindOriginInspector(details) {
 async function research(id, current) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
   if (
+    id === "forecast" &&
+    !params.has("dataset") &&
+    !params.has("series") &&
+    !["archive", "v02"].includes(params.get("edition"))
+  ) {
+    const [mac, linux] = await Promise.all(
+      ["macos", "linux"].map((os) =>
+        data("data/v03/" + os + "/historical.json"),
+      ),
+    );
+    if (!current()) return;
+    return mount(
+      id,
+      [
+        options("asset", "Frozen series", ["Treasury10", "BTC"]),
+        options("platform", "Fitted on", ["macOS", "Linux"]),
+      ],
+      (v) => freshView((v.platform === "Linux" ? linux : mac)[v.asset], v),
+    );
+  }
+  if (
     ["forecast", "uncertainty"].includes(id) &&
     params.get("edition") !== "archive" &&
     !params.has("dataset")
@@ -1153,7 +1199,60 @@ export async function openLab(id, current) {
       ],
       observation,
     );
-  if (id === "map") return mount(id, [{ ...o, max: 2 }, d, g], mapView);
+  const params = new URLSearchParams(location.hash.split("?")[1]);
+  const platformControl = options("platform", "Execution platform", [
+    "macOS",
+    "Linux",
+  ]);
+  if (id === "map" && params.get("view") === "profile") {
+    const [mac, linux] = await Promise.all(
+      ["macos", "linux"].map((os) => data("data/v03/" + os + "/controls.json")),
+    );
+    if (!current()) return;
+    return mount(
+      id,
+      [
+        platformControl,
+        slider("grid", "Fixed dephasing grid index", 0, 10, 1, 5),
+      ],
+      (v) => profileView(v.platform === "Linux" ? linux : mac, v),
+    );
+  }
+  if (id === "map")
+    return mount(
+      id,
+      [{ ...o, max: 2 }, d, g],
+      (v) =>
+        mapView(v) +
+        '<p><a href="#map?view=profile">Inspect the GBP likelihood profile</a></p>',
+    );
+  if (
+    ["engine", "optimizer"].includes(id) &&
+    params.get("edition") !== "archive" &&
+    !params.has("i")
+  ) {
+    const [mac, linux] = await Promise.all(
+      ["macos", "linux"].map((os) => data("data/v03/" + os + "/review.json")),
+    );
+    if (!current()) return;
+    if (id === "engine")
+      return mount(
+        id,
+        [
+          platformControl,
+          slider("step", "Failure replay observation", 1, 193, 1, 193),
+        ],
+        (v) => diagnosticView(v.platform === "Linux" ? linux : mac, v),
+      );
+    return mount(
+      id,
+      [
+        options("method", "Optimization method", Object.keys(mac.gbp.selected)),
+        options("start", "Initialization", ["1", "2", "3", "4"]),
+      ],
+      (v) => pathsView(mac, linux, v),
+    );
+  }
   if (id === "phase")
     return mount(id, [{ ...phi, val: 1.57 }, o, d, g, p, n], phase);
   if (id === "noise")

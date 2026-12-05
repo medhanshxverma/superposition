@@ -36,7 +36,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       assert.match(await page.locator("#display").innerText(), /0\.500000/);
       await page.getByRole("button", { name: "Append Bear" }).click();
       assert.equal(await page.locator("#control-history").inputValue(), "BDBD");
-      await go("forecast", "Constant 50%");
+      await go("forecast?edition=v02", "Constant 50%");
       await page.locator("#control-series").selectOption("US-equity");
       await page.locator("#control-distance").selectOption("Middle");
       const expected = scores["US-equity-1"].scores.find(
@@ -81,12 +81,50 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         ),
         false,
       );
+      await go("optimizer", "accepted optimizer iterates");
+      await page.locator("#control-method").selectOption("Stable SLSQP");
+      await page.locator("#control-start").selectOption("3");
+      await page.getByText("Inspect recorded iterates").click();
+      assert.ok((await page.locator("#display details tbody tr").count()) > 2);
+      await go("engine", "160-digit diagonal recurrence");
+      assert.match(
+        await page.locator("#display").innerText(),
+        /284.71099669130/,
+      );
+      await page.locator("#control-platform").selectOption("Linux");
+      await go("map?view=profile", "Lowest training NLL");
+      await page.locator("#control-grid").focus();
+      await page.locator("#control-grid").press("End");
+      await go("forecast?asset=BTC", "Frozen 2025 evaluation");
+      await page.locator("#control-platform").selectOption("Linux");
+      const fresh = JSON.parse(
+        await readFile("evidence/v03/linux/historical.json"),
+      );
+      assert.ok(
+        (await page.locator("#display").innerText()).includes(
+          fresh.BTC.delta.toFixed(7),
+        ),
+      );
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+        false,
+      );
       assert.deepEqual(errors, []);
       results.push({
         name,
         version: browser.version(),
         width,
-        routes: ["split", "map", "observe", "forecast", "uncertainty"],
+        routes: [
+          "split",
+          "map",
+          "observe",
+          "forecast",
+          "uncertainty",
+          "optimizer",
+          "engine",
+        ],
         errors,
       });
       await page.close();

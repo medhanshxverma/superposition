@@ -1,0 +1,817 @@
+{
+  "fixed": {
+    "legacy": 0.0,
+    "stable": 0.0,
+    "density": 1.1102230246251565e-16,
+    "analytic": 3.0531133177191805e-16,
+    "legacy_fd": 2.220446038148083e-08,
+    "density_fd": 9.992007221626409e-11,
+    "last_p": 0.0,
+    "max_python_jit_gap": 0.0,
+    "max_analytic_vs_density_fd": 5.631083209722831e-07
+  },
+  "shared_maps": {
+    "local": 2.220446049250313e-16,
+    "frozen": 0.0,
+    "local_fd": 2.220446049250313e-08,
+    "frozen_fd": 0.0,
+    "max_map_entry_change": 1.1102230246251565e-16
+  },
+  "traces": {
+    "Archived FD": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.049549188993322106,
+        "final_train_gap": 0.0008805211032806293
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.0012214076468783919,
+        "final_train_gap": 9.962594527124224e-09
+      },
+      {
+        "start": 2,
+        "initial_gap": 1.1102230246251565e-16,
+        "first_gap_above_1e_6": 2,
+        "final_parameter_gap": 0.29195789034799563,
+        "final_train_gap": 2.89650145253173e-05
+      },
+      {
+        "start": 3,
+        "initial_gap": 1.1102230246251565e-16,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.15650232306202289,
+        "final_train_gap": 1.3289753799994308e-05
+      }
+    ],
+    "FD identical start": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.049549188993322106,
+        "final_train_gap": 0.0008805211032806293
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.0012214076468783919,
+        "final_train_gap": 9.962594527124224e-09
+      },
+      {
+        "start": 2,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.1379162753872221,
+        "final_train_gap": 3.186140240529767e-11
+      },
+      {
+        "start": 3,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 3,
+        "final_parameter_gap": 0.41300675384065133,
+        "final_train_gap": 3.0197028118905678e-05
+      }
+    ],
+    "Stable L-BFGS-B": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 33,
+        "final_parameter_gap": 6.915281121950843e-06,
+        "final_train_gap": 9.581224702515101e-14
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 3.2571834118755305e-11,
+        "final_train_gap": 4.551914400963142e-15
+      },
+      {
+        "start": 2,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 25,
+        "final_parameter_gap": 2.3270140120379423e-07,
+        "final_train_gap": 9.992007221626409e-16
+      },
+      {
+        "start": 3,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 9.245717080830218e-09,
+        "final_train_gap": 5.551115123125783e-16
+      }
+    ],
+    "L-BFGS-B 15 iterations": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 3.029737849491454e-10,
+        "final_train_gap": 1.262767668208653e-12
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 1.0467282596238192e-10,
+        "final_train_gap": 3.3306690738754696e-16
+      },
+      {
+        "start": 2,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 3.3201219551415306e-12,
+        "final_train_gap": 1.2212453270876722e-15
+      },
+      {
+        "start": 3,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 1.7269987662160702e-09,
+        "final_train_gap": 7.105427357601002e-15
+      }
+    ],
+    "Stable SLSQP": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 28,
+        "final_parameter_gap": 9.654763040684022e-06,
+        "final_train_gap": 2.7144952952085077e-13
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 1.3725576231138348e-11,
+        "final_train_gap": 1.2212453270876722e-15
+      },
+      {
+        "start": 2,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 49,
+        "final_parameter_gap": 1.5900563623480468e-06,
+        "final_train_gap": 2.0305979120394113e-13
+      },
+      {
+        "start": 3,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 35,
+        "final_parameter_gap": 0.0009683794857124894,
+        "final_train_gap": 1.887379141862766e-14
+      }
+    ],
+    "Logit coordinates": [
+      {
+        "start": 0,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 33,
+        "final_parameter_gap": 6.0373540935672895e-06,
+        "final_train_gap": 3.310685059432217e-13
+      },
+      {
+        "start": 1,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 11,
+        "final_parameter_gap": 0.0010850177032488508,
+        "final_train_gap": 5.191858898356827e-08
+      },
+      {
+        "start": 2,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": null,
+        "final_parameter_gap": 5.373344547088266e-09,
+        "final_train_gap": 3.219646771412954e-15
+      },
+      {
+        "start": 3,
+        "initial_gap": 0.0,
+        "first_gap_above_1e_6": 18,
+        "final_parameter_gap": 0.21373202664478044,
+        "final_train_gap": 0.00046748158199438894
+      }
+    ]
+  },
+  "archived": {
+    "macos": {
+      "archived_winner": 0,
+      "replay_winner": 0,
+      "heldout_difference": 0.0,
+      "methods": {
+        "Archived FD": 0,
+        "FD identical start": 0,
+        "Stable L-BFGS-B": 1,
+        "L-BFGS-B 15 iterations": 0,
+        "Stable SLSQP": 0,
+        "Logit coordinates": 0
+      }
+    },
+    "linux": {
+      "archived_winner": 3,
+      "replay_winner": 3,
+      "heldout_difference": 0.0,
+      "methods": {
+        "Archived FD": 3,
+        "FD identical start": 1,
+        "Stable L-BFGS-B": 1,
+        "L-BFGS-B 15 iterations": 0,
+        "Stable SLSQP": 0,
+        "Logit coordinates": 0
+      }
+    }
+  },
+  "synthetic": [
+    {
+      "generator": "IID",
+      "n": 300,
+      "wins": 3,
+      "delta": 0.008136769175703426,
+      "range": [
+        -0.01105558567363063,
+        0.033277296019922686
+      ],
+      "oracle_instrument": 0.04527768778758329,
+      "oracle_classical": 0.030965909598142244,
+      "parameter_mae": null
+    },
+    {
+      "generator": "IID",
+      "n": 900,
+      "wins": 3,
+      "delta": 0.004857969284047817,
+      "range": [
+        -0.005509616711724563,
+        0.016976704717577062
+      ],
+      "oracle_instrument": 0.03364122939682836,
+      "oracle_classical": 0.02870439991662395,
+      "parameter_mae": null
+    },
+    {
+      "generator": "IID",
+      "n": 1800,
+      "wins": 1,
+      "delta": 0.0014947097151055827,
+      "range": [
+        -0.013237104134209754,
+        0.006875411290437006
+      ],
+      "oracle_instrument": 0.0204332443928754,
+      "oracle_classical": 0.011115326071815878,
+      "parameter_mae": null
+    },
+    {
+      "generator": "Markov",
+      "n": 300,
+      "wins": 3,
+      "delta": -0.02001238935104241,
+      "range": [
+        -0.10489828111088317,
+        0.023259737362093524
+      ],
+      "oracle_instrument": 0.04734531249748271,
+      "oracle_classical": 0.0548843659375358,
+      "parameter_mae": null
+    },
+    {
+      "generator": "Markov",
+      "n": 900,
+      "wins": 5,
+      "delta": 0.0006362362072563493,
+      "range": [
+        -0.011383348197697818,
+        0.022838225943235813
+      ],
+      "oracle_instrument": 0.023762489864233384,
+      "oracle_classical": 0.023594806027160065,
+      "parameter_mae": null
+    },
+    {
+      "generator": "Markov",
+      "n": 1800,
+      "wins": 2,
+      "delta": 0.0017219589411708591,
+      "range": [
+        -0.0026831408360550313,
+        0.010403958296024918
+      ],
+      "oracle_instrument": 0.02950972886451385,
+      "oracle_classical": 0.026736172098407507,
+      "parameter_mae": null
+    },
+    {
+      "generator": "persistent HMM",
+      "n": 300,
+      "wins": 6,
+      "delta": -0.02986530667577455,
+      "range": [
+        -0.08673979673839305,
+        0.03073024458588325
+      ],
+      "oracle_instrument": 0.0407662815565011,
+      "oracle_classical": 0.09207332880295532,
+      "parameter_mae": null
+    },
+    {
+      "generator": "persistent HMM",
+      "n": 900,
+      "wins": 3,
+      "delta": -0.014722795695237163,
+      "range": [
+        -0.06681672213456458,
+        0.0026049484323979466
+      ],
+      "oracle_instrument": 0.025748984873986108,
+      "oracle_classical": 0.04360730066107998,
+      "parameter_mae": null
+    },
+    {
+      "generator": "persistent HMM",
+      "n": 1800,
+      "wins": 4,
+      "delta": -0.0007970395619753615,
+      "range": [
+        -0.006886005964708286,
+        0.0071962927831283885
+      ],
+      "oracle_instrument": 0.018962577471483024,
+      "oracle_classical": 0.02261780008719368,
+      "parameter_mae": null
+    },
+    {
+      "generator": "fast HMM",
+      "n": 300,
+      "wins": 5,
+      "delta": -0.0023717402032947116,
+      "range": [
+        -0.06139336768509396,
+        0.04966218468746553
+      ],
+      "oracle_instrument": 0.04409548743645612,
+      "oracle_classical": 0.03543171488357605,
+      "parameter_mae": null
+    },
+    {
+      "generator": "fast HMM",
+      "n": 900,
+      "wins": 4,
+      "delta": -0.0008934919158120197,
+      "range": [
+        -0.011705819085652713,
+        0.00726495787765058
+      ],
+      "oracle_instrument": 0.03512316953363666,
+      "oracle_classical": 0.03232237651875478,
+      "parameter_mae": null
+    },
+    {
+      "generator": "fast HMM",
+      "n": 1800,
+      "wins": 3,
+      "delta": 0.001336880512370256,
+      "range": [
+        -0.0043352392649543825,
+        0.008424588657093723
+      ],
+      "oracle_instrument": 0.03097738547569906,
+      "oracle_classical": 0.026023662183531852,
+      "parameter_mae": null
+    },
+    {
+      "generator": "weak",
+      "n": 300,
+      "wins": 5,
+      "delta": -0.018194444573732885,
+      "range": [
+        -0.1563471327692464,
+        0.023678652232326902
+      ],
+      "oracle_instrument": 0.06530931611049279,
+      "oracle_classical": 0.053689144863146555,
+      "parameter_mae": [
+        0.4632429461548385,
+        0.335122890343679,
+        0.3562366767207534,
+        0.1694141781897817,
+        0.18906232584525529
+      ]
+    },
+    {
+      "generator": "weak",
+      "n": 900,
+      "wins": 3,
+      "delta": 0.002003422467767177,
+      "range": [
+        -0.011083863338034461,
+        0.01591350158381477
+      ],
+      "oracle_instrument": 0.03883497884318343,
+      "oracle_classical": 0.030383641578096064,
+      "parameter_mae": [
+        0.18873360400815936,
+        0.3295281447167494,
+        0.29723310438282674,
+        0.12556000398319478,
+        0.13540232814056746
+      ]
+    },
+    {
+      "generator": "weak",
+      "n": 1800,
+      "wins": 4,
+      "delta": -0.0010770554335502586,
+      "range": [
+        -0.011244089083240372,
+        0.004174188023271297
+      ],
+      "oracle_instrument": 0.025432713301302014,
+      "oracle_classical": 0.02443975857953895,
+      "parameter_mae": [
+        0.29749599988878084,
+        0.2611617627777124,
+        0.3023588269069412,
+        0.0837521313054469,
+        0.11460718714217283
+      ]
+    },
+    {
+      "generator": "moderate",
+      "n": 300,
+      "wins": 4,
+      "delta": 0.0005454093747489369,
+      "range": [
+        -0.05008305209623809,
+        0.05004567819860961
+      ],
+      "oracle_instrument": 0.08257136143956609,
+      "oracle_classical": 0.08590272827893952,
+      "parameter_mae": [
+        0.05606495501262965,
+        0.38068961850440397,
+        0.12447877826375549,
+        0.08764361169268896,
+        0.19408653067322773
+      ]
+    },
+    {
+      "generator": "moderate",
+      "n": 900,
+      "wins": 3,
+      "delta": -2.9414157278723208e-05,
+      "range": [
+        -0.03145354301292036,
+        0.0211675472495495
+      ],
+      "oracle_instrument": 0.03600961872992786,
+      "oracle_classical": 0.04516585152786126,
+      "parameter_mae": [
+        0.030064632599520538,
+        0.20836265705009158,
+        0.1021484810987843,
+        0.07841547088186382,
+        0.08529270055024395
+      ]
+    },
+    {
+      "generator": "moderate",
+      "n": 1800,
+      "wins": 5,
+      "delta": -0.0016485236755971605,
+      "range": [
+        -0.018024491964256373,
+        0.015956543886188612
+      ],
+      "oracle_instrument": 0.027219194992961746,
+      "oracle_classical": 0.04705406742789051,
+      "parameter_mae": [
+        0.017817532647525794,
+        0.1557471142667769,
+        0.12837993512998727,
+        0.04080359154386927,
+        0.08167617647755643
+      ]
+    },
+    {
+      "generator": "strong",
+      "n": 300,
+      "wins": 7,
+      "delta": -0.01803315010220921,
+      "range": [
+        -0.03637766892054506,
+        0.004064628419748417
+      ],
+      "oracle_instrument": 0.04666999696298138,
+      "oracle_classical": 0.06430672384975727,
+      "parameter_mae": [
+        0.03173864076054926,
+        0.14814030409040835,
+        0.08999999999999998,
+        0.045659576800956274,
+        0.09294391946629507
+      ]
+    },
+    {
+      "generator": "strong",
+      "n": 900,
+      "wins": 7,
+      "delta": -0.007223289701879285,
+      "range": [
+        -0.02843129213751794,
+        0.01815862181404504
+      ],
+      "oracle_instrument": 0.027790804447201452,
+      "oracle_classical": 0.0528735872604274,
+      "parameter_mae": [
+        0.01191703259763155,
+        0.1841138249098025,
+        0.08982583438059893,
+        0.028733767229352305,
+        0.07077758322544735
+      ]
+    },
+    {
+      "generator": "strong",
+      "n": 1800,
+      "wins": 6,
+      "delta": -0.006154246825490137,
+      "range": [
+        -0.020105041903757392,
+        0.001739021499284621
+      ],
+      "oracle_instrument": 0.024591774918823993,
+      "oracle_classical": 0.04657615660274009,
+      "parameter_mae": [
+        0.017996549975449236,
+        0.1705115599393005,
+        0.06116105527581757,
+        0.04006428853657071,
+        0.04798929494958949
+      ]
+    },
+    {
+      "generator": "projective",
+      "n": 300,
+      "wins": 5,
+      "delta": -0.01677811445979198,
+      "range": [
+        -0.062369355100332924,
+        0.013453743065986012
+      ],
+      "oracle_instrument": 0.06175267454864151,
+      "oracle_classical": 0.05980215471451032,
+      "parameter_mae": [
+        0.4105000387767096,
+        0.22534138221488062,
+        0.19355299124262138,
+        0.17448490756785623,
+        0.5996912283057796
+      ]
+    },
+    {
+      "generator": "projective",
+      "n": 900,
+      "wins": 5,
+      "delta": -0.001339240080967738,
+      "range": [
+        -0.01633163688571937,
+        0.022552126245157678
+      ],
+      "oracle_instrument": 0.033967454177719195,
+      "oracle_classical": 0.05035424160122121,
+      "parameter_mae": [
+        0.3210882726805458,
+        0.2740707283178101,
+        0.281046908144873,
+        0.0782540618801118,
+        0.5313678924097137
+      ]
+    },
+    {
+      "generator": "projective",
+      "n": 1800,
+      "wins": 8,
+      "delta": -0.003754153595314641,
+      "range": [
+        -0.00699673820509783,
+        -0.00020660375114300855
+      ],
+      "oracle_instrument": 0.025702963971166073,
+      "oracle_classical": 0.03451432386572315,
+      "parameter_mae": [
+        0.2073866147665645,
+        0.46744786936683835,
+        0.2621001292326665,
+        0.05974546186296031,
+        0.47086730519634507
+      ]
+    },
+    {
+      "generator": "alternating",
+      "n": 300,
+      "wins": 7,
+      "delta": -0.012570691560431405,
+      "range": [
+        -0.03881730178074072,
+        0.01862979981622437
+      ],
+      "oracle_instrument": 0.08754655686368482,
+      "oracle_classical": 0.11874969845966742,
+      "parameter_mae": null
+    },
+    {
+      "generator": "alternating",
+      "n": 900,
+      "wins": 6,
+      "delta": -0.010542750894287203,
+      "range": [
+        -0.03761890136758028,
+        0.007879080160655194
+      ],
+      "oracle_instrument": 0.07592045552304406,
+      "oracle_classical": 0.09895006105903018,
+      "parameter_mae": null
+    },
+    {
+      "generator": "alternating",
+      "n": 1800,
+      "wins": 5,
+      "delta": 0.0004841502106586737,
+      "range": [
+        -0.0016619827900306028,
+        0.005886520640729143
+      ],
+      "oracle_instrument": 0.08264824668128758,
+      "oracle_classical": 0.08453059085430609,
+      "parameter_mae": null
+    }
+  ],
+  "changed_winners": 1,
+  "changed_classical": 0,
+  "convergence": {
+    "macos": {
+      "synthetic": {
+        "Instrument": {
+          "attempts": 864,
+          "nonconverged": 2,
+          "fallbacks": 0
+        },
+        "HMM 2": {
+          "attempts": 864,
+          "nonconverged": 578,
+          "fallbacks": 0
+        },
+        "HMM 3": {
+          "attempts": 864,
+          "nonconverged": 859,
+          "fallbacks": 0
+        },
+        "HMM 4": {
+          "attempts": 864,
+          "nonconverged": 864,
+          "fallbacks": 0
+        }
+      },
+      "historical": {
+        "Instrument": {
+          "attempts": 8,
+          "nonconverged": 0,
+          "fallbacks": 0
+        },
+        "HMM 2": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        },
+        "HMM 3": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        },
+        "HMM 4": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        }
+      }
+    },
+    "linux": {
+      "synthetic": {
+        "Instrument": {
+          "attempts": 864,
+          "nonconverged": 1,
+          "fallbacks": 0
+        },
+        "HMM 2": {
+          "attempts": 864,
+          "nonconverged": 578,
+          "fallbacks": 0
+        },
+        "HMM 3": {
+          "attempts": 864,
+          "nonconverged": 859,
+          "fallbacks": 0
+        },
+        "HMM 4": {
+          "attempts": 864,
+          "nonconverged": 864,
+          "fallbacks": 0
+        }
+      },
+      "historical": {
+        "Instrument": {
+          "attempts": 8,
+          "nonconverged": 0,
+          "fallbacks": 0
+        },
+        "HMM 2": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        },
+        "HMM 3": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        },
+        "HMM 4": {
+          "attempts": 8,
+          "nonconverged": 8,
+          "fallbacks": 0
+        }
+      }
+    }
+  },
+  "fresh": {
+    "Treasury10": {
+      "macos": {
+        "comparator": "HMM 3",
+        "delta": -0.00018085765334846247,
+        "interval": {
+          "block": 20,
+          "ordinary": [
+            -0.002653073663258892,
+            0.0023926033032057228
+          ],
+          "adjusted": [
+            -0.003037479073493117,
+            0.0027399361139875417
+          ]
+        }
+      },
+      "linux": {
+        "comparator": "HMM 3",
+        "delta": -0.000183913253287051,
+        "interval": {
+          "block": 20,
+          "ordinary": [
+            -0.0026557917033642377,
+            0.0023929271926356388
+          ],
+          "adjusted": [
+            -0.003030179710261249,
+            0.002736955879167808
+          ]
+        }
+      }
+    },
+    "BTC": {
+      "macos": {
+        "comparator": "Markov 3",
+        "delta": -0.004496819424647671,
+        "interval": {
+          "block": 20,
+          "ordinary": [
+            -0.010268226935633111,
+            0.0013554123356216638
+          ],
+          "adjusted": [
+            -0.011806572935199643,
+            0.0018839404442362187
+          ]
+        }
+      },
+      "linux": {
+        "comparator": "Markov 3",
+        "delta": -0.004496819424647647,
+        "interval": {
+          "block": 20,
+          "ordinary": [
+            -0.010268226935633208,
+            0.001355412335621821
+          ],
+          "adjusted": [
+            -0.011806572935199327,
+            0.0018839404442360234
+          ]
+        }
+      }
+    }
+  }
+}
