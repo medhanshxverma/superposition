@@ -1,0 +1,19 @@
+# Frozen v0.3 evaluation design
+
+All v0.1/v0.2 data, holdouts and optimizer records are development evidence. Freeze this document in Git before downloading the new observations. The new test is a retrospective holdout first used by this project. Source revisions, other researchers' prior knowledge and common macroeconomic exposure limit external validity.
+
+## Historical observations and calendar
+
+Use the US Treasury's published daily 10-year nominal par yield (BC_10YEAR) and Coin Metrics Community BTC daily USD price (PriceUSD, or the documented ReferenceRateUSD if the former is unavailable). Native published dates only, 2019-01-01 through 2025-12-31. A label is zero (up) for a nonnegative change in the published value and one for a decrease. A yield increase is a yield direction, not a bond total return. The first observation supplies context. Use releases stamped through 2022-12-31 for training, 2023–2024 for validation and calendar 2025 for final scoring. For both validation and test require origin and target in that block. No imputation. For BTC require continuous calendar days; for Treasury require at least 230 observations per full year. If rights, availability or completeness fail, record the missing task without replacing it after inspecting scores.
+
+## Model and selection budget
+
+All models predict one sign ahead using only the same preceding sign history. Compare fixed 0.5, Jeffreys-smoothed training frequency, Markov chains of orders 1, 3 and 5 with independent beta pseudo-count per outcome chosen from 0.5, 2 and 8, and binary HMMs with 2, 3 and 4 latent states. For each HMM, uniform fixed initial distribution, four seeded interior starts, Baum–Welch with 0.01 added to transition/emission expected counts, up to 120 iterations, mean objective change below 1e-8. Retain every finite candidate; choose minimum validation log loss, break ties by declared order. Choose the classical comparator across the above models by validation loss only.
+
+Fit the corrected instrument with four v0.2 starts reflected to nonnegative detuning. Bounds for (Ω, Δ, γ, p, η) are [0,1.57], [0,1], [0,1], [0,.999], [.001,.999]. Use L-BFGS-B with supplied differentiated likelihood, at most 150 iterations, ftol 1e-12, gtol 1e-7. Prefer converged finite candidates, otherwise disclose fallback. Initial state I/2. No model changes based on final scores. Retain all probabilities and failures. For each series primary contrast is mean instrument minus validation-selected classical log loss; also report Brier and all comparator scores. Matched moving-block bootstrap of differences: 2,000 draws, seed 30303, blocks 5, 20 (primary), 40, 95% percentile and 97.5% two-comparison Bonferroni sensitivity. Conditional on fitted parameters and approximate stationarity. Never pool the histories. Platform and alternative solver comparisons are reproducibility diagnostics.
+
+## Development diagnostics and synthetic extension
+
+Replay the archived GBP sign fit and the zero-coupling failing prefix. Compare literal fixed vectors, finite differences, independently differentiated scores, legacy traces, tighter budgets, SLSQP and sign-reflected coordinates. Do not use GBP to estimate fresh performance.
+
+Use eight distinct streams for each combination of lengths 300, 900 and 1800 and mechanisms fair IID, an asymmetric Markov chain, persistent and fast binary HMMs, weak, moderate and strong partial instruments, projective instrument, and alternating independent Bernoulli blocks. Allocate stream by (mechanism index, size index, replication index) with NumPy SeedSequence and root 30303. Use chronological 60/20/20 splits, known one-step probability before each draw, same four instrument starts and classical candidates as above. Report oracle errors, held-out losses, start sensitivity and parameter dispersion, respecting observational symmetries. No seed selection. Synthetic results do not authorize general claims of model superiority.
