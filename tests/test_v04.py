@@ -32,7 +32,7 @@ def test_word_marginals_symmetry_and_exact_projective_realization():
     for a, b in zip(levels, levels[1:]):
         np.testing.assert_allclose(a, b.reshape(-1, 2).sum(axis=1), atol=1e-14)
     A = np.array(
-        [[model[1] @ model[0][:, i], model[1] @ model[1][:, i]] for i in [0, 1]]
+        [[model[1] @ model[0][0, :, i], model[1] @ model[0][1, :, i]] for i in [0, 1]]
     )
     maps, mass, _ = hmm_maps(A, np.array([1.0, 0.0]))
     np.testing.assert_allclose(
@@ -54,3 +54,16 @@ def test_exact_impossibility_distinguished_from_rare():
     assert factor(y, [0, 0, 0, 1, eta])[0] == pytest.approx(
         -np.log((1 + eta) / 2) - np.log((1 - eta) / 2)
     )
+
+
+def test_word_projection_gradient():
+    from experiments.word_projection import cross_entropy
+
+    x = encode(*map(np.array, START_VECTORS["hmm"]["4"][0]))
+    target = words(generator("strong"), 6)[-1]
+    _, g = cross_entropy(x, 4, target)
+    fd = [
+        (cross_entropy(x + d, 4, target)[0] - cross_entropy(x - d, 4, target)[0]) / 2e-5
+        for d in np.eye(len(x)) * 1e-5
+    ]
+    np.testing.assert_allclose(g, fd, atol=2e-9)

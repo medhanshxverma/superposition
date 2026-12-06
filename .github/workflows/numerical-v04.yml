@@ -25,6 +25,7 @@ jobs:
           set -o pipefail
           mkdir linux-evidence
           python -m experiments.review_v02 linux-evidence/linux.json
+          python -m experiments.word_projection linux-evidence
           python -m experiments.factor_v04 linux-evidence
           python -m experiments.study_v04 linux-evidence
           python -m pytest -q | tee linux-evidence/pytest.txt
