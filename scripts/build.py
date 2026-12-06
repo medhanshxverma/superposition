@@ -42,3 +42,7 @@ shutil.copytree("evidence/v03", out / "data/v03", dirs_exist_ok=True)
 shutil.copytree("datasets/v03", out / "data/v03/sources", dirs_exist_ok=True)
 shutil.copy("PROTOCOL-V03.md", out / "data/v03/protocol.md")
 shutil.copy("paper/v0.2.0.pdf", out / "working-paper-v0.2.0.pdf")
+
+shutil.copytree("evidence/v04", out / "data/v04", dirs_exist_ok=True)
+shutil.copy("PROTOCOL-V04.md", out / "data/v04/protocol.md")
+shutil.copy("paper/v0.3.0.pdf", out / "working-paper-v0.3.0.pdf")

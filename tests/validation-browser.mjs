@@ -111,6 +111,21 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         ),
         false,
       );
+      await go("optimizer?view=budget","Computational budget and convergence");
+      await page.locator("#control-axis").selectOption("Seconds");
+      await page.locator("#control-states").selectOption("0");
+      await page.locator("#control-budget").selectOption("ms10");
+      assert.match(await page.locator("#display").innerText(), /L-BFGS-B/);
+      await go("optimizer?view=words","Predictive equivalence across observable words");
+      await page.locator("#control-word").selectOption("1011");
+      const projection=JSON.parse(await readFile("evidence/v04/macos/projection.json"));
+      assert.ok((await page.locator("#display").innerText()).includes(projection.strong.Oracle.depth4[11].toFixed(7)));
+      await go("engine?view=factor","Numerical stability by representation");
+      await page.locator("#control-scenario").selectOption("impossible after reset");
+      assert.match(await page.locator("#display").innerText(),/Infinity/);
+      await go("forecast?view=eth","Frozen ETH evaluation");
+      assert.match(await page.locator("#display").innerText(),/180 common targets/);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
       assert.deepEqual(errors, []);
       results.push({
         name,
@@ -124,6 +139,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
           "uncertainty",
           "optimizer",
           "engine",
+          "v0.4 budget, word, factor and historical views",
         ],
         errors,
       });

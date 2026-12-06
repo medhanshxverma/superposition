@@ -1,3 +1,4 @@
+import { navigation, budgetView, wordView, factorView, ethView } from "./equivalence.mjs";
 import {
   pathsView,
   diagnosticView,
@@ -224,6 +225,7 @@ function mount(id, defs, render) {
   function draw() {
     latest = render(values);
     display.innerHTML = latest;
+    if (["optimizer","engine","forecast"].includes(id) && !["budget","words","factor","eth"].includes(params.get("view"))) display.insertAdjacentHTML("beforeend", navigation);
     if (values.distance) {
       const horizons = values.series === "US-equity" ? [1, 2, 5] : [1, 5, 20];
       const unit = values.series === "US-equity" ? "year" : "fixing";
@@ -252,7 +254,8 @@ function mount(id, defs, render) {
       ].includes(id)
     ) {
       const link = document.createElement("a");
-      const params = new URLSearchParams(values);
+      const params = new URLSearchParams(location.hash.split("?")[1]);
+      for (const [key,value] of Object.entries(values)) params.set(key,value);
       if (values.dataset) params.set("edition", "archive");
       if (values.grid !== undefined) params.set("view", "profile");
       link.href = "#" + id + "?" + params;
@@ -283,6 +286,7 @@ function mount(id, defs, render) {
           title: $("labtitle").textContent,
           summary: display.innerText.slice(0, 5000),
           dataset:
+            (params.get("view") === "eth" ? "ETH" : values.generator || values.scenario) ||
             values.asset ||
             (values.grid !== undefined || values.method
               ? "GBP development sample"
@@ -305,7 +309,7 @@ function mount(id, defs, render) {
             id +
             "?" +
             new URLSearchParams({ ...Object.fromEntries(params), ...values }),
-          version: "0.3.0",
+          version: "0.4.0",
           figure: display.querySelector("svg")?.outerHTML || null,
         });
         localStorage.setItem(savedKey, JSON.stringify(list.slice(-40)));
@@ -1138,6 +1142,23 @@ async function research(id, current) {
 export async function openLab(id, current) {
   cleanup();
   cleanup = () => {};
+  const view = new URLSearchParams(location.hash.split("?")[1]).get("view");
+  const files = {budget:"development",words:"projection",factor:"factor",eth:"ETH"};
+  if ((id==="optimizer" && ["budget","words"].includes(view)) ||
+      (id==="engine" && view==="factor") || (id==="forecast" && view==="eth")) {
+    const report=await data("data/v04/macos/"+files[view]+".json");
+    if (!current()) return;
+    if (view==="budget") return mount(id,[
+      options("asset","Development series",Object.keys(report)),
+      options("states","Hidden states (0 = instrument)",["4","3","2","0"]),
+      options("initial","Initialization",["1","2"]),
+      options("axis","Horizontal axis",["Passes","Seconds"]),
+      options("budget","Resource checkpoint",["p64","p256","p1024","ms10","ms100"])],v=>budgetView(report,v));
+    if (view==="words") return mount(id,[options("generator","Generating law",["strong","weak","persistent","fair"]),
+      options("word","Four-symbol word",Array.from({length:16},(_,i)=>i.toString(2).padStart(4,"0")))],v=>wordView(report,v));
+    if (view==="factor") return mount(id,[options("scenario","Stress history",Object.keys(report.cases))],v=>factorView(report,v));
+    return mount(id,[],()=>ethView(report));
+  }
   if (
     ["forecast", "uncertainty", "regime", "timeline", "time", "three"].includes(
       id,

@@ -2,7 +2,7 @@ name: Cross-browser research instruments
 on:
   workflow_dispatch:
   push:
-    branches: [research/v0.2, research/v0.3, main]
+    branches: [research/v0.2, research/v0.3, research/v0.4, main]
     paths: ['web/**','tests/validation-browser.mjs','.github/workflows/review-browsers.yml','scripts/build.py']
 permissions:
   contents: read
