@@ -1,0 +1,11 @@
+{
+  "source": {
+    "url": "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=eth&metrics=PriceUSD&start_time=2018-01-01&end_time=2026-06-30&frequency=1d&page_size=10000",
+    "sha256": "14a5ddd2ef389f66d08e2b0c8ccd15686cf0062776173a64fdf9078811b4f98d"
+  },
+  "rows": 3103,
+  "sha256": "5756e90d4cbd549e43f0938c7dcd05fd377f65b1d9ef58f1405bd582185161f1",
+  "credit": "Coin Metrics Community Data",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "change": "Selected UTC date and PriceUSD for frozen research period"
+}
