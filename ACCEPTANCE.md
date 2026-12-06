@@ -1,3 +1,18 @@
+# Acceptance matrix • Superposition v0.4
+
+| Check | Recorded result |
+| --- | --- |
+| Historical design and rights | Protocol e4547e2 preceded acquisition. Source response and 3,103 daily ETH observations are archived with attribution and checksums. Official C Fund access returned 403. |
+| Optimization | EM, safeguarded SQUAREM and bounded gradient likelihood share two literal starts and a pass-count cap per start. Two elapsed-time checkpoints, gradients, expected occupancy and label reversal are retained. Four-state ordinary EM used the entire larger budget on both development sequences and starts. |
+| Numerical positivity | Seven histories, 8,192-step coherent case, exact impossibility and finite rare event. The QR factor and direct populations reproduce 284.7109966913. Dense reference cannot normalize a zero-weight outcome. |
+| Observable laws | Exact six-symbol population targets, disjoint longer word lengths, a conditional-history diagnostic, singular values, exact projective and symmetry tests. Finite-horizon errors are conditional on the realized fits. |
+| Controlled recovery | 32 new streams with known oracles, chronological holdouts, actual stop reasons, sample-size and start sensitivity. |
+| Historical result | 180 matched targets. Coin baseline best. HMM 2 selected by validation. Adjusted block-20 interval includes zero. |
+| Platform and browser checks | 62 tests passed on each platform. macOS reported 23 warnings in older tests. Linux reran all v0.4 experiments and QuTiP/Qiskit checks. Chromium, Firefox and WebKit exercised the new controls at 390 and 1280 px. |
+| Review package | Revised paper, two-page mentor brief, replication guide, source, dated historical derivative and per-fit evidence. Historical tagged releases and manuscripts retained. |
+
+[Evidence and execution records](evidence/v04/README.md) · [Independent replication guide](docs/REPLICATION-V04.md).
+
 # Acceptance matrix • Superposition v0.3
 
 | Check | Observed result and limit |

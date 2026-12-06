@@ -1,0 +1,7 @@
+# v0.4 source provenance and permission
+
+Coin Metrics Community supplied the ETH PriceUSD daily observation, used here for noncommercial research. Its Community data archive publishes the data under CC BY-NC 4.0. The raw API response and the derived CSV retain this license. Attribution is to Coin Metrics. Changes consist of selecting the date and PriceUSD fields and generating chronological sign labels for research. No endorsement is implied. [Community archive terms](https://github.com/coinmetrics/data/blob/master/README.md) · [License](https://creativecommons.org/licenses/by-nc/4.0/).
+
+The protocol was committed and pushed as e4547e2 before collection. The static coinmetrics/data archive at f1a36afb ended on May 24 and did not cover the prescribed test. The same provider and field through its Community API covered the full window. manifest.json records the request and both hashes. community-response.json preserves the vintage. The CSV covers 2018-01-01 through 2026-06-30 inclusive. Validation and scoring omit the first sign in each evaluation block so their origin signs are also in that block.
+
+The official TSP share-price history page and fund-price-history.csv both returned HTTP 403 on December 5, 2026. Neither access nor reuse permission for a complete official C Fund extract was established. That slot is missing. The ETH retrospective evaluation is a new asset, date window and target series. It shares market exposures with previously studied assets. [TSP share-price history](https://www.tsp.gov/share-price-history/).

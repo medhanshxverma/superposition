@@ -1,3 +1,7 @@
+## v0.4.0 • model equivalence and fair optimization
+
+Added EM acceleration, gradient HMM fits, matched pass/time checkpoints, Kraus QR reference, exact word-law comparisons, 32 new recovery streams, the frozen ETH test and mentor review package. The former current paper is archived as paper/v0.3.0.pdf. [Evidence](evidence/v04/README.md).
+
 Initial recovery and prospective evaluation protocol.
 
 ## v0.3.0 • numerical reproducibility

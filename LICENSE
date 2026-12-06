@@ -6,3 +6,5 @@ transformation terms for its fixing series. See datasets/v02/README.md for
 authors, transformations, sources and the applicable reuse conditions.
 
 For v0.3, the Coin Metrics BTC extract and its derived historical bundle retain CC BY-NC 4.0 as described in datasets/v03/README.md.
+
+The v0.4 ETH source, derivative and historical bundle retain Coin Metrics Community CC BY-NC 4.0 terms. See datasets/v04/README.md.

@@ -6,9 +6,15 @@ From 5,340 saved SPY transitions, two observable quantities determine the fitted
 
 [Interactive laboratory](https://medhanshxverma.github.io/superposition/) · [Working paper PDF](paper/main.pdf) · [Source ledger](archive/ledger.json) · [Protocol](RESEARCH_PROTOCOL.md) · [Acceptance matrix](ACCEPTANCE.md)
 
+## v0.4 model equivalence and fair optimization
+
+A QR factor filter recovers the finite likelihood and preserves an exactly impossible outcome. Direct-gradient HMM fits reached stationarity more readily than ordinary EM on the development histories. On the strong instrument, fitted two-, three- and four-state HMMs had eight-symbol total variation errors of 0.2953, 0.1198 and 0.0362. The 50% baseline beat every fitted model on 180 fresh ETH directions. The adjusted instrument–HMM interval crossed zero.
+
+[27-page paper](paper/main.pdf) · [Two-page mentor brief](paper/mentor-v04.pdf) · [Replication guide](docs/REPLICATION-V04.md) · [Evidence index](evidence/v04/README.md) · [Frozen design](PROTOCOL-V04.md)
+
 ## v0.3 numerical reproducibility
 
-The 21-page working paper tracks a feasible history from the first rounded nonphysical state to the negative weight at observation 193. Direct population coordinates recover NLL 284.7109966913. The project reproduces the archived GBP optimization paths, compares gradient and finite-difference methods, and retains the effects of platform, parameterization and budget. Two new 2025 holdouts give adjusted intervals spanning zero. [Working paper](paper/main.pdf) · [Mentor brief](docs/MENTOR-REVIEW-V03.md) · [Frozen design and dates](PROTOCOL-V03.md) · [Reproduce v0.3](evidence/v03/README.md) · [v0.2 paper](paper/v0.2.0.pdf) · [v0.1 paper](paper/v0.1.0.pdf).
+The 21-page working paper tracks a feasible history from the first rounded nonphysical state to the negative weight at observation 193. Direct population coordinates recover NLL 284.7109966913. The project reproduces the archived GBP optimization paths, compares gradient and finite-difference methods, and retains the effects of platform, parameterization and budget. Two new 2025 holdouts give adjusted intervals spanning zero. [v0.3 working paper](paper/v0.3.0.pdf) · [Mentor brief](docs/MENTOR-REVIEW-V03.md) · [Frozen design and dates](PROTOCOL-V03.md) · [Reproduce v0.3](evidence/v03/README.md) · [v0.2 paper](paper/v0.2.0.pdf) · [v0.1 paper](paper/v0.1.0.pdf).
 
 ## v0.2 scientific validation
 

@@ -1,5 +1,15 @@
 # Rebuilding the research independently
 
+## Rebuild the v0.4 arguments
+
+1. Write out the six-symbol word matrix indexed by three-symbol prefixes and suffixes. Factor it through the internal predictive state. Explain why an upper bound on rank is insufficient to construct a nonnegative HMM.
+2. Derive the zero-weight branch rule for a block of Kraus-updated factors. Use the rare and impossible reset cases to distinguish a tiny positive mass from a mathematically zero event.
+3. Select BTC, four states and the second initialization in the budget comparison. Relate the minimum transition and emission probabilities to expected transition counts. Compare validation after 64 passes with validation after the final accepted step.
+4. Take the first ETH prediction row. Compute both proper scores and repeat for all 180 observations. Explain why block 20 yields different sign conclusions at 95% and 97.5%.
+5. Compare the short and long weak-generator fits. Use the variation in measurement strength and the variation in oracle MAE to distinguish parameter recovery from predictive recovery.
+
+[Replication guide](docs/REPLICATION-V04.md) · [Mentor brief](paper/mentor-v04.pdf).
+
 ## Developer study guide for v0.3
 
 1. Replay the failing 240-symbol word with legacy_instrument and sequential_nll. Explain why the coordinate z may exceed one even while every outcome has positive theoretical probability. Compare observations 43 and 193 in the Numerical Engine Room.

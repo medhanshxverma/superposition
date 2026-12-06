@@ -11,3 +11,5 @@ Use this wording only if it reflects your personal role. The 108 synthetic confi
 - Directed an AI-assisted reproducible comparison of quantum-inspired filtering and classical baselines, documenting an inconclusive historical forecasting result and independent numerical checks in QuTiP and Qiskit.
 
 Select only wording that matches your own contribution and that you can explain independently. No résumé file was edited.
+
+For a methods-focused discussion: “Developed the original TJ Quantum Lab two-state market-direction project and extended it through an AI-assisted audit comparing matched-budget HMM optimization, square-root filtering and observable word probabilities.” The 180-target ETH result and the unavailable daily-equity evaluation are useful limits to state in an interview.

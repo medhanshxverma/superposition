@@ -25,3 +25,5 @@ git clone https://github.com/medhanshxverma/orderflow.git ../orderflow-research
 git -C ../orderflow-research checkout 073ac22f38819fa205a4d81418ac2931dc9bb865
 python scripts/orderflow.py ../orderflow-research
 ~~~
+
+The v0.4 data directory contains the Coin Metrics Community response and its 3,103-row ETH extract. The C Fund retrieval failed. [Rights and origins](datasets/v04/README.md) · [SHA-256 values](datasets/v04/manifest.json).

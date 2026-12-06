@@ -54,7 +54,31 @@ def main():
                     )
     shutil.copyfile("paper/main.pdf", paper)
     assets = [source, site, paper]
-    if (Path("evidence/v03") / "summary.json").exists():
+    if version == "v0.4.0":
+        evidence = out / f"superposition-{version}-evidence.zip"
+        subprocess.run(
+            [
+                "git",
+                "archive",
+                "--format=zip",
+                "-o",
+                str(evidence),
+                sha,
+                "evidence/v04",
+                "datasets/v04",
+                "experiments/initializations_v03.json",
+                "PROTOCOL-V04.md",
+                "ACCEPTANCE.md",
+                "docs/REPLICATION-V04.md",
+            ],
+            check=True,
+        )
+        brief = out / f"superposition-{version}-mentor-brief.pdf"
+        guide = out / f"superposition-{version}-replication-guide.md"
+        shutil.copyfile("paper/mentor-v04.pdf", brief)
+        shutil.copyfile("docs/REPLICATION-V04.md", guide)
+        assets.extend([evidence, brief, guide])
+    elif (Path("evidence/v03") / "summary.json").exists():
         evidence = out / f"superposition-{version}-evidence.zip"
         subprocess.run(
             [

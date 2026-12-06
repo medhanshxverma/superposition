@@ -1,13 +1,10 @@
 """Rebuild the frozen noncommercial ETH derivative from the archived community API response."""
 
-import csv
 import hashlib
-import io
 import json
 from datetime import date, timedelta
 from pathlib import Path
 import sys
-from scripts.acquire_v03 import fetch
 
 URL = "https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=eth&metrics=PriceUSD&start_time=2018-01-01&end_time=2026-06-30&frequency=1d&page_size=10000"
 

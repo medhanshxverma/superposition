@@ -5,13 +5,13 @@
 \definecolor{plum}{HTML}{553771}
 \hypersetup{colorlinks=true,allcolors=plum,pdftitle={Beyond the Transition Matrix}}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
-\title{\small\textsc{Superposition \quad / \quad Independent working paper v0.3}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
+\title{\small\textsc{Superposition \quad / \quad Independent working paper v0.4}\\[1.2em]\Huge Beyond the Transition Matrix\\[.3em]\Large Identifiability and Predictive Evaluation of Quantum-Inspired Financial Regime Models}
 \author{Medhansh Verma\\\small Original TJ Quantum Lab project and research direction\\\small Subsequent mathematical audit, implementation and extensions were AI-assisted}
 \date{December 5, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-One-step SPY direction counts from the original TJ Quantum Lab project admit an exact fit by channels with incompatible unmeasured two-step populations. Projective readout after every step recovers the observed classical chain. The subsequent numerical audit explains why an earlier sequential implementation assigned infinite loss to a feasible binary history. Rounding of a nearly pure state produced a negative implicit population that later observations amplified. Carrying both populations directly recovers a training negative log likelihood of 284.710997 and agrees with independent density propagation. We differentiate the normalized likelihood, replay the published GBP optimizer discrepancy on macOS and Linux, and compare fits against two-, three- and four-state hidden Markov models and smoothed higher-order chains. A frozen 2025 holdout has 248 US Treasury yield-direction targets and 364 bitcoin price-direction targets. On both series the adjusted interval for the primary loss difference includes zero. The evidence supports a numerical correction and places limits on the financial interpretation of fitted parameters.
+One-step SPY direction counts from the original TJ Quantum Lab project admit an exact fit by channels with incompatible unmeasured two-step populations. Projective readout after every step recovers the observed classical chain. The subsequent numerical audit explains why an earlier sequential implementation assigned infinite loss to a feasible binary history. Rounding of a nearly pure state produced a negative implicit population that later observations amplified. Carrying both populations directly recovers a training negative log likelihood of 284.710997 and agrees with independent density propagation. We differentiate the normalized likelihood, replay the published GBP optimizer discrepancy on macOS and Linux, and compare fits against two-, three- and four-state hidden Markov models and smoothed higher-order chains. A frozen 2025 holdout has 248 US Treasury yield-direction targets and 364 bitcoin price-direction targets. On both series the adjusted interval for the primary loss difference includes zero. A square-root filter independently recovers the corrected likelihood. Matching work budgets exposes slow EM convergence, and fitting complete word laws separates finite-horizon approximation from latent parameter recovery. On 180 new ETH directions the fair coin beats every fitted model. The adjusted instrument versus selected-classical interval spans zero.
 \end{abstract}
 
 \section{Motivation and recovered evidence}
@@ -123,12 +123,15 @@ In OrderFlow, the synthetic news event occurred at simulator time 432 ms. Before
 \input{validation-v02}
 
 \input{validation-v03}
+\input{validation-v04}
 
 \clearpage
 \section{Limitations and conclusion}
 The original one-step matrix supports two identifiable combinations in the interior. Every member of an entire Hamiltonian and dephasing family can realize the same observed chain. Dephasing becomes observable only through a protocol in which transverse information can affect later outcomes. The Split Experiment provides a constructive witness. It does not ascribe physical coherence, energy levels or quantum computational advantage to markets.
 
-Historical evidence covers the archived currency and annual-equity studies plus the first evaluation of the 2025 Treasury and BTC directions. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The four-state classical comparison has 16 nominal free parameters, while the constrained instrument has five. Their boundaries, symmetries and effective flexibility differ. Four starts in the extension still cannot certify a global likelihood optimum. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
+Historical evidence covers the archived currency and annual-equity studies plus the frozen 2025 Treasury and BTC directions and the 2026 ETH directions. The third-party equity history is retrospective, and only 29 annual one-step outcomes enter its final test. The original SPY data vintage is missing, the direction labels can be noisy, and revisions or a different choice of period can matter. The four-state classical comparison has 16 nominal free parameters, while the constrained instrument has five. Their boundaries, symmetries and effective flexibility differ. The four starts in v0.3 and two starts per optimization method in v0.4 explore only part of each objective surface. The early and late sample measures may differ under nonstationarity. There is no independent replication of the forecasting comparison by an outside investigator. Cross-library verification addresses numerical conventions rather than statistical validity.
+
+On the new ETH window even the validation-selected HMM scored worse than the fair coin. The complete-word experiments distinguish weak and strong observation mechanisms over short horizons, with substantial variation in classical approximation error. Finite laws and finite optimizer budgets leave the general realization problem open.
 
 The strongest result is an exact statement about what the observed counts can identify. The forecast study shows how to ask the separate empirical question with sequential likelihood, comparable classical models, chronological boundaries and model-consistent marginalization. Its results do not establish an advantage on financial observations.
 
@@ -159,6 +162,15 @@ python -m pytest -q
 \end{verbatim}
 The old GBP fit remains reproducible through the named legacy implementation. The initial Linux run that regenerated starts at native precision is retained as a sensitivity check. The statistical tables use the common serialized starts for both platforms. The mentor review brief accompanies the source release.
 
+\subsection*{Reproducing the model-equivalence study}
+The ETH source response, derived series and hashes are in \texttt{datasets/v04}. Execute the commands below on the pinned environment. The separate \texttt{docs/REPLICATION-V04.md} guide gives acceptance values and a forecast-by-forecast check.
+\begin{verbatim}
+mkdir -p replication/v04
+python -m experiments.factor_v04 replication/v04
+python -m experiments.study_v04 replication/v04
+python -m experiments.word_projection replication/v04
+python -m scripts.report_v04
+\end{verbatim}
 \subsection*{Questions for mentor review}
 Would evaluation on a separately licensed point-in-time equity panel change the external validity of the annual comparison? Which preparations and measurements would distinguish the remaining partial-instrument equivalences? Could profile likelihood or a more robust optimizer reduce platform sensitivity without adapting a model to this holdout? A future protocol can address each question on fresh outcomes.
 

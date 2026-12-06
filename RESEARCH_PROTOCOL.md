@@ -1,5 +1,7 @@
 # Research protocols
 
+The [v0.4 frozen design](PROTOCOL-V04.md) defines the new historical and synthetic evaluation. Exact-law population fits and the longer development optimizer runs are separate methodological diagnostics.
+
 The v0.3 plan was committed before acquiring Treasury and BTC observations. Training and validation determine selections. Earlier holdouts are development evidence. The common-start clarification serializes values produced by the specified initialization method, after a platform comparison found last-place differences in native RNG transformations. The additional 600/2,400-iteration classical check uses only training and validation. [Frozen protocol](PROTOCOL-V03.md) · [Numerical and statistical evidence](evidence/v03/README.md).
 
 The historical and synthetic v0.2 design was frozen in commit e10db84 before downloading the new series and examining final scores. The versioned document gives the dates, endpoints, starts, seeds, block lengths and adjustment family. The JST source column is named eq_tr in the file. The manuscript reports that naming correction and separates the later platform diagnostics from the primary comparisons. [Read the frozen v0.2 design](PROTOCOL-V02.md).

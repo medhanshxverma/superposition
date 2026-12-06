@@ -1,5 +1,9 @@
 # Evidence ledger
 
+## v0.4 model-equivalence study
+
+The two platforms agree on the selected historical comparator and primary contrast to 2.3e-8 nats per sign. A synthetic four-state fit differed by 0.01985. Both platforms retain all optimizer outcomes, QR stress tests, word-law fits and 180 paired historical rows. [Evidence index](evidence/v04/README.md) · [Comparison](evidence/v04/comparison.json).
+
 ## v0.3 numerical release
 
 The two-platform evidence includes accepted optimizer iterates, fixed-input and high-precision checks, 216 independently seeded cases and a fresh historical holdout. [Evidence index](evidence/v03/README.md) · [Paired summary](evidence/v03/summary.json).

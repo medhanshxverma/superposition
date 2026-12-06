@@ -1,5 +1,9 @@
 # Release status
 
+## v0.4
+
+The square-root filter and fair-budget diagnostics are verified on macOS and Linux. The fresh ETH study favors the coin by observed loss. General positive realization, calibrated intervals on equivalent model parameters and independent daily-equity testing remain open. [Review package](docs/REPLICATION-V04.md).
+
 ## v0.3
 
 The boundary defect has a regression fixture and a corrected density-coordinate implementation. Both 2025 adjusted primary intervals span zero. High-state-count EM fits often reach their iteration cap. [Acceptance matrix](ACCEPTANCE.md) · [Review brief](docs/MENTOR-REVIEW-V03.md).

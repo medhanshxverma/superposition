@@ -1,5 +1,11 @@
 # Technical interview guide
 
+## v0.4 mentor questions
+
+- Why did four-state EM stop? Demonstrate a cap hit and compare its gradient, occupancy and validation with the direct optimizer on the same start.
+- How can an exact-law HMM fit and a sampled-sequence fit answer different questions? Use the strong-generator eight-symbol probabilities and the finite-sample oracle MAE.
+- What did the fresh financial test show? Compute the 50% score, the selected HMM loss and the sign of the paired instrument difference from the ETH file.
+
 ## Questions from the v0.2 evaluation
 
 | Question | Evidence to demonstrate |

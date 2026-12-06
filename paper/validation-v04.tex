@@ -1,0 +1,101 @@
+\clearpage
+\section{Training budgets and the stalled HMM fits}
+The capped fits in the preceding study leave two explanations open. Baum--Welch may move slowly along weakly constrained directions, or different initializations may lead to different local optima. We returned to the BTC and Treasury training and validation blocks, excluding the 2025 test. We used the same two literal starts per family on each platform. All three HMM methods optimize the same smoothed likelihood with uniform initial hidden mass. The pseudocount is 0.01 per transition and per emission category. If $T_{ij}$ and $E_{ib}$ denote expected counts including the pseudocount, the gradient of total negative penalized log likelihood in reference-softmax coordinates is
+\[
+ \partial_{z_{ij}} L = T_{i+}A_{ij}-T_{ij},\qquad
+ \partial_{u_i} L= E_{i+} e_i-E_{i0}.
+\]
+The last transition logit is fixed at zero, and $e_i$ is the probability of symbol zero. Dividing by sequence length makes the recorded score a gradient of the mean objective. State permutations leave the observable law invariant when initial mass is uniform. We reversed the state order of every recorded HMM and compared all training and validation forecasts.
+
+Ordinary EM replaces each row by its normalized expected counts. For the accelerated method we take two EM steps in logit space. Writing $r=x_1-x$ and $v=x_2-2x_1+x$, the extrapolate is $x+2ar+a^2v$ with $a$ bounded between 1 and 64. We accept an interior extrapolate only when the objective is at least as good as at $x_2$. Rejected evaluations count against the budget. This is a safeguarded implementation of the acceleration principle studied by Varadhan and Roland \cite{squarem}. The third method supplies the analytic score to L-BFGS-B. A small projected score establishes a local first-order condition. Relative loss change and the budget limit are recorded separately.
+
+Each training likelihood and reverse pass costs two sequence traversals. We recorded accepted training objectives against actual passes and elapsed seconds after warming the compiled kernels. Time includes optimizer overhead and excludes validation scoring. The development cap was 4,096 passes per start. The earlier EM run used a mean-objective-change threshold of $10^{-8}$. The new study checks a $10^{-7}$ score tolerance or $10^{-13}$ mean objective change. The archived v0.3 cap frequencies and these stricter replay frequencies therefore measure different stopping rules. The table summarizes four fits in each row (two series and two starts), using the macOS evidence. The corresponding Linux runs are archived in full.
+\begin{center}\begin{tabular}{llrrr}\toprule
+States & Method & Exhausted cap & Median evaluations & Median ms\\\midrule
+2 & EM / accelerated / direct & $4/1/0$ & $2048/838/41$ & $114/47/3$\\
+3 & EM / accelerated / direct & $3/1/0$ & $2048/775/140$ & $121/40/10$\\
+4 & EM / accelerated / direct & $4/1/0$ & $2048/1022.5/548$ & $132/59/41$\\
+\bottomrule\end{tabular}\end{center}
+For BTC, four-state direct fitting from the first start gave an expected occupancy of 0.023 for its least-used state. Two emission probabilities were 0.9960 and 0.9919. Ordinary EM from the second start had a transition probability of 0.00038. Such states contribute few informative transitions or have similar emissions. Near-stationary objectives then permit appreciable changes in the fitted coordinates. Acceleration and direct gradients generally reduced the work required for stationarity. Multiple stationary fits survived. For example, the two accelerated Treasury four-state fits ended at mean objectives 0.685017 and 0.683504, with validation losses 0.695620 and 0.701194. Better optimization of the training score can worsen validation.
+
+\subsection{Comparing two starts under common work and time limits}
+For a like-for-like comparison we restrict every family to direct L-BFGS-B and its same two starts. At each checkpoint we take the last accepted iterate under the cap per start and choose between starts by validation loss. A terminated fit carries forward. These are development measurements on BTC, with two opportunities for selection per cell.
+\begin{center}\begin{tabular}{lrrrrr}\toprule
+Family & 64 passes & 256 passes & 1,024 passes & 10 ms & 100 ms\\\midrule
+HMM 2 & .690550 & .690554 & .690554 & .690554 & .690554\\
+HMM 3 & .690603 & .692022 & .692022 & .692022 & .692022\\
+HMM 4 & .690622 & .690850 & .692047 & .690756 & .692060\\
+Instrument & .691745 & .691745 & .691745 & .691745 & .691745\\\bottomrule
+\end{tabular}\end{center}
+Equal pass counts still permit different arithmetic per sign. Time caps depend on the machine, load and implementation. The primary historical study allows three HMM optimizers at each size and one instrument optimizer. It therefore compares validation-selected model searches with unequal total family work. Both the matched two-start comparison above and the full accounting are needed to interpret the result.
+
+\section{Positivity via Kraus factors}
+Let $\rho=FF^\dagger$. For observation $j$, form the horizontal block matrix
+\[
+ B_j=[M_jK_aD_bUF]_{a,b},\qquad
+  q_j=\|B_j\|_F^2 .
+\]
+Here $D_b$ and $K_a$ are the dephasing and damping Kraus operators. Multiplication gives $B_jB_j^\dagger$ equal to the unnormalized post-measurement state. For a nonzero block, divide by its largest entry magnitude $s$ before computing its norm. With $(B_j/s)^\dagger=QR$ in thin QR, the next factor is $F'=R^\dagger/\|B_j/s\|_F$. Its product with its adjoint is positive semidefinite in exact arithmetic and has unit trace. Log weight is $2(\log s+\log\|B_j/s\|_F)$. An exactly zero block terminates the word with infinite negative log likelihood. No artificial lower bound enters the likelihood. Underflow before rescaling, rounding in channel construction and the conditioning of eigensolvers still limit a floating-point implementation.
+
+On the archived 240-symbol failure the QR, independent dense and direct-population filters all returned 284.7109966913. At full reset and projective measurement the down event has zero mass. The QR and population recursions returned infinite loss; the older dense diagnostic could not normalize the resulting state. At measurement strength one representable step below one the three-symbol rare-event history instead had finite loss 37.4299477502.
+
+\begin{center}\begin{tabular}{lrrr}\toprule
+History & Symbols & Max. $|p_{\mathrm{QR}}-p_{\mathrm{pop}}|$ & QR / population ms\\\midrule
+Weak coherent & 8192 & $6.11\,10^{-16}$ & $128.2/1.14$\\
+Near pure & 1502 & $1.12\,10^{-16}$ & $23.2/0.22$\\
+Strong coherent & 2048 & $6.67\,10^{-16}$ & $35.0/0.32$\\
+Full dephasing & 2048 & $5.56\,10^{-16}$ & $37.5/0.32$\\\bottomrule
+\end{tabular}\end{center}
+The QR path includes per-step density reconstruction and an eigenvalue diagnostic. On the strong coherent path the smallest reported eigenvalues were $-1.33\,10^{-23}$ for the reconstructed factor and $-5.55\,10^{-17}$ for the population state. On a separate interior 127-symbol sequence, centered differences of the factor log likelihood at steps $10^{-4},10^{-5},10^{-6}$ gave maximum absolute gradient errors per sign of $2.50\times10^{-8}$, $2.48\times10^{-10}$ and $2.90\times10^{-10}$ against the analytic population gradient. This tests the derivative of the likelihood. QR gauge choices can be nonsmooth at a rank change. The production fits continue to use the faster population representation.
+
+\section{Which observations distinguish the models?}
+For a word $w=b_1\cdots b_d$, the observable is $p(w)=m^\top T_{b_d}\cdots T_{b_1}s$. Both an HMM and the instrument admit this expression. Its linear dimension is bounded by the number of hidden states for a classical model and four real Hermitian coordinates for a qubit. The nonnegative and positive-semidefinite realization constraints differ. Jaeger's observable operator models describe stochastic processes through linear operators \cite{jaeger}. Predictive-state representations organize state around probabilities of observable tests \cite{psr,thon}. Completely positive realizations and their learning have an established literature \cite{monras,srinivasan}. The computations here concern the specific constrained channel, preparations and observation scheme.
+
+The finite matrix $H_{uv}=p(uv)$ for three-symbol prefixes and suffixes factors through the internal linear state. A $K$-state HMM has rank at most $K$. In the strong instrument the first four computed singular values of this \emph{exact-law} block were 0.13531, 0.03844, 0.03735 and 0.0010724. For weak measurement the fourth fell to 0.0000511. The distance to a rank-$K$ matrix in Frobenius norm is bounded below by its discarded singular-value norm. Half that quantity also lower-bounds total variation on six-symbol words, since the entrywise one-norm dominates the Frobenius norm. The measured singular values give numerical witnesses. A certified bound with directed rounding and a complete classification of positive realizations remain open.
+
+We made a separate exploratory population experiment. For each known generator, two deterministic starts per HMM size minimized cross-entropy against all 64 six-symbol word probabilities. The computation differentiates the entire prefix tree. Up to 1,000 function evaluations or iterations were requested per start; the raw solver termination and actual evaluation counts are retained. Select by the six-symbol training objective and evaluate the implied eight-symbol distribution. The table gives total variation at eight symbols on macOS. These are distances attained by concrete fits under the fixed uniform initialization. They give upper bounds on best achievable approximation error.
+\begin{center}\begin{tabular}{lrrr}\toprule
+Generator & Two states & Three states & Four states\\\midrule
+Fair coin & $1.72\,10^{-11}$ & $1.52\,10^{-9}$ & $1.38\,10^{-9}$\\
+Weak partial & .01093 & .00620 & .00443\\
+Strong partial & .29526 & .11981 & .03617\\
+Persistent binary HMM & $1.21\,10^{-8}$ & .04008 & $4.74\,10^{-8}$\\\bottomrule
+\end{tabular}\end{center}
+The three-state poor fit to the classical control illustrates the effect of parameterization, starts and fixed initial masses. The uniform preparation means that duplicating a state can change initial mixture weights. At $\eta=0$ every word has probability $2^{-d}$, exactly realized by identical fair emissions. At $\eta=1$ each measurement prepares a basis state, so a two-state observed Markov chain reproduces all words when initialized at the first-symbol law. Permuting HMM labels preserves all word probabilities. For diagonal preparation and real diagonal readout, conjugation by $Z$ flips $\Omega$ without changing the observations. Complex conjugation flips both Hamiltonian signs, so the composition also flips $\Delta$ alone.
+
+For six-symbol histories ending with the same two signs, the largest spread in next-Bull probability was 0 for the fair generator, 0.0206 for weak measurement, 0.1965 for strong measurement and 0.3788 for the persistent classical HMM. Dependence on older history can therefore occur in either model. Distances between word laws, predictive probabilities and the dimension of a realizable representation answer different questions.
+
+\section{Finite samples and a fresh historical test}
+The frozen synthetic design crossed four generators, two sample sizes and four independent streams per cell. The latent HMM, both partial instruments and fair coin supply the exact one-step oracle at each draw. We fitted the same families as in the historical design with 60/20/20 chronological splits. Below, MAE is mean absolute error in conditional Bull probability. The last column is the empirical standard error of the four paired seed differences. It measures Monte Carlo variation across streams, conditional on the generator and fitting procedure.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Generator & Symbols & Instrument MAE & Selected classical MAE & Paired SE\\\midrule
+Fair & 320 & .07773 & .06240 & .0168\\
+Fair & 960 & .03117 & .02035 & .0042\\
+Weak & 320 & .05465 & .05202 & .0225\\
+Weak & 960 & .03225 & .04164 & .0194\\
+Strong & 320 & .08463 & .07751 & .0320\\
+Strong & 960 & .03528 & .04588 & .0046\\
+Persistent HMM & 320 & .04378 & .07775 & .0142\\
+Persistent HMM & 960 & .02525 & .03695 & .0052\\\bottomrule
+\end{tabular}\end{center}
+At true $\eta=0.17$, fitted measurement strengths ranged from 0.094 to 0.999 across the four smaller samples and from 0.040 to 0.303 in the larger samples. Under the strong generator with true $\eta=0.86$, the larger-sample fits ranged from 0.843 to 0.898. These spreads include sampling variation, initialization and selection. Four draws per cell do not support a calibrated parameter confidence region or a general sample-complexity law. In the 32 experiments, 167 of 192 ordinary EM and 72 of 192 accelerated HMM fits exhausted the 1,024-pass budget. The direct HMM and instrument fits all terminated before that budget.
+
+\subsection{ETH price directions, January--June 2026}
+Commit \texttt{e4547e2} froze the two data candidates, splits, model search and uncertainty procedure. The TSP C Fund share-value page and download returned HTTP 403; an authorized complete daily equity extract was unavailable. We retained that missing slot. Coin Metrics Community supplied 3,103 consecutive daily ETH prices under CC BY-NC 4.0. We preserve the original API response, field selection and checksums. All 180 final targets from January 2 through June 30 have both origin and target signs in the new block. All candidate models share identical observations and past information. The retrospective vintage remains subject to source revision.
+
+\begin{center}\begin{tabular}{lrr@{\qquad}lrr}\toprule
+Model & NLL/sign & Brier & Model & NLL/sign & Brier\\\midrule
+Fair coin & .693147 & .250000 & HMM 2 & .700997 & .253911\\
+Frequency & .694315 & .250584 & HMM 3 & .703470 & .255121\\
+Order 1 & .701672 & .254248 & HMM 4 & .705473 & .256082\\
+Order 3 & .699460 & .253099 & Instrument & .705455 & .256121\\
+Order 5 & .706562 & .256608 & & &\\\bottomrule
+\end{tabular}\end{center}
+The validation-selected comparator was HMM 2. The primary paired loss difference was $+0.0044584$ nats per sign. Positive values favor the classical comparator. The ordinary 95\% interval at block length 20 was $[0.000567,0.008457]$ and the frozen two-comparison 97.5\% interval was $[-0.000208,0.008993]$. The adjusted intervals at lengths 5 and 40 were $[-0.001673,0.010989]$ and $[0.001466,0.008514]$. Dependence assumptions matter over a short test block. The fair coin obtained the lowest observed loss. Total training likelihood-and-score evaluations across methods and starts were 2,278, 2,404 and 3,072 for HMM sizes two through four, and 89 for the instrument. Conditional bootstrap intervals omit refitting, source revision and selection uncertainty.
+
+\subsection{Cross-platform checks and review questions}
+Linux repeated the complete historical, synthetic, factor and population-projection studies from the same source inputs. Both environments selected the same classical family on all 32 generated samples; individual four-state HMM test losses nevertheless differed by as much as 0.01985 on the short persistent generator, replication 3. The largest instrument test loss difference was $6.77\,10^{-9}$ across the synthetic grid. The maximum difference in historical model mean log loss was $2.24\,10^{-8}$. The weak-generator four-state population fit reached eight-symbol TV 0.00433 on Linux and 0.00443 on macOS.
+
+During development, a vectorized macOS BLAS reduction emitted overflow, division and invalid-value warnings for finite word probabilities. Explicit row reductions and contractions ran the full v0.4 finite-sample study with runtime warnings promoted to exceptions. The maximum change across archived four-symbol probabilities was $1.12\,10^{-16}$. Warnings still occur in older macOS tests. This isolates a computation and measures its effect on the inspected observable. It does not identify a universal backend defect.
+
+Which generators admit a finite nonnegative realization matching every length? Can a certified singular-value interval or an explicit positive realization settle an identified subfamily? How much of the variation in selected coordinates survives profiling over equivalent word laws? The replication guide gives inputs, commands, tolerances and evidence paths for a reviewer to test these questions. All current financial windows are now development evidence for future work.

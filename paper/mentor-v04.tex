@@ -1,0 +1,49 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,xcolor,hyperref}
+\definecolor{plum}{HTML}{553771}
+\hypersetup{colorlinks=true,allcolors=plum,pdftitle={Superposition | Mentor review brief}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\vspace{5pt}{\large\bfseries\color{plum}#1}\par}
+\begin{document}
+{\small\scshape Superposition \hfill Independent working paper \quad December 2026}
+
+{\LARGE\bfseries What can a sequence of signs identify?}
+
+Medhansh Verma developed the original bull--bear model at TJ Quantum Lab. The subsequent mathematical audit, experiments, implementation and manuscript were AI-assisted. This brief accompanies a draft for academic mentor review.
+
+\topic{The original question}
+Can a two-level evolution model describe daily SPY price directions? The original notebook records 5,340 transitions between Bull and Bear. The raw price vintage is missing. The saved counts suffice to reconstruct a one-step transition matrix. They cannot reconstruct the ordered daily observations.
+
+\topic{One exact fit, different future populations}
+Let $a$ be the probability of Bull to Bear and $b$ Bear to Bull. In the original damping orientation the counts determine $p=b-a$ and $s=a/(1-p)$, where $s$ is the unitary flip probability. Dephasing strength drops out of the one-step transition matrix. Three channels matching that matrix give Bull populations of 13.36\%, 28.07\% and 55.37\% after two unmeasured steps from Bull. Measuring after each step recovers the classical chain. The example establishes an identification limit for the saved observable.
+
+\topic{A finite history that looked impossible}
+On a reproducible 240-sign sequence the legacy Bloch update rounded a near-pure state outside its physical region. By observation 193 its outcome weight was negative. Tracking both populations gave total negative log likelihood 284.7109966913. A new independent implementation carries $\rho=FF^\dagger$ and compresses Kraus-updated factors by QR. It recovers the same value and preserves an exactly impossible reset event. On an 8,192-symbol coherent path, the largest next-probability difference from direct populations was $6.11\times10^{-16}$. The diagnostic QR implementation took about 128 ms versus 1.14 ms for direct populations on the recorded Mac run. The factorization gives exact-arithmetic positivity. Floating-point reconstruction still produced tiny negative eigenvalue estimates.
+
+\topic{Why the optimizer comparison changed}
+We counted likelihood and reverse passes, timed accepted iterates and checked gradients. Across two development series and two starts each, all four four-state Baum--Welch fits exhausted 4,096 sequence passes. One of four accelerated fits exhausted the cap. All four direct-gradient fits stopped earlier. Rare transitions, states with low expected occupancy and similar emissions help explain the slow updates. Different stationary fits can still disagree on validation.
+\newpage
+{\small\scshape Superposition \hfill Evidence and questions for review}
+
+{\LARGE\bfseries Predictive tests and their limits}
+
+\topic{Compare observable words}
+We fitted classical HMMs to the probabilities of all 64 six-symbol words and evaluated the resulting laws over 256 eight-symbol words. Total variation is zero for identical distributions and at most one. These macOS results are errors attained by the fitted models.
+
+\begin{center}\begin{tabular}{lrrr}\toprule Generating instrument & HMM 2 & HMM 3 & HMM 4\\\midrule
+Weak measurement & .01093 & .00620 & .00443\\
+Strong measurement & .29526 & .11981 & .03617\\\bottomrule\end{tabular}\end{center}
+The larger HMM approximated the strong case more closely. On a separate persistent classical generator, a three-state fit did worse than the correctly specified two-state fit. A persistent classical HMM also had substantial dependence on older signs. Four independent streams per size and generator quantify finite-sample variability; broader identifiability and sample-complexity questions remain open.
+
+\topic{A new historical evaluation}
+Protocol commit \texttt{e4547e2} preceded data collection. On 180 ETH directions from January 2 through June 30, 2026, mean log loss was 0.693147 for the fair coin, 0.700997 for the validation-selected two-state HMM and 0.705455 for the instrument. Positive instrument-minus-HMM differences favor the HMM. The ordinary block-20 interval was $[0.000567,0.008457]$. The prespecified multiplicity-adjusted interval was $[-0.000208,0.008993]$. The sign conclusion varies with block length. The planned TSP equity source was inaccessible. Prior ECB findings remain inconclusive.
+
+\topic{Questions for a mentor}
+Can a certified bound on the rank of an observable word matrix rule out small classical realizations for a specified partial instrument? What preparation or intervention would distinguish parameter families that passive signs cannot separate? How should parameter uncertainty be reported when the fitted word law is better constrained than the internal coordinates?
+
+\topic{Reproduce the comparison}
+Start with the \href{https://github.com/medhanshxverma/superposition/releases/tag/v0.4.0}{tagged release}, verify its SHA-256 manifest, then follow \texttt{docs/REPLICATION-V04.md}. The three numerical entry points are \texttt{experiments.study\_v04}, \texttt{experiments.word\_projection} and \texttt{experiments.factor\_v04}. Raw ETH probabilities, optimizer stops and both platform outputs accompany the source. The \href{https://medhanshxverma.github.io/superposition/#optimizer?view=words}{predictive-equivalence explorer} displays word probabilities from the recorded fits.
+\end{document}
